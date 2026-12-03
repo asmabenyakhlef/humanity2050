@@ -91,3 +91,22 @@ export const effects = {
 export const modelsPath = "/models";
 
 export const hud = { ease: [0.16, 1, 0.3, 1] as const, reveal: 0.4, panel: 0.6, reducedReveal: 0.15, shift: 8 };
+
+export const guide = {
+  rate: 0.95,
+  pitch: 1,
+  voices: { fr: "fr-FR", en: "en-US" },
+  storageKey: "humanity2050.muted",
+  orb: {
+    offset: [0.3, -0.42, -1.8] as const,
+    radius: 0.028,
+    halo: 0.22,
+    haloOpacity: 0.7,
+    glow: 4,
+    pulseSpeed: 7,
+    pulseDepth: 0.3,
+    floatSpeed: 0.8,
+    floatAmplitude: 0.012,
+    light: { idle: 0.3, open: 2.5, distance: 4, damping: 3 },
+  },
+};

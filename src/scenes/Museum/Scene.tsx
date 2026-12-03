@@ -13,6 +13,7 @@ import { Corridor } from "./parts/Corridor";
 import { Door } from "./parts/Door";
 import { Effects, Lighting } from "./parts/Atmosphere";
 import { Exhibit } from "./parts/Exhibit";
+import { GuideOrb } from "./parts/GuideOrb";
 import { LightPool } from "./parts/LightPool";
 import { Ruler } from "./parts/Ruler";
 import type { Tier } from "./quality";
@@ -42,6 +43,7 @@ export function MuseumScene({ stops, tier, reducedMotion, labels, models, onSele
     <>
       <Lighting palette={palette} />
       <CameraRig stops={stops} reducedMotion={reducedMotion} />
+      <GuideOrb palette={palette} reducedMotion={reducedMotion} />
       <Corridor stops={stops} index={index} tier={tier} palette={palette} materials={materials} />
       <Ruler stops={stops} index={index} palette={palette} />
       <LightPool stops={stops} palette={palette} />

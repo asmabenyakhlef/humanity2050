@@ -90,3 +90,30 @@ export function dustParameters({ color, opacity, height, size, rise, sway, pixel
     blending: AdditiveBlending,
   };
 }
+
+const haloVertex = `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+
+const haloFragment = `
+uniform vec3 uColor;
+uniform float uOpacity;
+varying vec2 vUv;
+void main() {
+  float d = length(vUv - 0.5) * 2.0;
+  gl_FragColor = vec4(uColor, pow(max(0.0, 1.0 - d), 2.5) * uOpacity);
+}`;
+
+export function haloParameters(color: string, opacity: number): ShaderMaterialParameters {
+  return {
+    uniforms: { uColor: { value: new Color(color) }, uOpacity: { value: opacity } },
+    vertexShader: haloVertex,
+    fragmentShader: haloFragment,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+  };
+}

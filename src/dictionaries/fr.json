@@ -180,6 +180,9 @@
     "closeKey": "Échap",
     "openRecord": "Voir la fiche complète",
     "sources": "Sources",
-    "domainsTitle": "Domaines"
+    "domainsTitle": "Domaines",
+    "mute": "Couper la voix",
+    "unmute": "Activer la voix",
+    "subtitles": "Sous-titres du guide"
   }
 }

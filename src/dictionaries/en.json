@@ -180,6 +180,9 @@
     "closeKey": "Esc",
     "openRecord": "Open the full record",
     "sources": "Sources",
-    "domainsTitle": "Domains"
+    "domainsTitle": "Domains",
+    "mute": "Mute the voice",
+    "unmute": "Turn the voice on",
+    "subtitles": "Guide subtitles"
   }
 }

@@ -5,6 +5,7 @@ import { Canvas } from "@react-three/fiber";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { ExhibitPanel, type PanelLabels } from "@/components/museum/ExhibitPanel";
+import { speak, stopGuide } from "@/components/museum/guide";
 import { LabHud } from "@/components/museum/LabHud";
 import type { ArtifactKind } from "@/config/artifacts";
 import { camera, quality } from "@/config/museum";
@@ -32,15 +33,31 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
   const stop = stops[index];
   const canEnter = arrived && !open && stop?.type === "exhibit";
 
-  useEffect(() => resetMuseum, []);
+  useEffect(
+    () => () => {
+      stopGuide();
+      resetMuseum();
+    },
+    [],
+  );
 
-  const move = (delta: number) => goTo(Math.min(Math.max(getMuseumState().index + delta, 0), stops.length - 1));
+  const travel = (i: number) => {
+    stopGuide();
+    goTo(Math.min(Math.max(i, 0), stops.length - 1));
+  };
+  const move = (delta: number) => travel(getMuseumState().index + delta);
   const enter = () => {
     const state = getMuseumState();
-    if (state.arrived && !state.open && stops[state.index]?.type === "exhibit") setOpen(true);
+    const current = stops[state.index];
+    if (!state.arrived || state.open || current?.type !== "exhibit") return;
+    setOpen(true);
+    speak(current.exhibit.summary, lang);
   };
-  const close = () => setOpen(false);
-  const select = (i: number) => (i === getMuseumState().index ? enter() : goTo(i));
+  const close = () => {
+    stopGuide();
+    setOpen(false);
+  };
+  const select = (i: number) => (i === getMuseumState().index ? enter() : travel(i));
 
   useMuseumKeys({ onPrevious: () => move(-1), onNext: () => move(1), onEnter: enter, onEscape: close });
 

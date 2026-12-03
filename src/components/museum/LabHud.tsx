@@ -7,6 +7,7 @@ import type { Stop } from "@/lib/corridor";
 import { format, type Locale } from "@/lib/i18n";
 import { PRESENT_YEAR } from "@/lib/timeline";
 import type { Dictionary } from "@/server/dictionaries";
+import { MuteToggle, Subtitles } from "./GuideHud";
 
 export type HudLabels = Dictionary["museum"];
 
@@ -54,12 +55,15 @@ export function LabHud({ lang, labels, stop, canEnter, atStart, atEnd, onPreviou
             {year}
           </p>
         </div>
-        <Link
-          href={`/${lang}`}
-          className="pointer-events-auto flex min-h-11 items-center font-mono text-label uppercase text-fg-1 underline-offset-4 hover:text-fg-0 hover:underline"
-        >
-          {labels.classic}
-        </Link>
+        <div className="flex flex-col items-end">
+          <MuteToggle labels={labels} />
+          <Link
+            href={`/${lang}`}
+            className="pointer-events-auto flex min-h-11 items-center font-mono text-label uppercase text-fg-1 underline-offset-4 hover:text-fg-0 hover:underline"
+          >
+            {labels.classic}
+          </Link>
+        </div>
       </header>
 
       <p className="sr-only" aria-live="polite">
@@ -67,6 +71,7 @@ export function LabHud({ lang, labels, stop, canEnter, atStart, atEnd, onPreviou
       </p>
 
       <footer className="flex flex-col items-center gap-6">
+        <Subtitles labels={labels} />
         <AnimatePresence>
           {canEnter && (
             <motion.button
