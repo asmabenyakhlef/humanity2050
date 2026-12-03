@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Design tokens — see the humanity-design skill. `static` keeps every token
+   emitted as a CSS variable so the 3D layer can read them at runtime. */
+@theme static {
+  /* Remove Tailwind's default palette: only project tokens exist. */
+  --color-*: initial;
+  --color-bg-0: #07080a;
+  --color-bg-1: #0e1014;
+  --color-bg-2: #161a20;
+  --color-fg-0: #ecebe6;
+  --color-fg-1: #a9a8a2;
+  --color-fg-2: #6b6b67;
+  --color-line: rgb(236 235 230 / 0.12);
+  --color-era-history: #d9a86c;
+  --color-era-future: #7fd4d0;
+  --color-signal: #f2f0e8;
+
+  /* Font variables are set on <html> by next/font in layout.tsx. */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Fluid type scale */
+  --text-display: clamp(3rem, 7vw + 1rem, 8.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-lede: clamp(1.125rem, 0.5vw + 1rem, 1.375rem);
+  --text-lede--line-height: 1.5;
+
+  /* Breakpoints: 640 / 1024 / 1440 only */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+
+  --spacing: 0.25rem;
+  --container-reading: 68ch;
+  --container-page: 90rem;
+  --radius-label: 2px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* CSS entrance: content is visible even if JS is slow or disabled. */
+  --animate-reveal: reveal 0.9s var(--ease-out-expo) both;
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg-0);
+  }
+
+  /* No body background: it would paint over the fixed 3D stage (-z-10). */
+  body {
+    min-height: 100dvh;
+    color: var(--color-fg-0);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
