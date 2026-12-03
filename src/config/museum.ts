@@ -90,7 +90,9 @@ export const effects = {
 
 export const modelsPath = "/models";
 
-export const hud = { ease: [0.16, 1, 0.3, 1] as const, reveal: 0.4, panel: 0.6, reducedReveal: 0.15, shift: 8 };
+export const hud = { ease: [0.16, 1, 0.3, 1] as const, reveal: 0.4, panel: 0.6, reducedReveal: 0.15, shift: 8, clockTick: 1000 };
+
+export const memory = { initial: 1, min: 0, drainPerSecond: 0.0015, refill: 0.06 };
 
 export const guide = {
   rate: 0.95,

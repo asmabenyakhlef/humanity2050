@@ -174,7 +174,6 @@
     "enter": "entrer",
     "here": "vous êtes ici",
     "stop": "{year} — {title}",
-    "controls": "← → se déplacer · E entrer · souris : regarder",
     "year": "Année",
     "close": "Fermer",
     "closeKey": "Échap",
@@ -183,6 +182,33 @@
     "domainsTitle": "Domaines",
     "mute": "Couper la voix",
     "unmute": "Activer la voix",
-    "subtitles": "Sous-titres du guide"
+    "subtitles": "Sous-titres du guide",
+    "clock": "Heure locale en {year}",
+    "memory": "Mémoire",
+    "controlsTitle": "Commandes",
+    "showControls": "Afficher les commandes",
+    "hideControls": "Masquer les commandes",
+    "controlsList": [
+      {
+        "keys": "← →",
+        "action": "Se déplacer"
+      },
+      {
+        "keys": "E / Entrée",
+        "action": "Ouvrir l’exposition"
+      },
+      {
+        "keys": "Échap",
+        "action": "Fermer"
+      },
+      {
+        "keys": "Glisser",
+        "action": "Tourner l’objet"
+      },
+      {
+        "keys": "Souris",
+        "action": "Regarder autour"
+      }
+    ]
   }
 }

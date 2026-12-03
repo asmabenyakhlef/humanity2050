@@ -6,6 +6,7 @@ import { AnimatePresence, useReducedMotion } from "motion/react";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { ExhibitPanel, type PanelLabels } from "@/components/museum/ExhibitPanel";
 import { speak, stopGuide } from "@/components/museum/guide";
+import { rememberExhibit, resetMemory } from "@/components/museum/memory";
 import { LabHud } from "@/components/museum/LabHud";
 import type { ArtifactKind } from "@/config/artifacts";
 import { camera, quality } from "@/config/museum";
@@ -37,6 +38,7 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     () => () => {
       stopGuide();
       resetMuseum();
+      resetMemory();
     },
     [],
   );
@@ -51,6 +53,7 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     const current = stops[state.index];
     if (!state.arrived || state.open || current?.type !== "exhibit") return;
     setOpen(true);
+    rememberExhibit(current.exhibit.slug);
     speak(current.exhibit.summary, lang);
   };
   const close = () => {

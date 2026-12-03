@@ -174,7 +174,6 @@
     "enter": "enter",
     "here": "you are here",
     "stop": "{year} — {title}",
-    "controls": "← → move · E enter · mouse: look around",
     "year": "Year",
     "close": "Close",
     "closeKey": "Esc",
@@ -183,6 +182,33 @@
     "domainsTitle": "Domains",
     "mute": "Mute the voice",
     "unmute": "Turn the voice on",
-    "subtitles": "Guide subtitles"
+    "subtitles": "Guide subtitles",
+    "clock": "Local time in {year}",
+    "memory": "Memory",
+    "controlsTitle": "Controls",
+    "showControls": "Show controls",
+    "hideControls": "Hide controls",
+    "controlsList": [
+      {
+        "keys": "← →",
+        "action": "Move"
+      },
+      {
+        "keys": "E / Enter",
+        "action": "Open the exhibit"
+      },
+      {
+        "keys": "Esc",
+        "action": "Close"
+      },
+      {
+        "keys": "Drag",
+        "action": "Turn the object"
+      },
+      {
+        "keys": "Mouse",
+        "action": "Look around"
+      }
+    ]
   }
 }

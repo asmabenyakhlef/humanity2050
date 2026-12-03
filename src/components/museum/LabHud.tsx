@@ -7,7 +7,10 @@ import type { Stop } from "@/lib/corridor";
 import { format, type Locale } from "@/lib/i18n";
 import { PRESENT_YEAR } from "@/lib/timeline";
 import type { Dictionary } from "@/server/dictionaries";
+import { Clock2046 } from "./Clock2046";
+import { ControlsPanel } from "./ControlsPanel";
 import { MuteToggle, Subtitles } from "./GuideHud";
+import { MemoryBar } from "./MemoryBar";
 
 export type HudLabels = Dictionary["museum"];
 
@@ -55,14 +58,17 @@ export function LabHud({ lang, labels, stop, canEnter, atStart, atEnd, onPreviou
             {year}
           </p>
         </div>
-        <div className="flex flex-col items-end">
-          <MuteToggle labels={labels} />
-          <Link
-            href={`/${lang}`}
-            className="pointer-events-auto flex min-h-11 items-center font-mono text-label uppercase text-fg-1 underline-offset-4 hover:text-fg-0 hover:underline"
-          >
-            {labels.classic}
-          </Link>
+        <div className="flex flex-col items-end gap-2">
+          <Clock2046 lang={lang} label={labels.clock} />
+          <div className="flex flex-wrap items-center justify-end gap-x-6">
+            <MuteToggle labels={labels} />
+              <Link
+              href={`/${lang}`}
+              className="pointer-events-auto flex min-h-11 items-center font-mono text-label uppercase text-fg-1 underline-offset-4 hover:text-fg-0 hover:underline"
+            >
+              {labels.classic}
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -70,7 +76,7 @@ export function LabHud({ lang, labels, stop, canEnter, atStart, atEnd, onPreviou
         {text}
       </p>
 
-      <footer className="flex flex-col items-center gap-6">
+      <footer className="flex flex-col items-center gap-4">
         <Subtitles labels={labels} />
         <AnimatePresence>
           {canEnter && (
@@ -89,9 +95,11 @@ export function LabHud({ lang, labels, stop, canEnter, atStart, atEnd, onPreviou
             </motion.button>
           )}
         </AnimatePresence>
-        <div className="flex w-full items-center justify-between gap-4">
-          <p className="hidden font-mono text-label text-fg-2 sm:block">{labels.controls}</p>
-          <nav aria-label={labels.region} className="flex items-center gap-3 sm:ml-auto">
+        <div className="flex w-full items-end justify-between gap-4">
+          <div className="hidden sm:block">
+            <ControlsPanel labels={labels} />
+          </div>
+          <nav aria-label={labels.region} className="ml-auto flex items-center gap-3">
             <button type="button" className={arrow} onClick={onPrevious} disabled={atStart} aria-label={labels.previous}>
               <span aria-hidden>←</span>
             </button>
@@ -99,6 +107,9 @@ export function LabHud({ lang, labels, stop, canEnter, atStart, atEnd, onPreviou
               <span aria-hidden>→</span>
             </button>
           </nav>
+        </div>
+        <div className="w-full">
+          <MemoryBar label={labels.memory} />
         </div>
       </footer>
     </div>
