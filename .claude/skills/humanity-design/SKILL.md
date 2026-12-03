@@ -12,28 +12,15 @@ The interface is a museum built in 2050 looking back. It should feel **archival,
 - Two eras, one system: **History (2006–2026)** uses warm archival tones; **Speculative (2026–2046)** uses cool spectral tones. The shift must be visible at a glance.
 - Never: purple-to-blue gradients, glassmorphism everywhere, glowing cards, emoji icons, stock "AI" hero layouts (centered headline + gradient blob + 3 feature cards), generic rounded-xl card grids.
 
-## Tokens (Tailwind v4 `@theme` in `src/app/globals.css`; components use the generated utilities only)
-```css
-@theme {
-  --color-bg-0: #07080a;  --color-bg-1: #0e1014;  --color-bg-2: #161a20;
-  --color-fg-0: #ecebe6;  --color-fg-1: #a9a8a2;  --color-fg-2: #6b6b67;
-  --color-line: rgb(236 235 230 / 0.12);
-  --color-era-history: #d9a86c;   /* warm amber   */
-  --color-era-future:  #7fd4d0;   /* cool cyan    */
-  --color-signal:      #f2f0e8;   /* focus/active */
-  --font-display: var(--font-fraunces), Georgia, serif;           /* headlines, years */
-  --font-body: var(--font-inter-tight), system-ui, sans-serif;     /* UI + reading     */
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;     /* dates, metadata  */
-  --spacing: 0.25rem;      /* 4px base; prefer steps 1,2,3,4,6,8,12,16,24 */
-  --radius-label: 2px;     /* `rounded-label`: near-square museum labels */
-  --ease-out-expo: cubic-bezier(.16,1,.3,1);
-  --ease-in-out-expo: cubic-bezier(.65,0,.35,1);
-}
-```
+## Tokens
+Defined once in `src/app/globals.css` (`@theme static`; Tailwind's default palette and breakpoints are removed). Read that file for values; components use the generated utilities only.
+- Color: `bg-0/1/2` surfaces, `fg-0/1/2` text (`fg-2` is the smallest allowed text color, 5.7:1), `line`/`line-strong` rules, `era-history` (amber) / `era-future` (cyan) + `-tint`, `signal` for focus/active.
+- Type: `font-display` (Fraunces: headings, big years), `font-body` (Inter Tight), `font-mono` (JetBrains Mono: dates, labels). Sizes `text-display/h1/h2/h3/lede/body/label`, fluid with built-in line-height and tracking.
+- Layout: `shell` (page container + gutters), `max-w-reading` (68ch), `min-h-hero`, `rounded-label` (2px).
+- Motion: `animate-reveal` (CSS entrance), `reveal-on-scroll` (scroll-driven, no JS), `ease-out-expo`.
 - Fonts load via `next/font` with the `variable` option on `<html>`; no font `<link>` tags.
-- Type scale: fluid `clamp()`; display sizes large and tight (`line-height` 1.0–1.1, slight negative tracking); body 16–18px, `line-height` 1.55, max 68ch.
-- Years and dates in `--font-mono`, tabular numerals.
-- Contrast: body text ≥ 4.5:1 against its background, verify era accent colors on text.
+- Years and dates in `font-mono`, tabular numerals. Speculative = dashed/hollow/cyan; history = solid/amber.
+- Contrast: text ≥ 4.5:1 against its background; check any new token before adding it.
 
 ## Layout
 - Editorial grid: 12 columns desktop, 4 mobile; generous asymmetric whitespace.

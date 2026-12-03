@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "description": "Un musée de l’humanité de 2006 à 2046 : l’histoire documentée, puis des futurs spéculatifs clairement signalés, vus depuis l’année 2050."
+  },
+  "a11y": {
+    "skip": "Aller au contenu",
+    "mainNav": "Navigation principale",
+    "menu": "Menu",
+    "close": "Fermer le menu",
+    "language": "Langue"
+  },
+  "nav": {
+    "timeline": "Chronologie",
+    "discoveries": "Découvertes",
+    "exhibitions": "Expositions",
+    "archive": "Archives"
+  },
+  "kind": {
+    "historical": "Histoire",
+    "speculative": "Spéculatif"
+  },
+  "draft": "Brouillon",
+  "domains": {
+    "science": "Science",
+    "climate": "Climat",
+    "technology": "Technologie",
+    "politics": "Politique",
+    "culture": "Culture",
+    "health": "Santé",
+    "economy": "Économie",
+    "space": "Espace",
+    "society": "Société"
+  },
+  "eras": {
+    "historical": {
+      "range": "2006–2026",
+      "label": "Histoire",
+      "note": "Documentée et sourcée"
+    },
+    "speculative": {
+      "range": "2026–2046",
+      "label": "Spéculatif",
+      "note": "Imaginé, toujours signalé"
+    }
+  },
+  "search": {
+    "label": "Rechercher dans les archives",
+    "placeholder": "« trou noir », « 2015 »…",
+    "submit": "Rechercher"
+  },
+  "home": {
+    "eyebrow": "Registre d’exposition · vu depuis 2050",
+    "title": "Les années qui nous ont faits, et celles que nous avons imaginées.",
+    "lede": "Un musée vu depuis 2050. Traversez vingt ans d’histoire documentée, puis vingt ans de futurs possibles — toujours signalés comme spéculation.",
+    "timeline": {
+      "eyebrow": "Chronologie",
+      "title": "Quarante ans, une seule ligne.",
+      "intro": "À gauche du présent, des faits sourcés. À droite, des hypothèses construites à partir de tendances réelles.",
+      "present": "Présent"
+    },
+    "discoveries": {
+      "eyebrow": "Découvertes",
+      "title": "Pièces à la une"
+    },
+    "exhibitions": {
+      "eyebrow": "Expositions",
+      "title": "Salles en préparation",
+      "records": "{count} pièces",
+      "status": "En préparation"
+    },
+    "archive": {
+      "eyebrow": "Archives",
+      "title": "Chaque pièce, ses sources, son statut.",
+      "text": "Les archives rassemblent toutes les pièces du musée. Les faits citent leurs sources ; les futurs disent qu’ils sont imaginés.",
+      "total": "pièces",
+      "historical": "documentées",
+      "speculative": "spéculatives",
+      "cta": "Ouvrir les archives"
+    }
+  },
+  "archive": {
+    "title": "Archives",
+    "intro": "Toutes les pièces du musée, de 2006 à 2046.",
+    "count": "{count} pièces",
+    "results": "{count} résultat(s) pour « {query} »",
+    "empty": "Aucune pièce ne correspond à cette recherche.",
+    "loading": "Chargement des pièces…",
+    "sources": "Sources",
+    "trendSources": "Tendances réelles à l’origine de cette hypothèse",
+    "draftNote": "Brouillon : sources en cours de vérification."
+  },
+  "footer": {
+    "note": "Prototype. Les pièces marquées « Brouillon » attendent la vérification de leurs sources.",
+    "rights": "HUMANITY 2050"
+  }
+}

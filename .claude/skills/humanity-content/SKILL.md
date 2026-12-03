@@ -35,26 +35,30 @@ Implemented as Zod in `src/schemas/event.ts` (source of truth; types via `z.infe
 export type EventKind = "historical" | "speculative";
 export type Domain = "science" | "climate" | "technology" | "politics"
   | "culture" | "health" | "economy" | "space" | "society";
+type Localized = { fr: string; en: string };   // both required; FR is the default locale
 
 export interface Source { title: string; publisher: string; url: string; date?: string; accessed: string }
 
 export interface MuseumEvent {
   slug: string;               // unique, kebab-case, "2008-global-financial-crisis"; used in URLs
   kind: EventKind;
+  status: "draft" | "verified"; // verified = all checks below passed; drafts may have < 2 sources
   date: string;               // ISO "YYYY", "YYYY-MM" or "YYYY-MM-DD"
-  title: string;
-  summary: string;
-  body: string;
+  title: Localized;           // word limits apply per language
+  summary: Localized;
+  body: Localized;
   domains: Domain[];
   regions: string[];          // ISO 3166 codes or "global"
   sources: Source[];          // historical ≥ 2; speculative = trend sources
   confidence?: "established" | "disputed";   // historical only
   basedOn?: string[];         // speculative only: slugs of historical events it extrapolates
-  media?: { src: string; alt: string; credit: string; license: string }[];
+  media?: { src: string; alt: Localized; credit: string; license: string }[];
 }
 ```
-- Encode the rules above in Zod refinements (e.g. historical ⇒ `sources.length >= 2`; `basedOn` only on speculative).
+- Encode the rules above in Zod refinements (e.g. verified historical ⇒ `sources.length >= 2`; `basedOn` only on speculative).
 - Author content in `content/seed/<year>.ts` (one file per year, reviewed in git); `npm run seed` validates and upserts to MongoDB by `slug`. Don't hand-edit events in Atlas.
+- Write FR and EN together; translate meaning, not words. FR typography: `’` apostrophes, « guillemets », non-breaking space before `: ; ? !`.
+- Only cite URLs that were actually fetched and confirmed; `accessed` is that date. Promote to `verified` only after the checklist below.
 
 ## Before finishing
 - [ ] Every historical date and figure checked against its sources

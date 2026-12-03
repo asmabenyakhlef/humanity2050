@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "description": "A museum of humanity from 2006 to 2046: documented history, then clearly labeled speculative futures, seen from the year 2050."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main navigation",
+    "menu": "Menu",
+    "close": "Close menu",
+    "language": "Language"
+  },
+  "nav": {
+    "timeline": "Timeline",
+    "discoveries": "Discoveries",
+    "exhibitions": "Exhibitions",
+    "archive": "Archive"
+  },
+  "kind": {
+    "historical": "History",
+    "speculative": "Speculative"
+  },
+  "draft": "Draft",
+  "domains": {
+    "science": "Science",
+    "climate": "Climate",
+    "technology": "Technology",
+    "politics": "Politics",
+    "culture": "Culture",
+    "health": "Health",
+    "economy": "Economy",
+    "space": "Space",
+    "society": "Society"
+  },
+  "eras": {
+    "historical": {
+      "range": "2006–2026",
+      "label": "History",
+      "note": "Documented and sourced"
+    },
+    "speculative": {
+      "range": "2026–2046",
+      "label": "Speculative",
+      "note": "Imagined, always labeled"
+    }
+  },
+  "search": {
+    "label": "Search the archive",
+    "placeholder": "“black hole”, “2015”…",
+    "submit": "Search"
+  },
+  "home": {
+    "eyebrow": "Exhibition record · seen from 2050",
+    "title": "The years that made us, and the ones we imagined.",
+    "lede": "A museum seen from 2050. Walk through twenty years of documented history, then twenty years of possible futures — always marked as speculation.",
+    "timeline": {
+      "eyebrow": "Timeline",
+      "title": "Forty years, one line.",
+      "intro": "Left of the present, sourced facts. Right of it, hypotheses built from real trends.",
+      "present": "Present"
+    },
+    "discoveries": {
+      "eyebrow": "Discoveries",
+      "title": "Featured records"
+    },
+    "exhibitions": {
+      "eyebrow": "Exhibitions",
+      "title": "Rooms in preparation",
+      "records": "{count} records",
+      "status": "In preparation"
+    },
+    "archive": {
+      "eyebrow": "Archive",
+      "title": "Every record, its sources, its status.",
+      "text": "The archive holds every record in the museum. Facts cite their sources; futures say they are imagined.",
+      "total": "records",
+      "historical": "documented",
+      "speculative": "speculative",
+      "cta": "Open the archive"
+    }
+  },
+  "archive": {
+    "title": "Archive",
+    "intro": "Every record in the museum, from 2006 to 2046.",
+    "count": "{count} records",
+    "results": "{count} result(s) for “{query}”",
+    "empty": "No record matches this search.",
+    "loading": "Loading records…",
+    "sources": "Sources",
+    "trendSources": "Real trends behind this hypothesis",
+    "draftNote": "Draft: sources awaiting verification."
+  },
+  "footer": {
+    "note": "Prototype. Records marked “Draft” are awaiting source verification.",
+    "rights": "HUMANITY 2050"
+  }
+}

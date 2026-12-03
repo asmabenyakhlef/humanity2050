@@ -1,32 +1,50 @@
 @import "tailwindcss";
 
-/* Design tokens — see the humanity-design skill. `static` keeps every token
-   emitted as a CSS variable so the 3D layer can read them at runtime. */
+/* Design tokens — the single source of truth (see the humanity-design skill).
+   `static` keeps every token emitted as a CSS variable so the 3D layer can read them. */
 @theme static {
-  /* Remove Tailwind's default palette: only project tokens exist. */
+  /* Only project tokens exist: Tailwind's default palette is removed. */
   --color-*: initial;
   --color-bg-0: #07080a;
   --color-bg-1: #0e1014;
   --color-bg-2: #161a20;
-  --color-fg-0: #ecebe6;
-  --color-fg-1: #a9a8a2;
-  --color-fg-2: #6b6b67;
+  --color-fg-0: #ecebe6; /* 16.8:1 on bg-0 */
+  --color-fg-1: #a9a8a2; /*  8.4:1 */
+  --color-fg-2: #8a8984; /*  5.7:1 — smallest allowed text color */
   --color-line: rgb(236 235 230 / 0.12);
-  --color-era-history: #d9a86c;
-  --color-era-future: #7fd4d0;
-  --color-signal: #f2f0e8;
+  --color-line-strong: rgb(236 235 230 / 0.28);
+  --color-era-history: #d9a86c; /* warm archival amber, 9.3:1 */
+  --color-era-history-tint: rgb(217 168 108 / 0.1);
+  --color-era-future: #7fd4d0; /* cool spectral cyan, 11.7:1 */
+  --color-era-future-tint: rgb(127 212 208 / 0.1);
+  --color-signal: #f2f0e8; /* focus / active */
+  --color-transparent: transparent;
 
-  /* Font variables are set on <html> by next/font in layout.tsx. */
+  /* Font variables are set on <html> by next/font in [lang]/layout.tsx. */
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Fluid type scale */
-  --text-display: clamp(3rem, 7vw + 1rem, 8.5rem);
+  /* Type scale (fluid). Display + headings in --font-display, labels in --font-mono. */
+  --text-display: clamp(2.75rem, 6.5vw + 1rem, 8rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2.5rem, 4vw + 1rem, 5rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.375rem, 0.8vw + 1.1rem, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
   --text-lede: clamp(1.125rem, 0.5vw + 1rem, 1.375rem);
   --text-lede--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.12em;
 
   /* Breakpoints: 640 / 1024 / 1440 only */
   --breakpoint-*: initial;
@@ -34,6 +52,7 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 90rem;
 
+  /* Spacing: 4px base. Layout rhythm uses 4, 6, 8, 12, 16, 20, 28 steps. */
   --spacing: 0.25rem;
   --container-reading: 68ch;
   --container-page: 90rem;
@@ -51,19 +70,50 @@
   }
 }
 
+/* Page container: max width + responsive gutters (16 / 32 / 48px). */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-page);
+  padding-inline: calc(var(--spacing) * 4);
+  @media (width >= 40rem) {
+    padding-inline: calc(var(--spacing) * 8);
+  }
+  @media (width >= 64rem) {
+    padding-inline: calc(var(--spacing) * 12);
+  }
+}
+
+/* Hero fills the viewport below the 4rem header. */
+@utility min-h-hero {
+  min-height: calc(100svh - 4rem);
+}
+
+/* Scroll-driven reveal; no JS. Unsupported browsers and reduced motion simply show the content. */
+@utility reveal-on-scroll {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;
     background-color: var(--color-bg-0);
+    scroll-behavior: smooth;
   }
 
-  /* No body background: it would paint over the fixed 3D stage (-z-10). */
+  /* No body background: it would paint over the 3D stage (-z-10). */
   body {
     min-height: 100dvh;
     color: var(--color-fg-0);
     font-family: var(--font-body);
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -72,14 +122,22 @@
     outline-offset: 3px;
   }
 
+  ::selection {
+    background-color: var(--color-era-future);
+    color: var(--color-bg-0);
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
 }

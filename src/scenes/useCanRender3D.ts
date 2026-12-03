@@ -3,22 +3,24 @@
 import { useSyncExternalStore } from "react";
 import { detectWebGL } from "@/lib/webgl";
 
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+// 3D only where it has room and is welcome: ≥ 1024px (lg), motion allowed, WebGL available.
+const QUERIES = ["(prefers-reduced-motion: reduce)", "(min-width: 64rem)"] as const;
 
 let webglSupport: boolean | undefined;
 
 function subscribe(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_MOTION);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
+  const lists = QUERIES.map((q) => window.matchMedia(q));
+  lists.forEach((list) => list.addEventListener("change", onChange));
+  return () => lists.forEach((list) => list.removeEventListener("change", onChange));
 }
 
 function getSnapshot() {
   webglSupport ??= detectWebGL();
-  return webglSupport && !window.matchMedia(REDUCED_MOTION).matches;
+  const [reducedMotion, wide] = QUERIES.map((q) => window.matchMedia(q).matches);
+  return webglSupport && !reducedMotion && Boolean(wide);
 }
 
-/** Server render and unsupported browsers get `false`, so the DOM fallback is always the baseline. */
+/** Server render, small screens and unsupported browsers get `false`: the DOM page is always the baseline. */
 export function useCanRender3D(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }
