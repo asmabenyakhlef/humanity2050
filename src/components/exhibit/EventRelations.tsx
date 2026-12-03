@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { localize, type Locale } from "@/lib/i18n";
 import type { MuseumEvent } from "@/schemas/event";
@@ -42,9 +43,16 @@ export function EventRelations({ lang, dict, basedOn, inspired, exhibitions }: P
           <h2 id="exhibitions" className={headingClass}>{t.exhibitions}</h2>
           <ul className="mt-6 grid gap-4 lg:grid-cols-2">
             {exhibitions.map((exhibition) => (
-              <GlassPanel key={exhibition.slug} as="li" className="flex flex-col gap-3 p-6">
+              <GlassPanel key={exhibition.slug} as="li" interactive className="flex flex-col gap-3 p-6">
                 <ExhibitionTypeTag type={exhibition.type} dict={dict} />
-                <h3 className="font-display text-h3 text-fg-0">{localize(exhibition.title, lang)}</h3>
+                <h3 className="font-display text-h3 text-fg-0">
+                  <Link
+                    href={`/${lang}/exhibitions/${exhibition.slug}`}
+                    className="transition-colors after:absolute after:inset-0 after:rounded-panel hover:text-accent"
+                  >
+                    {localize(exhibition.title, lang)}
+                  </Link>
+                </h3>
                 <p className="text-sm text-fg-1">{localize(exhibition.summary, lang)}</p>
               </GlassPanel>
             ))}

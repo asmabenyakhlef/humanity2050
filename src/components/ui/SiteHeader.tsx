@@ -7,7 +7,8 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const items = [
     { href: `/${lang}/timeline`, label: dict.nav.timeline },
     { href: `/${lang}#discoveries`, label: dict.nav.discoveries },
-    { href: `/${lang}#exhibitions`, label: dict.nav.exhibitions },
+    { href: `/${lang}/exhibitions`, label: dict.nav.exhibitions },
+    { href: `/${lang}/tour`, label: dict.nav.tour },
     { href: `/${lang}/archive`, label: dict.nav.archive },
   ];
 

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FilterList } from "@/components/exhibit/FilterList";
+import { PresentMarker } from "@/components/exhibit/PresentMarker";
 import { TimelineEra } from "@/components/exhibit/TimelineEra";
 import { GlassPanel } from "@/components/ui/GlassPanel";
-import { yearOf } from "@/lib/date";
+import { groupByYear } from "@/lib/event";
 import { format, isLocale, type Locale } from "@/lib/i18n";
-import { PRESENT_YEAR } from "@/lib/timeline";
 import { Domain, type EventKind, type MuseumEvent } from "@/schemas/event";
 import { getDictionary, type Dictionary } from "@/server/dictionaries";
 import { getArchiveStats, searchEvents } from "@/server/queries/events";
@@ -39,11 +39,7 @@ export default async function TimelinePage({ params, searchParams }: PageProps<"
 
 type BodyProps = { searchParams: PageProps<"/[lang]/timeline">["searchParams"]; lang: Locale; dict: Dictionary };
 
-const byYear = (events: MuseumEvent[], kind: EventKind): [number, MuseumEvent[]][] => {
-  const years = new Map<number, MuseumEvent[]>();
-  for (const e of events) if (e.kind === kind) years.set(yearOf(e.date), [...(years.get(yearOf(e.date)) ?? []), e]);
-  return [...years];
-};
+const byYear = (events: MuseumEvent[], kind: EventKind) => groupByYear(events.filter((e) => e.kind === kind));
 
 async function TimelineBody({ searchParams, lang, dict }: BodyProps) {
   const { domain: raw } = await searchParams;
@@ -74,16 +70,7 @@ async function TimelineBody({ searchParams, lang, dict }: BodyProps) {
 
       <div className="lg:col-span-8 xl:col-span-9">
         <TimelineEra kind="historical" years={byYear(events, "historical")} lang={lang} dict={dict} />
-        <div className="my-16 flex flex-col gap-3">
-          <div className="flex items-center gap-4">
-            <span aria-hidden className="h-px flex-1 bg-violet" />
-            <p className="font-mono text-label uppercase tabular-nums text-violet">
-              {PRESENT_YEAR} — {dict.timeline.present}
-            </p>
-            <span aria-hidden className="h-px flex-1 bg-violet" />
-          </div>
-          <p className="text-center text-sm text-fg-1">{dict.timeline.presentNote}</p>
-        </div>
+        <PresentMarker label={dict.timeline.present} note={dict.timeline.presentNote} />
         <TimelineEra kind="speculative" years={byYear(events, "speculative")} lang={lang} dict={dict} />
       </div>
     </div>

@@ -13,7 +13,8 @@
     "timeline": "Chronologie",
     "discoveries": "Découvertes",
     "exhibitions": "Expositions",
-    "archive": "Archives"
+    "archive": "Archives",
+    "tour": "Visite guidée"
   },
   "kind": {
     "historical": "Histoire",
@@ -99,7 +100,8 @@
     "clear": "Effacer les filtres"
   },
   "footer": {
-    "note": "Prototype. Les pièces marquées « Brouillon » attendent la vérification de leurs sources.",
+    "project": "Un musée numérique conçu pour la Nuit de l’Info 2026 : l’humanité, vue depuis 2050.",
+    "credits": "Crédits : sources citées sur chaque fiche · Typographies Sora, Inter Tight et JetBrains Mono (SIL OFL)",
     "rights": "HUMANITY 2050"
   },
   "stage": {
@@ -129,5 +131,34 @@
     "count": "{count} pièces",
     "empty": "Aucune pièce de cette catégorie pour cette période.",
     "loading": "Chargement de la chronologie…"
+  },
+  "rooms": {
+    "title": "Expositions",
+    "intro": "Dix salles pour traverser quarante ans : d’abord les sept salles de la collection permanente, puis les expositions temporaires.",
+    "permanent": "La collection permanente",
+    "temporary": "Expositions temporaires",
+    "enter": "Entrer dans la salle",
+    "all": "Toutes les salles",
+    "years": "Années",
+    "threshold": "Le seuil de 2026 traverse cette salle."
+  },
+  "tour": {
+    "title": "Visite guidée",
+    "intro": "Dix étapes, de 2006 à 2046, à travers les salles du musée. Suivez le voyageur, une pièce après l’autre.",
+    "provisional": "Récit provisoire : le texte du scénario officiel sera ajouté. En attendant, chaque étape reprend le résumé de la pièce.",
+    "stops": "Les dix étapes",
+    "start": "Commencer la visite guidée",
+    "step": "Étape {current} sur {total}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer la visite",
+    "exit": "Quitter la visite",
+    "keys": "Flèches ← → pour avancer, Échap pour quitter.",
+    "curator": "Note du conservateur",
+    "narration": "Récit du voyageur",
+    "open": "Voir la pièce",
+    "room": "Salle",
+    "threshold": "Vous franchissez 2026 : au-delà, tout est spéculation.",
+    "progress": "Progression de la visite"
   }
 }

@@ -64,5 +64,7 @@ export async function loadExhibitions(): Promise<Exhibition[]> {
   );
   if (fallback) cacheLife("minutes");
   else cacheLife("days");
-  return data;
+  // Room order is editorial (content/seed order); rooms not in the seed go last, by slug.
+  const position = new Map(getValidatedSeed().exhibitions.map((x, i) => [x.slug, i]));
+  return data.toSorted((a, b) => (position.get(a.slug) ?? Infinity) - (position.get(b.slug) ?? Infinity));
 }

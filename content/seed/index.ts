@@ -37,6 +37,8 @@ import { events2045 } from "./2045";
 import { events2046 } from "./2046";
 import { themeExhibitions } from "./themes";
 
+export { tourStops } from "./tour";
+
 export const seedEvents = [
   ...events2006, ...events2007, ...events2008, ...events2012, ...events2015, ...events2016,
   ...events2018, ...events2019, ...events2020, ...events2021, ...events2022, ...events2023,

@@ -21,7 +21,7 @@ export function SiteNav({ items, lang, labels }: { items: NavItem[]; lang: Local
   }, [open]);
 
   const links = (
-    <ul className="flex flex-col lg:flex-row lg:items-center lg:gap-8">
+    <ul className="flex flex-col lg:flex-row lg:items-center lg:gap-6 xl:gap-8">
       {items.map((item) => (
         <li key={item.href}>
           <Link

@@ -1,9 +1,10 @@
 import "server-only";
-import { featuredSlugs, seedEvents, seedExhibitions } from "@content/seed";
+import { featuredSlugs, seedEvents, seedExhibitions, tourStops } from "@content/seed";
 import { MuseumEvent } from "@/schemas/event";
 import { Exhibition } from "@/schemas/exhibition";
+import { Tour, type TourStop } from "@/schemas/tour";
 
-export type ValidatedSeed = { events: MuseumEvent[]; exhibitions: Exhibition[]; featuredSlugs: string[] };
+export type ValidatedSeed = { events: MuseumEvent[]; exhibitions: Exhibition[]; featuredSlugs: string[]; tour: TourStop[] };
 
 let memo: ValidatedSeed | undefined;
 
@@ -23,6 +24,15 @@ export function getValidatedSeed(): ValidatedSeed {
   for (const slug of [...featuredSlugs, ...exhibitions.flatMap((x) => x.eventSlugs), ...events.flatMap((e) => e.basedOn ?? [])]) {
     if (!slugs.has(slug)) throw new Error(`Seed references unknown event "${slug}"`);
   }
-  memo = { events, exhibitions, featuredSlugs };
+  const tour = Tour.parse(tourStops);
+  const dates = new Map(events.map((e) => [e.slug, e.date]));
+  tour.forEach((stop, i) => {
+    const room = exhibitions.find((x) => x.slug === stop.room);
+    if (!room?.eventSlugs.includes(stop.event)) throw new Error(`Tour stop ${i + 1}: "${stop.event}" is not in room "${stop.room}"`);
+    const previous = tour[i - 1];
+    if (previous && (dates.get(previous.event) ?? "") > (dates.get(stop.event) ?? "")) throw new Error(`Tour stop ${i + 1} is out of chronological order`);
+  });
+  if (!dates.get(tour.at(-1)?.event ?? "")?.startsWith("2046")) throw new Error("The tour must end on 2046");
+  memo = { events, exhibitions, featuredSlugs, tour };
   return memo;
 }
