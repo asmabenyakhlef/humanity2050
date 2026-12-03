@@ -2,7 +2,8 @@
 
 import { use, useMemo } from "react";
 import type { ArtifactKind } from "@/config/artifacts";
-import type { Stop } from "@/lib/corridor";
+import { corridor } from "@/config/museum";
+import { withinRadius, type Stop } from "@/lib/corridor";
 import { PRESENT_YEAR } from "@/lib/timeline";
 import type { EventKind } from "@/schemas/event";
 import { useMuseumMaterials } from "./materials";
@@ -12,6 +13,7 @@ import { Corridor } from "./parts/Corridor";
 import { Door } from "./parts/Door";
 import { Effects, Lighting } from "./parts/Atmosphere";
 import { Exhibit } from "./parts/Exhibit";
+import { LightPool } from "./parts/LightPool";
 import { Ruler } from "./parts/Ruler";
 import type { Tier } from "./quality";
 import { useMuseum } from "./store";
@@ -40,10 +42,11 @@ export function MuseumScene({ stops, tier, reducedMotion, labels, models, onSele
     <>
       <Lighting palette={palette} />
       <CameraRig stops={stops} reducedMotion={reducedMotion} />
-      <Corridor stops={stops} tier={tier} palette={palette} materials={materials} />
-      <Ruler stops={stops} palette={palette} />
+      <Corridor stops={stops} index={index} tier={tier} palette={palette} materials={materials} />
+      <Ruler stops={stops} index={index} palette={palette} />
+      <LightPool stops={stops} palette={palette} />
       {stops.map((stop, i) =>
-        stop.type === "door" ? (
+        !withinRadius(i, index, corridor.renderRadius) ? null : stop.type === "door" ? (
           <Door key="door" z={stop.z} year={String(PRESENT_YEAR)} here={labels.here} palette={palette} materials={materials} />
         ) : (
           <Exhibit

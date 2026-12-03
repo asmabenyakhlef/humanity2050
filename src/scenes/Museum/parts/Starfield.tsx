@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-import { BufferAttribute, BufferGeometry } from "three";
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { BufferAttribute, BufferGeometry, type Points } from "three";
 import { stars } from "@/config/museum";
 
 const random = (seed: number) => {
@@ -22,11 +23,13 @@ function createStars(count: number) {
   return geometry;
 }
 
-export function Starfield({ count, color, z }: { count: number; color: string; z: number }) {
+export function Starfield({ count, color }: { count: number; color: string }) {
+  const points = useRef<Points>(null);
   const geometry = useMemo(() => createStars(count), [count]);
   useEffect(() => () => geometry.dispose(), [geometry]);
+  useFrame((state) => points.current?.position.copy(state.camera.position));
   return (
-    <points geometry={geometry} position={[0, 0, z]} frustumCulled={false}>
+    <points ref={points} geometry={geometry} frustumCulled={false}>
       <pointsMaterial color={color} size={stars.size} sizeAttenuation={false} transparent opacity={stars.opacity} fog={false} depthWrite={false} />
     </points>
   );

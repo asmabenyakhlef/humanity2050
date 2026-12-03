@@ -11,7 +11,7 @@ import type { MuseumPalette } from "../palette";
 import type { Tier } from "../quality";
 import { Panel } from "./Panel";
 import { GlassCase, Projector } from "./Showcase";
-import { Spotlight } from "./Spotlight";
+import { Beam } from "./Beam";
 
 type Props = {
   data: MuseumExhibit;
@@ -56,7 +56,7 @@ export function Exhibit({ data, side, z, active, kindLabel, hasModel, tier, redu
           />
         </Suspense>
       </group>
-      <Spotlight
+      <Beam
         color={future ? palette.future : palette.spot}
         active={active}
         dustCount={dust[tier]}

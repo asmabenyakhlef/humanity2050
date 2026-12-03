@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback } from "react";
-import { floor } from "@/config/museum";
+import { useCallback, useMemo } from "react";
+import { corridor, floor } from "@/config/museum";
 import type { Stop } from "@/lib/corridor";
 import { rulerMarks } from "@/lib/corridor";
 import { PRESENT_YEAR } from "@/lib/timeline";
@@ -36,8 +36,11 @@ function YearMark({ year, z, color, font }: { year: number; z: number; color: st
   );
 }
 
-export function Ruler({ stops, palette }: { stops: Stop[]; palette: MuseumPalette }) {
-  return rulerMarks(stops).map(({ year, z }) => (
+export function Ruler({ stops, index, palette }: { stops: Stop[]; index: number; palette: MuseumPalette }) {
+  const marks = useMemo(() => rulerMarks(stops), [stops]);
+  const center = stops[index]?.z ?? 0;
+  const reach = corridor.renderRadius * corridor.spacing;
+  return marks.filter(({ z }) => Math.abs(z - center) <= reach).map(({ year, z }) => (
     <YearMark key={year} year={year} z={z} color={year <= PRESENT_YEAR ? palette.past : palette.future} font={palette.fonts.mono} />
   ));
 }

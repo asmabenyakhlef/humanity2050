@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { pickLabExhibits } from "@/lib/corridor";
 import { isLocale } from "@/lib/i18n";
 import { MuseumLoader } from "@/scenes/Museum/MuseumLoader";
 import { getArtifactModels } from "@/server/assets";
@@ -22,7 +21,7 @@ export default async function LabPage({ params }: PageProps<"/[lang]/lab">) {
   return (
     <MuseumLoader
       lang={lang}
-      exhibits={pickLabExhibits(exhibits)}
+      exhibits={exhibits}
       models={models}
       labels={{ ...dict.museum, kind: dict.kind }}
     />

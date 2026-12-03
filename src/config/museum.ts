@@ -7,10 +7,14 @@ export const corridor = {
   endMargin: 16,
   wallMinOpacity: 0.12,
   stripHeight: 0.03,
+  renderRadius: 5,
+  lightNeighbours: 2,
 };
 
 export const camera = {
   fov: 45,
+  portraitAspect: 1.3,
+  maxFov: 80,
   near: 0.1,
   far: 140,
   eyeHeight: 1.65,

@@ -2,13 +2,13 @@
 
 import { MeshReflectorMaterial } from "@react-three/drei";
 import { corridor, floor, stars } from "@/config/museum";
-import { wallOpacity, type Stop } from "@/lib/corridor";
+import { wallOpacity, withinRadius, type Stop } from "@/lib/corridor";
 import type { MuseumMaterials } from "../materials";
 import type { MuseumPalette } from "../palette";
 import type { Tier } from "../quality";
 import { Starfield } from "./Starfield";
 
-type Props = { stops: Stop[]; tier: Tier; palette: MuseumPalette; materials: MuseumMaterials };
+type Props = { stops: Stop[]; index: number; tier: Tier; palette: MuseumPalette; materials: MuseumMaterials };
 
 const half = corridor.width / 2;
 
@@ -37,7 +37,7 @@ function Segment({ z, length, opacity, future, palette, materials }: { z: number
   );
 }
 
-export function Corridor({ stops, tier, palette, materials }: Props) {
+export function Corridor({ stops, index, tier, palette, materials }: Props) {
   const first = stops[0]?.z ?? 0;
   const last = stops.at(-1)?.z ?? 0;
   const start = first + corridor.startMargin;
@@ -70,6 +70,7 @@ export function Corridor({ stops, tier, palette, materials }: Props) {
         <planeGeometry args={[corridor.width, corridor.height]} />
       </mesh>
       {stops.map((stop, i) => {
+        if (!withinRadius(i, index, corridor.renderRadius)) return null;
         const from = i === 0 ? start : stop.z + corridor.spacing / 2;
         const to = i === stops.length - 1 ? end : stop.z - corridor.spacing / 2;
         const future = stop.type === "exhibit" && stop.exhibit.kind === "speculative";
@@ -85,7 +86,7 @@ export function Corridor({ stops, tier, palette, materials }: Props) {
           />
         );
       })}
-      <Starfield count={stars[tier]} color={palette.text} z={last} />
+      <Starfield count={stars[tier]} color={palette.text} />
     </>
   );
 }

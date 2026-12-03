@@ -80,8 +80,4 @@ export function wallOpacity(stops: Stop[], index: number): number {
   return 1 - (1 - corridor.wallMinOpacity) * progress;
 }
 
-export function pickLabExhibits(exhibits: MuseumExhibit[]): MuseumExhibit[] {
-  const past = exhibits.filter((e) => e.kind === "historical").at(-1);
-  const future = exhibits.find((e) => e.kind === "speculative");
-  return [past, future].filter((e): e is MuseumExhibit => e !== undefined);
-}
+export const withinRadius = (i: number, index: number, radius: number) => Math.abs(i - index) <= radius;
