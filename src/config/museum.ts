@@ -41,6 +41,8 @@ export const exhibit = {
   panel: { width: 1.6, height: 1, y: 2.35, frame: 0.04 },
   spot: { angle: 0.3, penumbra: 0.75, idle: 22, active: 70, distance: 12, decay: 2, damping: 4 },
   beam: { opacity: 0.1, radius: 0.85 },
+  open: { distance: 1.7, shift: 0.35, scale: 1.8, damping: 5 },
+  drag: { speed: 1.4, polar: 0.6 },
   hologram: { glow: 1.3, fillOpacity: 0.07, wireOpacity: 0.85, flickerSpeed: 11, flickerDepth: 0.3 },
 };
 
@@ -81,10 +83,11 @@ export const quality = {
 export const effects = {
   bloom: { threshold: 1, intensity: 0.9, radius: 0.7 },
   ao: { radius: 0.8, intensity: 2.4, falloff: 0.6 },
+  dof: { range: 1.2, bokeh: 4, damping: 4 },
   noise: 0.035,
   vignette: { offset: 0.25, darkness: 0.8 },
 };
 
 export const modelsPath = "/models";
 
-export const hud = { ease: [0.16, 1, 0.3, 1] as const, reveal: 0.4, reducedReveal: 0.15, shift: 8 };
+export const hud = { ease: [0.16, 1, 0.3, 1] as const, reveal: 0.4, panel: 0.6, reducedReveal: 0.15, shift: 8 };

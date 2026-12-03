@@ -2,17 +2,17 @@
 
 import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useReducedMotion } from "motion/react";
-import { useRouter } from "next/navigation";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { LabHud, type HudLabels } from "@/components/museum/LabHud";
+import { ExhibitPanel, type PanelLabels } from "@/components/museum/ExhibitPanel";
+import { LabHud } from "@/components/museum/LabHud";
 import type { ArtifactKind } from "@/config/artifacts";
 import { camera, quality } from "@/config/museum";
 import { buildStops, startView, type MuseumExhibit } from "@/lib/corridor";
 import type { Locale } from "@/lib/i18n";
 import { detectTier, type Tier } from "./quality";
 import { MuseumScene, type SceneLabels } from "./Scene";
-import { getMuseumState, goTo, resetMuseum, useMuseum } from "./store";
+import { getMuseumState, goTo, resetMuseum, setOpen, useMuseum } from "./store";
 import { useMuseumKeys } from "./useMuseumKeys";
 import { usePageVisible } from "./usePageVisible";
 
@@ -20,29 +20,29 @@ export type MuseumProps = {
   lang: Locale;
   exhibits: MuseumExhibit[];
   models: ArtifactKind[];
-  labels: HudLabels & SceneLabels;
+  labels: PanelLabels & SceneLabels;
 };
 
 export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
-  const router = useRouter();
   const reducedMotion = useReducedMotion() ?? false;
   const visible = usePageVisible();
   const [tier, setTier] = useState<Tier>(detectTier);
   const stops = useMemo(() => buildStops(exhibits), [exhibits]);
-  const { index, arrived } = useMuseum();
+  const { index, arrived, open } = useMuseum();
   const stop = stops[index];
-  const canEnter = arrived && stop?.type === "exhibit";
+  const canEnter = arrived && !open && stop?.type === "exhibit";
 
   useEffect(() => resetMuseum, []);
 
   const move = (delta: number) => goTo(Math.min(Math.max(getMuseumState().index + delta, 0), stops.length - 1));
   const enter = () => {
-    const current = stops[getMuseumState().index];
-    if (getMuseumState().arrived && current?.type === "exhibit") router.push(`/${lang}/event/${current.exhibit.slug}`);
+    const state = getMuseumState();
+    if (state.arrived && !state.open && stops[state.index]?.type === "exhibit") setOpen(true);
   };
+  const close = () => setOpen(false);
   const select = (i: number) => (i === getMuseumState().index ? enter() : goTo(i));
 
-  useMuseumKeys({ onPrevious: () => move(-1), onNext: () => move(1), onEnter: enter });
+  useMuseumKeys({ onPrevious: () => move(-1), onNext: () => move(1), onEnter: enter, onEscape: close });
 
   return (
     <div className="fixed inset-0 bg-void">
@@ -78,6 +78,11 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
         onNext={() => move(1)}
         onEnter={enter}
       />
+      <AnimatePresence>
+        {open && stop?.type === "exhibit" && (
+          <ExhibitPanel key={stop.exhibit.slug} exhibit={stop.exhibit} lang={lang} labels={labels} onClose={close} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

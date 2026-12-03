@@ -16,7 +16,7 @@ const fovFor = (aspect: number) => {
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 export function CameraRig({ stops, reducedMotion }: { stops: Stop[]; reducedMotion: boolean }) {
-  const { index } = useMuseum();
+  const { index, open } = useMuseum();
   const views = useMemo(
     () => stops.map((s) => ({ position: new Vector3(...s.view.position), target: new Vector3(...s.view.target) })),
     [stops],
@@ -61,7 +61,7 @@ export function CameraRig({ stops, reducedMotion }: { stops: Stop[]; reducedMoti
     cam.position.copy(t.position);
     if (!reducedMotion) cam.position.y += Math.sin(state.clock.elapsedTime * config.breatheSpeed) * config.breatheAmplitude;
     cam.lookAt(t.target);
-    const pointer = reducedMotion ? still : state.pointer;
+    const pointer = reducedMotion || open ? still : state.pointer;
     t.look.x = MathUtils.damp(t.look.x, pointer.x, config.parallaxDamping, delta);
     t.look.y = MathUtils.damp(t.look.y, pointer.y, config.parallaxDamping, delta);
     cam.rotateY(-t.look.x * config.parallaxYaw);

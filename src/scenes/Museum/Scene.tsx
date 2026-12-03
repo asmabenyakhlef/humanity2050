@@ -36,7 +36,7 @@ export function MuseumScene({ stops, tier, reducedMotion, labels, models, onSele
   const palette = useMemo(() => readMuseumPalette(), []);
   use(loadFonts(fontsOf(palette)));
   const materials = useMuseumMaterials(palette, tier);
-  const { index, arrived } = useMuseum();
+  const { index, arrived, open } = useMuseum();
 
   return (
     <>
@@ -54,7 +54,9 @@ export function MuseumScene({ stops, tier, reducedMotion, labels, models, onSele
             data={stop.exhibit}
             side={stop.side}
             z={stop.z}
+            view={stop.view}
             active={arrived && index === i}
+            opened={open && index === i}
             kindLabel={labels.kind[stop.exhibit.kind]}
             hasModel={models.includes(stop.exhibit.artifact)}
             tier={tier}

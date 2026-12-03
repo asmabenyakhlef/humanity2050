@@ -1,6 +1,6 @@
 import type { ArtifactKind } from "@/config/artifacts";
-import { camera, corridor } from "@/config/museum";
-import type { EventKind } from "@/schemas/event";
+import { camera, corridor, exhibit as exhibitConfig } from "@/config/museum";
+import type { Domain, EventKind } from "@/schemas/event";
 import { PRESENT_YEAR } from "./timeline";
 
 export type MuseumExhibit = {
@@ -10,6 +10,12 @@ export type MuseumExhibit = {
   label: string;
   title: string;
   artifact: ArtifactKind;
+  date: string;
+  dateLabel: string;
+  summary: string;
+  body: string;
+  domains: Domain[];
+  sources: { title: string; publisher: string; url: string }[];
 };
 
 export type Vec3 = [number, number, number];
@@ -81,3 +87,17 @@ export function wallOpacity(stops: Stop[], index: number): number {
 }
 
 export const withinRadius = (i: number, index: number, radius: number) => Math.abs(i - index) <= radius;
+
+export function openOffset(view: View, origin: Vec3): Vec3 {
+  const [px, py, pz] = view.position;
+  const [tx, ty, tz] = view.target;
+  const length = Math.hypot(tx - px, ty - py, tz - pz) || 1;
+  const [fx, fy, fz] = [(tx - px) / length, (ty - py) / length, (tz - pz) / length];
+  const side = Math.hypot(fz, fx) || 1;
+  const { distance, shift } = exhibitConfig.open;
+  return [
+    px + fx * distance + (fz / side) * shift - origin[0],
+    py + fy * distance - origin[1],
+    pz + fz * distance - (fx / side) * shift - origin[2],
+  ];
+}

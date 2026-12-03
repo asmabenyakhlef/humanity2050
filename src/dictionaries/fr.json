@@ -175,6 +175,11 @@
     "here": "vous êtes ici",
     "stop": "{year} — {title}",
     "controls": "← → se déplacer · E entrer · souris : regarder",
-    "year": "Année"
+    "year": "Année",
+    "close": "Fermer",
+    "closeKey": "Échap",
+    "openRecord": "Voir la fiche complète",
+    "sources": "Sources",
+    "domainsTitle": "Domaines"
   }
 }

@@ -23,7 +23,7 @@ export default async function LabPage({ params }: PageProps<"/[lang]/lab">) {
       lang={lang}
       exhibits={exhibits}
       models={models}
-      labels={{ ...dict.museum, kind: dict.kind }}
+      labels={{ ...dict.museum, kind: dict.kind, domains: dict.domains }}
     />
   );
 }
