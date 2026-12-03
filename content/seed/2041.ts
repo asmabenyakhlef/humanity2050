@@ -17,6 +17,7 @@ export const events2041: MuseumEventInput[] = [
     },
     domains: ["space", "society"],
     regions: ["global"],
+    basedOn: ["2021-ingenuity-first-flight-on-mars", "2021-james-webb-launch"],
     sources: [
       {
         title: "Moon to Mars — NASA’s Artemis Program",

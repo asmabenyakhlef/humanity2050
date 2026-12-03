@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Section } from "@/components/ui/Section";
 import { yearFraction, yearOf } from "@/lib/date";
 import { eraDot, eraText } from "@/lib/era";
@@ -30,8 +31,8 @@ export function TimelinePreview({ events, lang, dict }: Props) {
           <span className="h-px bg-era-history" style={{ width: pct(PRESENT_YEAR) }} />
           <span className="flex-1 border-t border-dashed border-era-future" />
         </div>
-        <span className="absolute top-0 bottom-7 w-px bg-signal" style={{ left: pct(PRESENT_YEAR) }}>
-          <span className="absolute -top-6 -translate-x-1/2 font-mono text-label uppercase text-fg-0">{t.present}</span>
+        <span className="absolute top-0 bottom-7 w-px bg-violet" style={{ left: pct(PRESENT_YEAR) }}>
+          <span className="absolute -top-6 -translate-x-1/2 font-mono text-label uppercase text-violet">{t.present}</span>
         </span>
         {events.map((event) => (
           <span
@@ -53,22 +54,26 @@ export function TimelinePreview({ events, lang, dict }: Props) {
         ))}
       </div>
 
-      <ol className="mt-12 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {events.map((event) => (
-          <li key={event.slug} className="border-b border-line">
-            <Link
-              href={`/${lang}/archive#${event.slug}`}
-              className="group flex min-h-11 items-baseline gap-4 py-4 pr-4 transition-colors hover:bg-bg-1"
-            >
+          <GlassPanel key={event.slug} as="li" kind={event.kind} interactive>
+            <Link href={`/${lang}/event/${event.slug}`} className="flex min-h-11 items-baseline gap-4 py-4 pl-5 pr-4">
               <span className={`font-mono text-label tabular-nums ${eraText[event.kind]}`}>{yearOf(event.date)}</span>
-              <span className="text-fg-1 transition-colors group-hover:text-fg-0">
+              <span className="text-fg-1">
                 {localize(event.title, lang)}
                 {event.kind === "speculative" && <span className="sr-only"> ({dict.kind.speculative})</span>}
               </span>
             </Link>
-          </li>
+          </GlassPanel>
         ))}
       </ol>
+
+      <Link
+        href={`/${lang}/timeline`}
+        className="mt-10 inline-flex min-h-12 items-center gap-3 rounded-label border border-accent bg-accent-tint px-6 font-mono text-label uppercase text-accent transition-colors hover:bg-accent hover:text-bg-0"
+      >
+        {t.cta} <span aria-hidden>→</span>
+      </Link>
     </Section>
   );
 }

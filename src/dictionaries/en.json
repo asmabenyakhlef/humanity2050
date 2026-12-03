@@ -56,7 +56,8 @@
       "eyebrow": "Timeline",
       "title": "Forty years, one line.",
       "intro": "Left of the present, sourced facts. Right of it, hypotheses built from real trends.",
-      "present": "Present"
+      "present": "Present",
+      "cta": "Explore the full timeline"
     },
     "discoveries": {
       "eyebrow": "Discoveries",
@@ -76,7 +77,9 @@
       "historical": "documented",
       "speculative": "speculative",
       "cta": "Open the archive"
-    }
+    },
+    "nodes": "Timeline markers",
+    "nodesHint": "Hover a marker or move through them with the keyboard (← →)."
   },
   "archive": {
     "title": "Archive",
@@ -87,10 +90,44 @@
     "loading": "Loading records…",
     "sources": "Sources",
     "trendSources": "Real trends behind this hypothesis",
-    "draftNote": "Draft: sources awaiting verification."
+    "draftNote": "Draft: sources awaiting verification.",
+    "filters": "Filters",
+    "era": "Era",
+    "all": "All",
+    "category": "Category",
+    "years": "Years",
+    "clear": "Clear filters"
   },
   "footer": {
     "note": "Prototype. Records marked “Draft” are awaiting source verification.",
     "rights": "HUMANITY 2050"
+  },
+  "stage": {
+    "present": "Present",
+    "open": "Open record"
+  },
+  "event": {
+    "back": "Back to the archive",
+    "previous": "Previous record",
+    "next": "Next record",
+    "speculativeNotice": "Speculative record: this scenario is imagined from real trends. It does not describe facts.",
+    "basedOn": "Built on these real events",
+    "inspired": "Futures imagined from this event",
+    "exhibitions": "Shown in",
+    "coverPending": "Image being acquired",
+    "coverSpeculative": "Illustration to come — imagined scenario"
+  },
+  "exhibition": {
+    "permanent": "Permanent collection",
+    "temporary": "Temporary exhibition"
+  },
+  "timeline": {
+    "title": "Timeline",
+    "intro": "Every record in the museum, year by year. The solid line links documented facts; the dashed line, imagined futures.",
+    "present": "Present",
+    "presentNote": "Documented history stops here. Beyond this line, everything is speculation.",
+    "count": "{count} records",
+    "empty": "No record in this category for this period.",
+    "loading": "Loading the timeline…"
   }
 }

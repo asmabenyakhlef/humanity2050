@@ -13,7 +13,7 @@ export default async function MuseumLayout({ children, params }: LayoutProps<"/[
     <>
       <a
         href="#main"
-        className="sr-only z-50 bg-signal px-4 py-3 font-mono text-label uppercase text-bg-0 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-50 bg-accent px-4 py-3 font-mono text-label uppercase text-bg-0 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {dict.a11y.skip}
       </a>

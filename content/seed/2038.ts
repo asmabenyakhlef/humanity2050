@@ -17,8 +17,16 @@ export const events2038: MuseumEventInput[] = [
     },
     domains: ["science", "technology"],
     regions: ["global"],
+    basedOn: ["2022-nif-fusion-ignition"],
     sources: [
       { title: "ITER — the way to new energy", publisher: "ITER Organization", url: "https://www.iter.org/", accessed: "2026-12-03" },
+      {
+        title: "A shot for the ages: Fusion ignition breakthrough hailed as ‘one of the most impressive scientific feats of the 21st century’",
+        publisher: "Lawrence Livermore National Laboratory",
+        url: "https://www.llnl.gov/article/49301/lawrence-livermore-national-laboratory-achieves-fusion-ignition",
+        date: "2022-12-14",
+        accessed: "2026-12-03",
+      },
     ],
   },
 ];

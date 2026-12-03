@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ArchiveFilters } from "@/components/exhibit/ArchiveFilters";
 import { ArchiveRecord } from "@/components/exhibit/ArchiveRecord";
 import { SearchForm } from "@/components/exhibit/SearchForm";
+import { yearOf } from "@/lib/date";
 import { format, isLocale, type Locale } from "@/lib/i18n";
+import { Domain, EventKind } from "@/schemas/event";
 import { getDictionary, type Dictionary } from "@/server/dictionaries";
-import { searchEvents } from "@/server/queries/events";
+import { getArchiveStats, searchEvents } from "@/server/queries/events";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/archive">): Promise<Metadata> {
   const { lang } = await params;
@@ -21,7 +24,7 @@ export default async function ArchivePage({ params, searchParams }: PageProps<"/
   return (
     <div className="shell py-16 lg:py-24">
       <header className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-        <h1 className="font-display text-h1 text-fg-0 lg:col-span-5">{dict.archive.title}</h1>
+        <h1 className="font-display text-h1 font-light text-fg-0 lg:col-span-5">{dict.archive.title}</h1>
         <p className="max-w-reading text-lede text-fg-1 lg:col-span-6 lg:col-start-7 lg:pt-4">{dict.archive.intro}</p>
       </header>
       {/* searchParams is request-time data: stream it inside Suspense (Cache Components). */}
@@ -45,27 +48,46 @@ type ResultsProps = {
   dict: Dictionary;
 };
 
+const param = (value: string | string[] | undefined) => (typeof value === "string" ? value.trim() : "");
+
 async function ArchiveResults({ searchParams, lang, dict }: ResultsProps) {
-  const { q } = await searchParams;
-  const query = typeof q === "string" ? q.trim() : "";
-  const results = await searchEvents(query, lang);
+  const raw = await searchParams;
+  const query = param(raw.q);
+  // Unknown filter values are ignored rather than trusted.
+  const kind = EventKind.safeParse(param(raw.era)).data;
+  const domain = Domain.safeParse(param(raw.domain)).data;
+
+  const [results, stats] = await Promise.all([searchEvents({ query, kind, domain }, lang), getArchiveStats()]);
   const status = query
     ? format(dict.archive.results, { count: results.length, query })
     : format(dict.archive.count, { count: results.length });
 
+  const years = new Map<number, (typeof results)[number]>();
+  for (const event of results) if (!years.has(yearOf(event.date))) years.set(yearOf(event.date), event);
+
   return (
-    <div className="mt-16">
-      <SearchForm lang={lang} dict={dict} defaultValue={query} />
-      <p role="status" className="mt-10 font-mono text-label uppercase text-fg-1">{status}</p>
-      {results.length === 0 ? (
-        <p className="mt-8 text-lede text-fg-1">{dict.archive.empty}</p>
-      ) : (
-        <div className="mt-6">
-          {results.map((event) => (
-            <ArchiveRecord key={event.slug} event={event} lang={lang} dict={dict} />
-          ))}
-        </div>
-      )}
+    <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-4 xl:col-span-3">
+        <ArchiveFilters
+          lang={lang}
+          dict={dict}
+          active={{ q: query, era: kind, domain }}
+          domains={[...stats.domains].sort((a, b) => b[1] - a[1])}
+          years={[...years].map(([year, e]) => ({ year, slug: e.slug, kind: e.kind }))}
+        />
+      </div>
+      <div className="lg:col-span-8 xl:col-span-9">
+        <p role="status" className="font-mono text-label uppercase text-fg-1">{status}</p>
+        {results.length === 0 ? (
+          <p className="mt-8 text-lede text-fg-1">{dict.archive.empty}</p>
+        ) : (
+          <div className="mt-6 flex flex-col gap-4">
+            {results.map((event) => (
+              <ArchiveRecord key={event.slug} event={event} lang={lang} dict={dict} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

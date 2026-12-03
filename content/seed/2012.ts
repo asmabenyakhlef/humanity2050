@@ -4,7 +4,7 @@ export const events2012: MuseumEventInput[] = [
   {
     slug: "2012-crispr-cas9-gene-editing",
     kind: "historical",
-    status: "draft",
+    status: "verified",
     date: "2012",
     title: { en: "CRISPR-Cas9 becomes a programmable gene editor", fr: "CRISPR-Cas9 devient un outil d’édition génétique" },
     summary: {
@@ -23,7 +23,14 @@ export const events2012: MuseumEventInput[] = [
         title: "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity",
         publisher: "Science",
         url: "https://doi.org/10.1126/science.1225829",
-        date: "2012",
+        date: "2012-08-17",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "Emmanuelle Charpentier honoured with the 2020 Nobel Prize in Chemistry",
+        publisher: "Max Planck Society",
+        url: "https://www.mpg.de/15502390/emmanuelle-charpentier-2020-nobel-prize-in-chemistry",
+        date: "2020-10-07",
         accessed: "2026-12-03",
       },
     ],

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono, Sora } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/lib/i18n";
 import { StageLoader } from "@/scenes/StageLoader";
 import { getDictionary } from "@/server/dictionaries";
-import { getTimelineMarkers } from "@/server/queries/events";
+import { getTimelineNodes } from "@/server/queries/events";
 import "../globals.css";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
+const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
 const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
@@ -28,12 +28,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const markers = await getTimelineMarkers();
+  const [dict, nodes] = await Promise.all([getDictionary(lang), getTimelineNodes(lang)]);
 
   return (
-    <html lang={lang} className={`${fraunces.variable} ${interTight.variable} ${jetbrains.variable}`}>
+    <html lang={lang} data-scroll-behavior="smooth" className={`${sora.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body>
-        <StageLoader markers={markers} />
+        <StageLoader nodes={nodes} lang={lang} labels={dict.stage} />
         {children}
       </body>
     </html>

@@ -56,7 +56,8 @@
       "eyebrow": "Chronologie",
       "title": "Quarante ans, une seule ligne.",
       "intro": "À gauche du présent, des faits sourcés. À droite, des hypothèses construites à partir de tendances réelles.",
-      "present": "Présent"
+      "present": "Présent",
+      "cta": "Parcourir la chronologie complète"
     },
     "discoveries": {
       "eyebrow": "Découvertes",
@@ -76,7 +77,9 @@
       "historical": "documentées",
       "speculative": "spéculatives",
       "cta": "Ouvrir les archives"
-    }
+    },
+    "nodes": "Repères de la chronologie",
+    "nodesHint": "Survolez un repère ou parcourez-les au clavier (← →)."
   },
   "archive": {
     "title": "Archives",
@@ -87,10 +90,44 @@
     "loading": "Chargement des pièces…",
     "sources": "Sources",
     "trendSources": "Tendances réelles à l’origine de cette hypothèse",
-    "draftNote": "Brouillon : sources en cours de vérification."
+    "draftNote": "Brouillon : sources en cours de vérification.",
+    "filters": "Filtres",
+    "era": "Époque",
+    "all": "Tout",
+    "category": "Catégorie",
+    "years": "Années",
+    "clear": "Effacer les filtres"
   },
   "footer": {
     "note": "Prototype. Les pièces marquées « Brouillon » attendent la vérification de leurs sources.",
     "rights": "HUMANITY 2050"
+  },
+  "stage": {
+    "present": "Présent",
+    "open": "Ouvrir la pièce"
+  },
+  "event": {
+    "back": "Retour aux archives",
+    "previous": "Pièce précédente",
+    "next": "Pièce suivante",
+    "speculativeNotice": "Pièce spéculative : ce scénario est imaginé à partir de tendances réelles. Il ne décrit pas des faits.",
+    "basedOn": "Fondé sur ces faits réels",
+    "inspired": "Futurs imaginés à partir de ce fait",
+    "exhibitions": "Présenté dans",
+    "coverPending": "Visuel en cours d’acquisition",
+    "coverSpeculative": "Illustration à venir — scénario imaginé"
+  },
+  "exhibition": {
+    "permanent": "Collection permanente",
+    "temporary": "Exposition temporaire"
+  },
+  "timeline": {
+    "title": "Chronologie",
+    "intro": "Toutes les pièces du musée, année par année. Le trait plein relie les faits documentés ; le pointillé, les futurs imaginés.",
+    "present": "Présent",
+    "presentNote": "Ici s’arrête l’histoire documentée. Au-delà, tout est spéculation.",
+    "count": "{count} pièces",
+    "empty": "Aucune pièce de cette catégorie pour cette période.",
+    "loading": "Chargement de la chronologie…"
   }
 }

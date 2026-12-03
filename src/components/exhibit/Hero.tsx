@@ -1,17 +1,21 @@
 import { Reveal } from "@/components/ui/Reveal";
 import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/server/dictionaries";
+import type { TimelineNode } from "@/server/queries/events";
 import { SearchForm } from "./SearchForm";
+import { TimelineNodeLinks } from "./TimelineNodeLinks";
 
-/** Transparent so the 3D stage (rendered behind, in the root layout) shows through. */
-export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+type Props = { lang: Locale; dict: Dictionary; nodes: TimelineNode[] };
+
+/** Transparent so the 3D stage (root layout, behind) shows through its empty lower-left area. */
+export function Hero({ lang, dict, nodes }: Props) {
   return (
     <section aria-labelledby="hero-title" className="min-h-hero flex flex-col">
-      <div className="shell flex flex-1 flex-col justify-between gap-16 pb-10 pt-16 lg:pt-24">
+      <div className="shell flex flex-1 flex-col justify-between gap-16 pb-10 pt-16 lg:pt-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-10">
-            <p className="font-mono text-label uppercase text-fg-1">{dict.home.eyebrow}</p>
-            <h1 id="hero-title" className="mt-6 font-display text-display text-balance text-fg-0">
+            <p className="font-mono text-label uppercase text-accent">{dict.home.eyebrow}</p>
+            <h1 id="hero-title" className="mt-6 font-display text-display font-light text-balance text-fg-0">
               {dict.home.title}
             </h1>
           </Reveal>
@@ -20,12 +24,15 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <SearchForm lang={lang} dict={dict} id="hero-search" />
           </Reveal>
         </div>
-        <a
-          href="#timeline"
-          className="inline-flex min-h-11 items-center gap-3 self-start font-mono text-label uppercase text-fg-1 transition-colors hover:text-fg-0"
-        >
-          <span aria-hidden>↓</span> {dict.nav.timeline}
-        </a>
+        <div className="lg:w-7/12">
+          <TimelineNodeLinks
+            nodes={nodes}
+            lang={lang}
+            label={dict.home.nodes}
+            hint={dict.home.nodesHint}
+            speculative={dict.kind.speculative}
+          />
+        </div>
       </div>
     </section>
   );

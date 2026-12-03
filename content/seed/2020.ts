@@ -4,7 +4,7 @@ export const events2020: MuseumEventInput[] = [
   {
     slug: "2020-covid-19-pandemic",
     kind: "historical",
-    status: "draft",
+    status: "verified",
     date: "2020-03-11",
     title: { en: "WHO declares COVID-19 a pandemic", fr: "L’OMS qualifie la COVID-19 de pandémie" },
     summary: {
@@ -23,6 +23,13 @@ export const events2020: MuseumEventInput[] = [
         title: "CDC Museum COVID-19 Timeline",
         publisher: "Centers for Disease Control and Prevention",
         url: "https://www.cdc.gov/museum/timeline/covid19.html",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "WHO characterizes COVID-19 as a pandemic",
+        publisher: "Pan American Health Organization (PAHO/WHO)",
+        url: "https://www.paho.org/en/news/11-3-2020-who-characterizes-covid-19-pandemic",
+        date: "2020-03-11",
         accessed: "2026-12-03",
       },
     ],

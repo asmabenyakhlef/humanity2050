@@ -8,15 +8,16 @@ description: HUMANITY 2050 visual identity and UI/UX rules — design tokens (co
 The interface is a museum built in 2050 looking back. It should feel **archival, calm and precise**, not sci-fi neon. Think curated exhibition + scientific instrument.
 
 ## Identity
-- Mood: quiet, luminous, editorial. Darkness as gallery space; light used sparingly to direct attention.
+- Mood: a holographic museum seen from 2050: deep navy space, layered depth (soft radial light + fine grid on `html`), luminous lines. Premium and restrained, never flashy.
 - Two eras, one system: **History (2006–2026)** uses warm archival tones; **Speculative (2026–2046)** uses cool spectral tones. The shift must be visible at a glance.
-- Never: purple-to-blue gradients, glassmorphism everywhere, glowing cards, emoji icons, stock "AI" hero layouts (centered headline + gradient blob + 3 feature cards), generic rounded-xl card grids.
+- Never: purple-to-blue gradients, glass on everything (only content panels and chrome), glowing cards, random glow, emoji icons, stock "AI" hero layouts (centered headline + gradient blob + 3 feature cards), generic rounded-xl card grids.
 
 ## Tokens
 Defined once in `src/app/globals.css` (`@theme static`; Tailwind's default palette and breakpoints are removed). Read that file for values; components use the generated utilities only.
-- Color: `bg-0/1/2` surfaces, `fg-0/1/2` text (`fg-2` is the smallest allowed text color, 5.7:1), `line`/`line-strong` rules, `era-history` (amber) / `era-future` (cyan) + `-tint`, `signal` for focus/active.
-- Type: `font-display` (Fraunces: headings, big years), `font-body` (Inter Tight), `font-mono` (JetBrains Mono: dates, labels). Sizes `text-display/h1/h2/h3/lede/body/label`, fluid with built-in line-height and tracking.
-- Layout: `shell` (page container + gutters), `max-w-reading` (68ch), `min-h-hero`, `rounded-label` (2px).
+- Color: `bg-0/1/2` navy surfaces, `fg-0/1/2` text (`fg-2` is the smallest allowed text color, 6.7:1), `line`/`line-strong` cyan-tinted rules, `accent` electric cyan (links, active, focus, key lines) + `accent-tint`, `violet` sparingly (present marker, selection, exhibition indices), `era-history` (amber) / `era-future` (cyan) + `-tint`, `glass`/`glass-strong`/`glass-border(-hover)`, `grid-cell`/`grid-section` (3D floor).
+- Glass: `glass` utility (or `<GlassPanel>` with `kind` for the era bar, `interactive` for hover) on cards and entries; header uses `bg-glass-strong backdrop-blur-glass`. Never put a background on `body` (it hides the canvas).
+- Type: `font-display` (Sora, light/extralight: headings, big years), `font-body` (Inter Tight), `font-mono` (JetBrains Mono: dates, labels). Sizes `text-display/h1/h2/h3/lede/body/label`, fluid with built-in line-height and tracking.
+- Layout: `shell` (page container + gutters), `max-w-reading` (68ch), `min-h-hero`, `rounded-label` (2px), `rounded-panel` (6px).
 - Motion: `animate-reveal` (CSS entrance), `reveal-on-scroll` (scroll-driven, no JS), `ease-out-expo`.
 - Fonts load via `next/font` with the `variable` option on `<html>`; no font `<link>` tags.
 - Years and dates in `font-mono`, tabular numerals. Speculative = dashed/hollow/cyan; history = solid/amber.
@@ -44,5 +45,5 @@ Defined once in `src/app/globals.css` (`@theme static`; Tailwind's default palet
 - [ ] Only token utilities, no arbitrary values (`[#hex]`, `[13px]`)
 - [ ] Era (history vs. speculative) identifiable without reading
 - [ ] Passes the anti-generic list above
-- [ ] Keyboard focus visible (`outline-signal`), reduced motion handled
+- [ ] Keyboard focus visible (accent outline), reduced motion handled
 - [ ] Works at 360px and 1440px

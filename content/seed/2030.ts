@@ -17,6 +17,7 @@ export const events2030: MuseumEventInput[] = [
     },
     domains: ["climate", "society"],
     regions: ["global"],
+    basedOn: ["2022-kunming-montreal-biodiversity-framework", "2015-paris-agreement"],
     sources: [
       {
         title: "2030 Targets (with Guidance Notes) — Kunming-Montreal Global Biodiversity Framework",

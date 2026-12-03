@@ -28,7 +28,7 @@ export function SiteNav({ items, lang, labels }: { items: NavItem[]; lang: Local
             href={item.href}
             onClick={() => setOpen(false)}
             aria-current={pathname === item.href ? "page" : undefined}
-            className="flex min-h-11 items-center border-b border-line text-lede text-fg-1 transition-colors hover:text-fg-0 aria-[current=page]:text-fg-0 lg:border-0 lg:text-sm"
+            className="flex min-h-11 items-center border-b border-line text-lede text-fg-1 transition-colors hover:text-accent aria-[current=page]:text-accent lg:border-0 lg:text-sm"
           >
             {item.label}
           </Link>
@@ -46,11 +46,11 @@ export function SiteNav({ items, lang, labels }: { items: NavItem[]; lang: Local
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 items-center border border-line-strong px-4 font-mono text-label uppercase text-fg-0 lg:hidden"
+        className="inline-flex min-h-11 items-center rounded-label border border-glass-border px-4 font-mono text-label uppercase text-fg-0 lg:hidden"
       >
         {open ? labels.close : labels.menu}
       </button>
-      <div id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-16 border-b border-line bg-bg-0 lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-16 border-b border-glass-border bg-glass-strong backdrop-blur-glass lg:hidden">
         <div className="shell pb-8 pt-2">{links}</div>
       </div>
     </nav>

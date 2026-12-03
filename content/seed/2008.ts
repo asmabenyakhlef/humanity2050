@@ -4,7 +4,7 @@ export const events2008: MuseumEventInput[] = [
   {
     slug: "2008-lehman-brothers-bankruptcy",
     kind: "historical",
-    status: "draft",
+    status: "verified",
     date: "2008-09-15",
     title: { en: "Lehman Brothers files for bankruptcy", fr: "Lehman Brothers se déclare en faillite" },
     summary: {

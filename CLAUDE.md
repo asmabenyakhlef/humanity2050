@@ -18,7 +18,7 @@ src/
   app/                 routes; Server Components by default
     globals.css        Tailwind import + @theme tokens (source of truth)
     [lang]/layout.tsx  root layout: <html lang>, fonts, persistent <Stage/>
-    [lang]/(museum)/   visitor routes: /, /archive, later /era/[era], /event/[slug]
+    [lang]/(museum)/   visitor routes: /, /timeline, /archive, /event/[slug], later /era/[era]
     api/               route handlers only when the client must fetch
   dictionaries/        fr.json (default), en.json — UI strings
   components/ui/       DOM primitives

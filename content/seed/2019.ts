@@ -4,7 +4,7 @@ export const events2019: MuseumEventInput[] = [
   {
     slug: "2019-first-black-hole-image",
     kind: "historical",
-    status: "draft",
+    status: "verified",
     date: "2019-04-10",
     title: { en: "First image of a black hole", fr: "Première image d’un trou noir" },
     summary: {
@@ -23,6 +23,13 @@ export const events2019: MuseumEventInput[] = [
         title: "Astronomers Capture First Image of a Black Hole",
         publisher: "European Southern Observatory (ESO)",
         url: "https://www.eso.org/public/news/eso1907/",
+        date: "2019-04-10",
+        accessed: "2026-12-03",
+      },
+      {
+        title: "Astronomers capture first image of a black hole",
+        publisher: "U.S. National Science Foundation",
+        url: "https://www.nsf.gov/news/astronomers-capture-first-image-black-hole",
         date: "2019-04-10",
         accessed: "2026-12-03",
       },
