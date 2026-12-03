@@ -160,5 +160,21 @@
     "room": "Room",
     "threshold": "You are crossing 2026: beyond this point, everything is speculation.",
     "progress": "Tour progress"
+  },
+  "museum": {
+    "title": "The museum",
+    "labTitle": "Museum lab",
+    "loading": "Opening the museum…",
+    "noWebgl": "Your browser cannot display the 3D museum. Every exhibit is still available here and in classic mode.",
+    "classic": "Classic mode",
+    "region": "Three-dimensional museum",
+    "previous": "Previous exhibit",
+    "next": "Next exhibit",
+    "enterKey": "E",
+    "enter": "enter",
+    "here": "you are here",
+    "stop": "{year} — {title}",
+    "controls": "← → move · E enter · mouse: look around",
+    "year": "Year"
   }
 }

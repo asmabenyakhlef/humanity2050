@@ -1,0 +1,51 @@
+export const artifactKinds = ["phone", "helix", "rocket", "satellite", "chip", "robotArm", "globe", "artifact"] as const;
+export type ArtifactKind = (typeof artifactKinds)[number];
+
+export const isArtifactKind = (value: string): value is ArtifactKind => artifactKinds.some((kind) => kind === value);
+
+const artifactBySlug: Record<string, ArtifactKind> = {
+  "2006-induced-pluripotent-stem-cells": "helix",
+  "2007-iphone-goes-on-sale": "phone",
+  "2008-lehman-brothers-bankruptcy": "artifact",
+  "2012-crispr-cas9-gene-editing": "helix",
+  "2015-paris-agreement": "globe",
+  "2016-gravitational-waves-detected": "satellite",
+  "2016-alphago-defeats-lee-sedol": "chip",
+  "2018-waymo-one-robotaxi-service": "chip",
+  "2019-first-black-hole-image": "satellite",
+  "2020-covid-19-pandemic": "helix",
+  "2021-james-webb-launch": "satellite",
+  "2021-ingenuity-first-flight-on-mars": "rocket",
+  "2022-dart-asteroid-deflection": "satellite",
+  "2022-world-population-8-billion": "globe",
+  "2022-chatgpt-public-release": "chip",
+  "2022-nif-fusion-ignition": "artifact",
+  "2022-kunming-montreal-biodiversity-framework": "globe",
+  "2023-first-crispr-therapy-approved": "helix",
+  "2023-cop28-fossil-fuel-transition": "globe",
+  "2024-eu-ai-act-in-force": "chip",
+  "2024-nobel-protein-structure-ai": "helix",
+  "2025-first-year-above-1-5c": "globe",
+  "2029-apophis-close-flyby": "satellite",
+  "2029-public-register-of-ai-models": "chip",
+  "2030-thirty-by-thirty-census": "globe",
+  "2031-driverless-rural-shuttles": "chip",
+  "2032-one-injection-sickle-cell-treatment": "helix",
+  "2032-solar-largest-power-source": "satellite",
+  "2033-early-warnings-for-everyone": "phone",
+  "2034-vaccine-within-100-days": "helix",
+  "2035-lab-grown-liver-tissue": "helix",
+  "2035-half-of-new-cars-electric": "artifact",
+  "2036-ai-designed-antibiotic": "chip",
+  "2037-care-robots-at-home": "robotArm",
+  "2038-fusion-electricity-grid": "artifact",
+  "2039-translation-for-every-language": "phone",
+  "2040-almost-everyone-online": "globe",
+  "2041-first-crewed-mars-landing": "rocket",
+  "2043-robots-build-lunar-habitat": "robotArm",
+  "2044-possible-sign-of-life-on-exoplanet": "satellite",
+  "2045-a-third-of-the-ocean-protected": "globe",
+  "2046-assembly-for-future-generations": "artifact",
+};
+
+export const artifactFor = (slug: string): ArtifactKind => artifactBySlug[slug] ?? "artifact";

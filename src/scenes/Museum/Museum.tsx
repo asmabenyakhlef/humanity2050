@@ -1,0 +1,83 @@
+"use client";
+
+import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
+import { useReducedMotion } from "motion/react";
+import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { LabHud, type HudLabels } from "@/components/museum/LabHud";
+import type { ArtifactKind } from "@/config/artifacts";
+import { camera, quality } from "@/config/museum";
+import { buildStops, startView, type MuseumExhibit } from "@/lib/corridor";
+import type { Locale } from "@/lib/i18n";
+import { detectTier, type Tier } from "./quality";
+import { MuseumScene, type SceneLabels } from "./Scene";
+import { getMuseumState, goTo, resetMuseum, useMuseum } from "./store";
+import { useMuseumKeys } from "./useMuseumKeys";
+import { usePageVisible } from "./usePageVisible";
+
+export type MuseumProps = {
+  lang: Locale;
+  exhibits: MuseumExhibit[];
+  models: ArtifactKind[];
+  labels: HudLabels & SceneLabels;
+};
+
+export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
+  const router = useRouter();
+  const reducedMotion = useReducedMotion() ?? false;
+  const visible = usePageVisible();
+  const [tier, setTier] = useState<Tier>(detectTier);
+  const stops = useMemo(() => buildStops(exhibits), [exhibits]);
+  const { index, arrived } = useMuseum();
+  const stop = stops[index];
+  const canEnter = arrived && stop?.type === "exhibit";
+
+  useEffect(() => resetMuseum, []);
+
+  const move = (delta: number) => goTo(Math.min(Math.max(getMuseumState().index + delta, 0), stops.length - 1));
+  const enter = () => {
+    const current = stops[getMuseumState().index];
+    if (getMuseumState().arrived && current?.type === "exhibit") router.push(`/${lang}/event/${current.exhibit.slug}`);
+  };
+  const select = (i: number) => (i === getMuseumState().index ? enter() : goTo(i));
+
+  useMuseumKeys({ onPrevious: () => move(-1), onNext: () => move(1), onEnter: enter });
+
+  return (
+    <div className="fixed inset-0 bg-void">
+      <Canvas
+        aria-hidden
+        frameloop={visible ? "always" : "never"}
+        dpr={[1, quality.maxDpr[tier]]}
+        performance={{ min: quality.minPerformance }}
+        gl={{ antialias: false, powerPreference: "high-performance", stencil: false }}
+        camera={{ fov: camera.fov, near: camera.near, far: camera.far, position: startView(stops) }}
+      >
+        <PerformanceMonitor bounds={() => [quality.fpsDecline, quality.fpsIncline]} onDecline={() => setTier("low")} />
+        <AdaptiveDpr pixelated />
+        <Suspense fallback={null}>
+          <MuseumScene
+            stops={stops}
+            tier={tier}
+            reducedMotion={reducedMotion}
+            labels={labels}
+            models={models}
+            onSelect={select}
+          />
+        </Suspense>
+      </Canvas>
+      <LabHud
+        lang={lang}
+        labels={labels}
+        stop={stop}
+        canEnter={canEnter}
+        atStart={index === 0}
+        atEnd={index === stops.length - 1}
+        onPrevious={() => move(-1)}
+        onNext={() => move(1)}
+        onEnter={enter}
+      />
+    </div>
+  );
+}

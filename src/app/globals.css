@@ -28,6 +28,16 @@
   --color-grid-section: #17466a;
   --color-transparent: transparent;
 
+  /* Immersive museum (3D + HUD). Opaque values so WebGL can read them. */
+  --color-void: #07080a;
+  --color-museum-wall: #1b1c21;
+  --color-museum-floor: #0a0b0d;
+  --color-museum-panel: #0d0e11;
+  --color-museum-pedestal: #e6e3dc;
+  --color-museum-artifact: #b8925a;
+  --color-museum-spot: #ffd8a8;
+  --color-museum-present: #f4f1ea;
+
   /* Font variables are set on <html> by next/font in [lang]/layout.tsx. */
   --font-display: var(--font-sora), system-ui, sans-serif;
   --font-body: var(--font-inter-tight), system-ui, sans-serif;

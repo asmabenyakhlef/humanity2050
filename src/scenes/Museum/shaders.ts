@@ -1,0 +1,92 @@
+"use client";
+
+import { AdditiveBlending, Color, DoubleSide, type ShaderMaterialParameters } from "three";
+
+const beamVertex = `
+uniform float uHeight;
+varying float vY;
+varying vec3 vNormal;
+varying vec3 vView;
+void main() {
+  vY = position.y / uHeight + 0.5;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vNormal = normalize(normalMatrix * normal);
+  vView = normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv;
+}`;
+
+const beamFragment = `
+uniform vec3 uColor;
+uniform float uOpacity;
+varying float vY;
+varying vec3 vNormal;
+varying vec3 vView;
+void main() {
+  float edge = pow(abs(dot(vNormal, vView)), 1.5);
+  float fade = smoothstep(0.0, 0.35, vY) * mix(0.2, 1.0, vY);
+  gl_FragColor = vec4(uColor, uOpacity * edge * fade);
+}`;
+
+export function beamParameters(color: string, opacity: number, height: number): ShaderMaterialParameters {
+  return {
+    uniforms: { uColor: { value: new Color(color) }, uOpacity: { value: opacity }, uHeight: { value: height } },
+    vertexShader: beamVertex,
+    fragmentShader: beamFragment,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    side: DoubleSide,
+  };
+}
+
+const dustVertex = `
+uniform float uTime;
+uniform float uHeight;
+uniform float uSize;
+uniform float uPixelRatio;
+uniform float uRise;
+uniform float uSway;
+attribute float aSeed;
+varying float vAlpha;
+void main() {
+  vec3 p = position;
+  p.y = mod(p.y + uTime * uRise * (0.5 + aSeed), uHeight);
+  p.x += sin(uTime * 0.3 + aSeed * 6.283) * uSway;
+  p.z += cos(uTime * 0.23 + aSeed * 12.0) * uSway;
+  float h = p.y / uHeight;
+  vAlpha = smoothstep(0.0, 0.15, h) * (1.0 - smoothstep(0.75, 1.0, h)) * (0.35 + 0.65 * aSeed);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_PointSize = uSize * uPixelRatio * (0.4 + aSeed) / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+
+const dustFragment = `
+uniform vec3 uColor;
+uniform float uOpacity;
+varying float vAlpha;
+void main() {
+  float d = length(gl_PointCoord - 0.5);
+  gl_FragColor = vec4(uColor, smoothstep(0.5, 0.0, d) * vAlpha * uOpacity);
+}`;
+
+type DustOptions = { color: string; opacity: number; height: number; size: number; rise: number; sway: number; pixelRatio: number };
+
+export function dustParameters({ color, opacity, height, size, rise, sway, pixelRatio }: DustOptions): ShaderMaterialParameters {
+  return {
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new Color(color) },
+      uOpacity: { value: opacity },
+      uHeight: { value: height },
+      uSize: { value: size },
+      uRise: { value: rise },
+      uSway: { value: sway },
+      uPixelRatio: { value: pixelRatio },
+    },
+    vertexShader: dustVertex,
+    fragmentShader: dustFragment,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+  };
+}

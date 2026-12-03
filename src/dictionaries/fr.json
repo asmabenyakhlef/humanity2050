@@ -160,5 +160,21 @@
     "room": "Salle",
     "threshold": "Vous franchissez 2026 : au-delà, tout est spéculation.",
     "progress": "Progression de la visite"
+  },
+  "museum": {
+    "title": "Le musée",
+    "labTitle": "Laboratoire du musée",
+    "loading": "Ouverture du musée…",
+    "noWebgl": "Votre navigateur ne peut pas afficher le musée en 3D. Toutes les expositions restent accessibles ici et en mode classique.",
+    "classic": "Mode classique",
+    "region": "Musée en trois dimensions",
+    "previous": "Exposition précédente",
+    "next": "Exposition suivante",
+    "enterKey": "E",
+    "enter": "entrer",
+    "here": "vous êtes ici",
+    "stop": "{year} — {title}",
+    "controls": "← → se déplacer · E entrer · souris : regarder",
+    "year": "Année"
   }
 }
