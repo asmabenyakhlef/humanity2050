@@ -44,6 +44,14 @@ scripts/seed.ts        validates seed with Zod, upserts by slug
 - i18n: FR (default) + EN. No hardcoded UI text: strings go in both dictionaries (`getDictionary(lang)`, server-only); content fields are `{ fr, en }`; links include `/${lang}`.
 - Secrets live in `.env.local` (`MONGODB_URI`); never commit or log them.
 
+## Immersive museum (`/[lang]/lab`)
+- Page → `getMuseumExhibits(lang)` (`src/server/queries/exhibits.ts`) + `getArtifactModels()` → `MuseumLoader` (WebGL check, `next/dynamic` ssr:false) → `Museum` (Canvas + DOM HUD).
+- `src/config/museum.ts`: every tunable number (corridor, camera, lights, effects, guide, memory, quality); `src/config/artifacts.ts`: slug → object kind.
+- `src/lib/corridor.ts`: pure layout (stops, views, ruler, wall opacity, open offset). One stop per event, door at 2026.
+- `src/scenes/Museum/`: `Scene`, `parts/` (corridor, exhibit, light pool, guide orb, effects), `artifacts/`, `store.ts` (index, arrived, open).
+- `src/components/museum/`: HUD, side panel, clock, memory bar, controls; `guide.ts` (speechSynthesis + subtitles + mute), `memory.ts`.
+- UI text in the `museum` dictionary section; colors are `void`/`museum-*`/`era-*` tokens read by `readToken`.
+
 ## Skills (load the relevant one before working in its area)
 - `humanity-design` — visual identity, tokens, layout, motion, UI review
 - `humanity-3d` — anything under `src/scenes/` or using three/R3F/drei

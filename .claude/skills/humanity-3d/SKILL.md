@@ -9,7 +9,8 @@ Visual direction (colors, era moods) comes from the `humanity-design` skill; thi
 
 ## Scene structure
 - Every file under `src/scenes/` is `"use client"`. One folder per scene: `src/scenes/<Name>/` with `Scene.tsx` and `parts/`.
-- `<Canvas>` lives once in `src/scenes/Stage.tsx`, mounted in the root layout so it persists across route changes; scenes swap inside it — never mount multiple Canvases.
+- One Canvas per page, never two at once: `src/scenes/Stage.tsx` (classic home hero, mounted from the root layout) and `src/scenes/Museum/Museum.tsx` (immersive museum, its own route).
+- Museum: `Museum.tsx` (Canvas + DOM HUD), `Scene.tsx`, `parts/`, `artifacts/` (procedural shapes per kind, optional `/public/models/<kind>.glb`), `store.ts` (stop index, arrived, open). Tunables live in `src/config/museum.ts`, layout math in `src/lib/corridor.ts`.
 - Scene state that the DOM needs (active event, era) goes through a shared context driven by the route, not prop drilling through the Canvas.
 - Scenes receive event data as serializable props from Server Components; they never import from `src/server/` or query the DB. No hardcoded content.
 
@@ -26,7 +27,9 @@ Visual direction (colors, era moods) comes from the `humanity-design` skill; thi
 - Wrap scenes in `<Suspense>` with a lightweight DOM fallback; use Drei `<AdaptiveDpr pixelated />` and `<PerformanceMonitor>` to step quality down.
 
 ## Lighting & materials
-- Prefer baked lighting / Drei `<Environment>` with a small HDR (≤ 1k) over many real-time lights. Max 1 shadow-casting light; prefer `<ContactShadows>` or baked AO.
+- No downloaded HDRs: `<Environment>` built from `<Lightformer>`s. No shadow maps; AO comes from postprocessing.
+- Real lights are a fixed pool (`LightPool`: current stop ± `lightNeighbours`), so the light count never changes (no shader recompiles). Other exhibits keep beam, lamp and dust only.
+- Render only stops within `renderRadius` of the current one (exhibits, wall segments, ruler).
 - `MeshStandardMaterial` by default; `MeshPhysicalMaterial` (transmission, clearcoat) only for hero objects.
 - Reuse geometries and materials; define them once outside components or with `useMemo`.
 
@@ -39,12 +42,14 @@ Visual direction (colors, era moods) comes from the `humanity-design` skill; thi
 - ≤ 100 draw calls, ≤ 300k triangles on screen, textures ≤ 2k (KTX2/Basis), models as Draco/Meshopt GLB.
 - Repeated objects → `<Instances>`/`InstancedMesh`. Text → Drei `<Text>` (SDF) sparingly.
 - No per-frame allocations in `useFrame`; mutate refs, never `setState` in `useFrame`.
-- Postprocessing: at most bloom + vignette, disabled on low tier and mobile. No SSR, SSAO, DOF by default.
+- Postprocessing (`@react-three/postprocessing`): high tier = N8AO, bloom, DoF (only while an exhibit is open), noise, vignette, ACES tone mapping; low tier = bloom, vignette, tone mapping. Bloom picks up colors > 1 (`toneMapped={false}`).
+- Quality tier: `detectTier()` then `PerformanceMonitor` steps down to low; `AdaptiveDpr` + `performance.regress()` while the camera moves.
+- React Compiler lint: never mutate memoized three objects in `useFrame`; hold materials/lights in refs (`<shaderMaterial ref args>`).
 - Dispose of unmounted textures/geometries not managed by R3F. Preload next scene's assets with `useGLTF.preload`.
 
 ## Loading & fallbacks
 - Load `Stage` and each scene with `next/dynamic(..., { ssr: false })` from a client component; three/R3F must not be in the server render or initial route JS.
-- Detect WebGL (`WebGLRenderingContext` + context creation) before mounting the Canvas. Without WebGL, on `prefers-reduced-motion`, or on low-tier devices, render the static fallback (poster image + DOM timeline). Content must be fully reachable without 3D.
+- Detect WebGL before mounting the Canvas; without it render the DOM fallback (exhibit list + classic mode link). Reduced motion keeps 3D but cuts camera moves, breathing, parallax, flicker and dust drift. Content must be fully reachable without 3D.
 - Pause rendering when the tab is hidden or the canvas is off-screen.
 
 ## Before finishing
