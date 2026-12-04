@@ -29,7 +29,8 @@ function place(geometry: BufferGeometry, position: V3 = [0, 0, 0], rotation: V3 
     new Quaternion().setFromEuler(new Euler(...rotation)),
     new Vector3(1, 1, 1),
   );
-  return geometry.toNonIndexed().applyMatrix4(matrix);
+  const transformed = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+  return transformed.applyMatrix4(matrix);
 }
 
 const chipTilt = Math.PI / 2.4;

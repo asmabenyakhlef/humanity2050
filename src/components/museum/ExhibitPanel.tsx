@@ -7,7 +7,7 @@ import { hud } from "@/config/museum";
 import type { MuseumExhibit } from "@/lib/corridor";
 import type { Locale } from "@/lib/i18n";
 import type { Domain, EventKind } from "@/schemas/event";
-import type { HudLabels } from "./LabHud";
+import type { HudLabels } from "./Hud";
 
 export type PanelLabels = HudLabels & { kind: Record<EventKind, string>; domains: Record<Domain, string> };
 
@@ -29,7 +29,7 @@ export function ExhibitPanel({ exhibit, lang, labels, onClose }: Props) {
       animate={reduce ? { opacity: 1 } : { x: 0 }}
       exit={reduce ? { opacity: 0 } : { x: "100%" }}
       transition={{ duration: reduce ? hud.reducedReveal : hud.panel, ease: hud.ease }}
-      className="absolute inset-y-0 right-0 z-20 flex w-full flex-col overflow-y-auto border-l border-line bg-void px-6 py-8 sm:max-w-md sm:px-10 lg:max-w-lg"
+      className="absolute inset-x-0 bottom-0 z-20 flex h-1/2 flex-col overflow-y-auto border-t border-line bg-void px-6 py-8 sm:inset-y-0 sm:left-auto sm:right-0 sm:h-auto sm:w-full sm:max-w-md sm:border-t-0 sm:border-l sm:px-10 lg:max-w-lg"
     >
       <div className="flex items-start justify-between gap-6">
         <p className={`border-l-2 pl-3 font-mono text-label uppercase ${tone}`}>

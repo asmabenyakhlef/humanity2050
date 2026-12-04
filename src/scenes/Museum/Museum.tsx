@@ -5,17 +5,22 @@ import { Canvas } from "@react-three/fiber";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { ExhibitPanel, type PanelLabels } from "@/components/museum/ExhibitPanel";
-import { speak, stopGuide } from "@/components/museum/guide";
+import { speak, stopGuide, unlockSpeech, useGuide } from "@/components/museum/guide";
+import { Ending } from "@/components/museum/Ending";
+import { Hud } from "@/components/museum/Hud";
+import { IntroOverlay } from "@/components/museum/IntroOverlay";
+import { StartScreen } from "@/components/museum/StartScreen";
 import { rememberExhibit, resetMemory } from "@/components/museum/memory";
-import { LabHud } from "@/components/museum/LabHud";
 import type { ArtifactKind } from "@/config/artifacts";
 import { camera, quality } from "@/config/museum";
-import { buildStops, startView, type MuseumExhibit } from "@/lib/corridor";
+import { intro } from "@/config/space";
+import { buildStops, type MuseumExhibit } from "@/lib/corridor";
 import type { Locale } from "@/lib/i18n";
+import { click, setAmbience, setAudioMuted, unlockAudio, whoosh } from "./audio";
 import { detectTier, type Tier } from "./quality";
 import { MuseumScene, type SceneLabels } from "./Scene";
-import { getMuseumState, goTo, resetMuseum, setOpen, useMuseum } from "./store";
-import { useMuseumKeys } from "./useMuseumKeys";
+import { getMuseumState, resetMuseum, setOpen, setPhase, useMuseum } from "./store";
+import { useControls } from "./useControls";
 import { usePageVisible } from "./usePageVisible";
 
 export type MuseumProps = {
@@ -30,39 +35,85 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
   const visible = usePageVisible();
   const [tier, setTier] = useState<Tier>(detectTier);
   const stops = useMemo(() => buildStops(exhibits), [exhibits]);
-  const { index, arrived, open } = useMuseum();
-  const stop = stops[index];
-  const canEnter = arrived && !open && stop?.type === "exhibit";
+  const { phase, near, year, open } = useMuseum();
+  const find = (slug: string | null) => exhibits.find((e) => e.slug === slug);
+  const opened = find(open);
+  const { muted } = useGuide();
+  const fall = reducedMotion ? intro.reduced : intro.fall + intro.land;
+
+  useEffect(() => setAudioMuted(muted), [muted]);
+
+  useEffect(() => {
+    setAmbience(phase === "corridor" || phase === "space" ? phase : "none");
+  }, [phase]);
 
   useEffect(
     () => () => {
       stopGuide();
+      setAmbience("none");
       resetMuseum();
       resetMemory();
     },
     [],
   );
 
-  const travel = (i: number) => {
-    stopGuide();
-    goTo(Math.min(Math.max(i, 0), stops.length - 1));
-  };
-  const move = (delta: number) => travel(getMuseumState().index + delta);
   const enter = () => {
     const state = getMuseumState();
-    const current = stops[state.index];
-    if (!state.arrived || state.open || current?.type !== "exhibit") return;
-    setOpen(true);
-    rememberExhibit(current.exhibit.slug);
-    speak(current.exhibit.summary, lang);
+    const exhibit = find(state.near);
+    if (!exhibit || state.open) return;
+    setOpen(exhibit.slug);
+    click();
+    rememberExhibit(exhibit.slug);
+    speak(exhibit.summary, lang);
   };
   const close = () => {
+    if (!getMuseumState().open) return;
     stopGuide();
-    setOpen(false);
+    setOpen(null);
+    click();
   };
-  const select = (i: number) => (i === getMuseumState().index ? enter() : travel(i));
 
-  useMuseumKeys({ onPrevious: () => move(-1), onNext: () => move(1), onEnter: enter, onEscape: close });
+  const startDoor = () => {
+    if (getMuseumState().phase !== "corridor") return;
+    setPhase("door");
+    speak(labels.guide.door, lang);
+  };
+  const begin = () => {
+    unlockAudio(muted);
+    unlockSpeech();
+    whoosh(fall);
+    setPhase("intro");
+  };
+  const land = () => {
+    const current = getMuseumState().phase;
+    if (current !== "intro" && current !== "start") return;
+    setPhase("corridor");
+    speak(labels.guide.welcome, lang);
+  };
+  const skipIntro = () => {
+    unlockAudio(muted);
+    unlockSpeech();
+    land();
+  };
+  const finish = () => {
+    if (getMuseumState().phase !== "space") return;
+    stopGuide();
+    setPhase("ending");
+  };
+  const revisit = () => {
+    stopGuide();
+    resetMuseum();
+    resetMemory();
+    whoosh(fall);
+    setPhase("intro");
+  };
+  const skip = () => {
+    const current = getMuseumState().phase;
+    if (current === "door") setPhase("space");
+    if (current === "intro") land();
+  };
+
+  useControls({ onEnter: enter, onClose: close, onSkip: skip });
 
   return (
     <div className="fixed inset-0 bg-void">
@@ -72,36 +123,42 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
         dpr={[1, quality.maxDpr[tier]]}
         performance={{ min: quality.minPerformance }}
         gl={{ antialias: false, powerPreference: "high-performance", stencil: false }}
-        camera={{ fov: camera.fov, near: camera.near, far: camera.far, position: startView(stops) }}
+        camera={{ fov: camera.fov, near: camera.near, far: camera.far }}
       >
         <PerformanceMonitor bounds={() => [quality.fpsDecline, quality.fpsIncline]} onDecline={() => setTier("low")} />
         <AdaptiveDpr pixelated />
         <Suspense fallback={null}>
           <MuseumScene
+            exhibits={exhibits}
             stops={stops}
             tier={tier}
             reducedMotion={reducedMotion}
             labels={labels}
             models={models}
-            onSelect={select}
+            opened={opened}
+            onDoor={startDoor}
+            onPortal={finish}
+            onLanded={land}
           />
         </Suspense>
       </Canvas>
-      <LabHud
-        lang={lang}
-        labels={labels}
-        stop={stop}
-        canEnter={canEnter}
-        atStart={index === 0}
-        atEnd={index === stops.length - 1}
-        onPrevious={() => move(-1)}
-        onNext={() => move(1)}
-        onEnter={enter}
-      />
+      {(phase === "corridor" || phase === "door" || phase === "space") && (
+        <Hud lang={lang} labels={labels} phase={phase} year={year} near={find(near)} open={Boolean(opened)} onEnter={enter} onSkip={skip} />
+      )}
+      {phase === "intro" && <IntroOverlay />}
+      {phase === "ending" && (
+        <Ending
+          lang={lang}
+          exhibits={exhibits}
+          labels={labels.ending}
+          clockLabel={labels.clock}
+          onRevisit={revisit}
+          onSpeak={() => speak(labels.guide.ending, lang)}
+        />
+      )}
+      <AnimatePresence>{phase === "start" && <StartScreen labels={labels.start} onBegin={begin} onSkip={skipIntro} />}</AnimatePresence>
       <AnimatePresence>
-        {open && stop?.type === "exhibit" && (
-          <ExhibitPanel key={stop.exhibit.slug} exhibit={stop.exhibit} lang={lang} labels={labels} onClose={close} />
-        )}
+        {opened && <ExhibitPanel key={opened.slug} exhibit={opened} lang={lang} labels={labels} onClose={close} />}
       </AnimatePresence>
     </div>
   );

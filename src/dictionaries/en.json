@@ -50,20 +50,6 @@
     "submit": "Search"
   },
   "home": {
-    "eyebrow": "Exhibition record · seen from 2050",
-    "title": "The years that made us, and the ones we imagined.",
-    "lede": "A museum seen from 2050. Walk through twenty years of documented history, then twenty years of possible futures — always marked as speculation.",
-    "timeline": {
-      "eyebrow": "Timeline",
-      "title": "Forty years, one line.",
-      "intro": "Left of the present, sourced facts. Right of it, hypotheses built from real trends.",
-      "present": "Present",
-      "cta": "Explore the full timeline"
-    },
-    "discoveries": {
-      "eyebrow": "Discoveries",
-      "title": "Featured records"
-    },
     "exhibitions": {
       "eyebrow": "Exhibitions",
       "title": "Rooms in preparation",
@@ -78,9 +64,7 @@
       "historical": "documented",
       "speculative": "speculative",
       "cta": "Open the archive"
-    },
-    "nodes": "Timeline markers",
-    "nodesHint": "Hover a marker or move through them with the keyboard (← →)."
+    }
   },
   "archive": {
     "title": "Archive",
@@ -103,10 +87,6 @@
     "project": "A digital museum made for Nuit de l’Info 2026: humanity, as seen from 2050.",
     "credits": "Credits: sources cited on each record · Typefaces Sora, Inter Tight and JetBrains Mono (SIL OFL)",
     "rights": "HUMANITY 2050"
-  },
-  "stage": {
-    "present": "Present",
-    "open": "Open record"
   },
   "event": {
     "back": "Back to the archive",
@@ -163,13 +143,8 @@
   },
   "museum": {
     "title": "The museum",
-    "labTitle": "Museum lab",
     "loading": "Opening the museum…",
-    "noWebgl": "Your browser cannot display the 3D museum. Every exhibit is still available here and in classic mode.",
-    "classic": "Classic mode",
-    "region": "Three-dimensional museum",
-    "previous": "Previous exhibit",
-    "next": "Next exhibit",
+    "noWebgl": "Your browser cannot display the 3D museum. Every exhibit is still available here.",
     "enterKey": "E",
     "enter": "enter",
     "here": "you are here",
@@ -180,8 +155,8 @@
     "openRecord": "Open the full record",
     "sources": "Sources",
     "domainsTitle": "Domains",
-    "mute": "Mute the voice",
-    "unmute": "Turn the voice on",
+    "mute": "Mute sound",
+    "unmute": "Turn sound on",
     "subtitles": "Guide subtitles",
     "clock": "Local time in {year}",
     "memory": "Memory",
@@ -190,25 +165,50 @@
     "hideControls": "Hide controls",
     "controlsList": [
       {
-        "keys": "← →",
-        "action": "Move"
-      },
-      {
-        "keys": "E / Enter",
-        "action": "Open the exhibit"
-      },
-      {
-        "keys": "Esc",
-        "action": "Close"
-      },
-      {
-        "keys": "Drag",
-        "action": "Turn the object"
+        "keys": "WASD / ↑ ↓ ← →",
+        "action": "Walk"
       },
       {
         "keys": "Mouse",
-        "action": "Look around"
+        "action": "Look around (click to capture)"
+      },
+      {
+        "keys": "E / Enter",
+        "action": "Enter the exhibit"
+      },
+      {
+        "keys": "Esc",
+        "action": "Close · release the mouse"
+      },
+      {
+        "keys": "Drag",
+        "action": "Turn the opened object"
       }
-    ]
+    ],
+    "touch": {
+      "forward": "Move forward",
+      "back": "Move back",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "enter": "Enter"
+    },
+    "skip": "Space: skip",
+    "guide": {
+      "door": "Hold on. The present ends here; what comes next is still to be imagined.",
+      "welcome": "Welcome to 2046. You are here because you still remember. Walk down the corridor: each case holds a year. Step closer and press E to enter.",
+      "ending": "It is 2026. The future is not written yet. It is yours to build."
+    },
+    "start": {
+      "begin": "Begin",
+      "skip": "Skip the introduction",
+      "hint": "The guide speaks to you: turn your sound on."
+    },
+    "ending": {
+      "first": "You still remember.",
+      "second": "It is yours to build.",
+      "revisit": "Revisit",
+      "archives": "Explore the archives",
+      "archivesIntro": "Every record in the museum, from 2006 to 2046."
+    }
   }
 }

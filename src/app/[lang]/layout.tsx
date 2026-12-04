@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Inter_Tight, JetBrains_Mono, Sora } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/lib/i18n";
-import { StageLoader } from "@/scenes/StageLoader";
 import { getDictionary } from "@/server/dictionaries";
-import { getTimelineNodes } from "@/server/queries/events";
 import "../globals.css";
 
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
@@ -28,12 +26,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const [dict, nodes] = await Promise.all([getDictionary(lang), getTimelineNodes(lang)]);
 
   return (
     <html lang={lang} data-scroll-behavior="smooth" className={`${sora.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body>
-        <StageLoader nodes={nodes} lang={lang} labels={dict.stage} />
         {children}
       </body>
     </html>

@@ -26,7 +26,6 @@ function PoolLight({ stop, stopIndex, active, palette }: LightProps) {
   const lit = stop?.type === "exhibit";
   const x = lit ? stop.side * corridor.exhibitOffset : 0;
   const z = stop?.z ?? 0;
-  const color = lit && stop.exhibit.kind === "speculative" ? palette.future : palette.spot;
 
   useFrame((_, delta) => {
     if (!light.current) return;
@@ -45,7 +44,7 @@ function PoolLight({ stop, stopIndex, active, palette }: LightProps) {
         ref={light}
         position={[x, top, z]}
         target={target}
-        color={color}
+        color={palette.past}
         angle={spot.angle}
         penumbra={spot.penumbra}
         distance={spot.distance}
@@ -57,15 +56,16 @@ function PoolLight({ stop, stopIndex, active, palette }: LightProps) {
 }
 
 export function LightPool({ stops, palette }: { stops: Stop[]; palette: MuseumPalette }) {
-  const { index, arrived } = useMuseum();
+  const { index, near } = useMuseum();
   return Array.from({ length: size }, (_, slot) => {
     const stopIndex = stopForSlot(slot, index);
+    const stop = stops[stopIndex];
     return (
       <PoolLight
         key={slot}
-        stop={stops[stopIndex]}
+        stop={stop}
         stopIndex={stopIndex}
-        active={arrived && stopIndex === index}
+        active={stop?.type === "exhibit" && stop.exhibit.slug === near}
         palette={palette}
       />
     );

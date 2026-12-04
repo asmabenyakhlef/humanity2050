@@ -1,5 +1,5 @@
 import type { ArtifactKind } from "@/config/artifacts";
-import { camera, corridor, exhibit as exhibitConfig } from "@/config/museum";
+import { camera, corridor, door, exhibit } from "@/config/museum";
 import type { Domain, EventKind } from "@/schemas/event";
 import { PRESENT_YEAR } from "./timeline";
 
@@ -18,47 +18,43 @@ export type MuseumExhibit = {
   sources: { title: string; publisher: string; url: string }[];
 };
 
-export type Vec3 = [number, number, number];
-export type View = { position: Vec3; target: Vec3 };
 export type Side = 1 | -1;
+export type Box = { x: number; z: number; hx: number; hz: number };
 
 export type Stop =
-  | { type: "exhibit"; exhibit: MuseumExhibit; side: Side; z: number; year: number; view: View }
-  | { type: "door"; z: number; year: number; view: View };
+  | { type: "exhibit"; exhibit: MuseumExhibit; side: Side; z: number; year: number }
+  | { type: "door"; z: number; year: number };
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
-function exhibitView(side: Side, z: number): View {
-  return {
-    position: [side * camera.lateral, camera.eyeHeight, z + camera.viewDistance],
-    target: [side * corridor.exhibitOffset, camera.targetHeight, z],
-  };
-}
-
-function doorView(z: number): View {
-  return {
-    position: [0, camera.eyeHeight, z + camera.doorDistance],
-    target: [0, camera.eyeHeight, z - camera.doorLookAhead],
-  };
-}
+export const pastOf = (exhibits: MuseumExhibit[]) => exhibits.filter((e) => e.kind === "historical");
+export const futureOf = (exhibits: MuseumExhibit[]) => exhibits.filter((e) => e.kind === "speculative");
 
 export function buildStops(exhibits: MuseumExhibit[]): Stop[] {
-  const past = exhibits.filter((e) => e.kind === "historical");
-  const future = exhibits.filter((e) => e.kind === "speculative");
-  const doorYear = clamp(PRESENT_YEAR + 0.5, past.at(-1)?.year ?? -Infinity, future[0]?.year ?? Infinity);
-  const ordered = [...past, null, ...future];
-
-  return ordered.map((exhibit, index): Stop => {
-    const z = -index * corridor.spacing;
-    if (!exhibit) return { type: "door", z, year: doorYear, view: doorView(z) };
-    const side: Side = index % 2 === 0 ? -1 : 1;
-    return { type: "exhibit", exhibit, side, z, year: exhibit.year, view: exhibitView(side, z) };
-  });
+  const past = pastOf(exhibits);
+  const stops: Stop[] = past.map((item, index) => ({
+    type: "exhibit",
+    exhibit: item,
+    side: index % 2 === 0 ? -1 : 1,
+    z: -index * corridor.spacing,
+    year: item.year,
+  }));
+  return [...stops, { type: "door", z: -past.length * corridor.spacing, year: PRESENT_YEAR }];
 }
 
-export function startView(stops: Stop[]): Vec3 {
-  const first = stops[0]?.view.position ?? [0, camera.eyeHeight, 0];
-  return [0, camera.eyeHeight, first[2] + camera.startDistance];
+export const doorZ = (stops: Stop[]) => stops.at(-1)?.z ?? 0;
+export const startZ = (stops: Stop[]) => (stops[0]?.z ?? 0) + camera.startDistance;
+export const wallStart = (stops: Stop[]) => (stops[0]?.z ?? 0) + corridor.startMargin;
+export const nearestStop = (stops: Stop[], z: number) => clamp(Math.round(-z / corridor.spacing), 0, Math.max(stops.length - 1, 0));
+export const withinRadius = (i: number, index: number, radius: number) => Math.abs(i - index) <= radius;
+
+export function yearAt(stops: { z: number; year: number }[], z: number): number {
+  const after = stops.findIndex((s) => s.z <= z);
+  if (after <= 0) return stops[0]?.year ?? PRESENT_YEAR;
+  const a = stops[after - 1];
+  const b = stops[after];
+  if (!a || !b) return PRESENT_YEAR;
+  return a.year + ((b.year - a.year) * (a.z - z)) / (a.z - b.z);
 }
 
 export function rulerMarks(stops: Stop[]): { year: number; z: number }[] {
@@ -78,26 +74,30 @@ export function rulerMarks(stops: Stop[]): { year: number; z: number }[] {
   return marks;
 }
 
-export function wallOpacity(stops: Stop[], index: number): number {
-  const doorIndex = stops.findIndex((s) => s.type === "door");
-  const futureCount = stops.length - 1 - doorIndex;
-  if (index <= doorIndex || futureCount <= 0) return 1;
-  const progress = (index - doorIndex) / futureCount;
-  return 1 - (1 - corridor.wallMinOpacity) * progress;
+export function obstacles(stops: Stop[]): Box[] {
+  const half = corridor.width / 2;
+  const side = (half - door.width / 2) / 2;
+  const z = doorZ(stops);
+  const pedestals = stops.flatMap((s): Box[] =>
+    s.type === "exhibit" ? [{ x: s.side * corridor.exhibitOffset, z: s.z, hx: exhibit.pedestal.width / 2, hz: exhibit.pedestal.depth / 2 }] : [],
+  );
+  return [...pedestals, ...[-1, 1].map((s) => ({ x: s * (half - side), z, hx: side, hz: door.depth / 2 }))];
 }
 
-export const withinRadius = (i: number, index: number, radius: number) => Math.abs(i - index) <= radius;
-
-export function openOffset(view: View, origin: Vec3): Vec3 {
-  const [px, py, pz] = view.position;
-  const [tx, ty, tz] = view.target;
-  const length = Math.hypot(tx - px, ty - py, tz - pz) || 1;
-  const [fx, fy, fz] = [(tx - px) / length, (ty - py) / length, (tz - pz) / length];
-  const side = Math.hypot(fz, fx) || 1;
-  const { distance, shift } = exhibitConfig.open;
-  return [
-    px + fx * distance + (fz / side) * shift - origin[0],
-    py + fy * distance - origin[1],
-    pz + fz * distance - (fx / side) * shift - origin[2],
-  ];
+export function pushOut(p: { x: number; z: number }, radius: number, box: Box) {
+  const cx = clamp(p.x, box.x - box.hx, box.x + box.hx);
+  const cz = clamp(p.z, box.z - box.hz, box.z + box.hz);
+  const dx = p.x - cx;
+  const dz = p.z - cz;
+  const d2 = dx * dx + dz * dz;
+  if (d2 >= radius * radius) return;
+  if (d2 > 1e-8) {
+    const d = Math.sqrt(d2);
+    p.x = cx + (dx / d) * radius;
+    p.z = cz + (dz / d) * radius;
+  } else if (box.hx - Math.abs(p.x - box.x) < box.hz - Math.abs(p.z - box.z)) {
+    p.x = box.x + Math.sign(p.x - box.x || 1) * (box.hx + radius);
+  } else {
+    p.z = box.z + Math.sign(p.z - box.z || 1) * (box.hz + radius);
+  }
 }

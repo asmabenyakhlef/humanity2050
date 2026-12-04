@@ -1,14 +1,13 @@
 import Link from "next/link";
 import type { MuseumExhibit } from "@/lib/corridor";
 import type { Locale } from "@/lib/i18n";
-import type { HudLabels } from "./LabHud";
 
-type Props = { lang: Locale; exhibits: MuseumExhibit[]; labels: HudLabels };
+type Props = { lang: Locale; exhibits: MuseumExhibit[]; intro: string };
 
-export function MuseumFallback({ lang, exhibits, labels }: Props) {
+export function MuseumFallback({ lang, exhibits, intro }: Props) {
   return (
-    <div className="shell flex h-full flex-col justify-center gap-10 overflow-y-auto py-16">
-      <p className="max-w-reading text-lede text-fg-1">{labels.noWebgl}</p>
+    <div className="shell flex h-full flex-col gap-10 overflow-y-auto py-16">
+      <p className="max-w-reading text-lede text-fg-1">{intro}</p>
       <ol className="flex flex-col gap-4">
         {exhibits.map((exhibit) => (
           <li key={exhibit.slug}>
@@ -21,9 +20,6 @@ export function MuseumFallback({ lang, exhibits, labels }: Props) {
           </li>
         ))}
       </ol>
-      <Link href={`/${lang}`} className="flex min-h-11 items-center font-mono text-label uppercase text-accent">
-        {labels.classic}
-      </Link>
     </div>
   );
 }

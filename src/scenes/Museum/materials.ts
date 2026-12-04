@@ -20,10 +20,8 @@ function createMaterials(palette: MuseumPalette, tier: Tier) {
       tier === "high"
         ? new MeshPhysicalMaterial({ transmission: 1, roughness: 0.04, thickness: 0.05, ior: 1.5, envMapIntensity: 1.2 })
         : new MeshStandardMaterial({ color: palette.text, transparent: true, opacity: 0.1, roughness: 0.05, depthWrite: false }),
-    lampPast: new MeshBasicMaterial({ color: glow(palette.spot, 4), toneMapped: false }),
-    lampFuture: new MeshBasicMaterial({ color: glow(palette.future, 4), toneMapped: false }),
+    lampPast: new MeshBasicMaterial({ color: glow(palette.past, 4), toneMapped: false }),
     stripPast: new MeshBasicMaterial({ color: glow(palette.past, 1.6), toneMapped: false }),
-    stripFuture: new MeshBasicMaterial({ color: glow(palette.future, 1.6), toneMapped: false }),
     doorFrame: new MeshBasicMaterial({ color: glow(palette.present, door.glow), toneMapped: false }),
     projector: new MeshBasicMaterial({
       color: glow(palette.future, exhibit.hologram.glow),
@@ -32,7 +30,6 @@ function createMaterials(palette: MuseumPalette, tier: Tier) {
       depthWrite: false,
       toneMapped: false,
     }),
-    hit: new MeshBasicMaterial({ visible: false }),
   };
 }
 

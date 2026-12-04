@@ -2,21 +2,36 @@
 
 import { useSyncExternalStore } from "react";
 
-export type MuseumState = { index: number; arrived: boolean; open: boolean };
+export type Phase = "start" | "intro" | "corridor" | "door" | "space" | "ending";
 
-const initial: MuseumState = { index: 0, arrived: false, open: false };
+export type MuseumState = { phase: Phase; startedAt: number; index: number; near: string | null; year: number; open: string | null };
+
+const initial: MuseumState = { phase: "start", startedAt: 0, index: 0, near: null, year: 0, open: null };
 let state = initial;
+let lit = true;
 const listeners = new Set<() => void>();
 
-function update(next: MuseumState) {
-  if (next.index === state.index && next.arrived === state.arrived && next.open === state.open) return;
+function update(patch: Partial<MuseumState>) {
+  const next = { ...state, ...patch };
+  if ((Object.keys(patch) as (keyof MuseumState)[]).every((key) => next[key] === state[key])) return;
   state = next;
   listeners.forEach((listener) => listener());
 }
 
-export const goTo = (index: number) => update({ index, arrived: index === state.index && state.arrived, open: false });
-export const setArrived = (arrived: boolean) => update({ ...state, arrived });
-export const setOpen = (open: boolean) => update({ ...state, open: open && state.arrived });
+export function setPhase(phase: Phase) {
+  lit = true;
+  update({ phase, startedAt: performance.now(), near: null, open: null });
+}
+
+export const elapsed = () => (performance.now() - state.startedAt) / 1000;
+export const isLit = () => lit;
+export const setLit = (value: boolean) => {
+  lit = value;
+};
+export const setIndex = (index: number) => update({ index });
+export const setNear = (near: string | null) => update({ near });
+export const setYear = (year: number) => update({ year });
+export const setOpen = (open: string | null) => update({ open });
 export const resetMuseum = () => update(initial);
 export const getMuseumState = () => state;
 

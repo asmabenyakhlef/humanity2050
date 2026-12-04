@@ -17,8 +17,8 @@ src/
   proxy.ts             redirects locale-less paths to /fr or /en
   app/                 routes; Server Components by default
     globals.css        Tailwind import + @theme tokens (source of truth)
-    [lang]/layout.tsx  root layout: <html lang>, fonts, persistent <Stage/>
-    [lang]/(museum)/   visitor routes: /, /timeline, /archive, /event/[slug], later /era/[era]
+    [lang]/layout.tsx  root layout: <html lang>, fonts
+    [lang]/(immersive)/ the 3D museum at /[lang] (lab/ redirects there); (museum)/ holds /timeline, /archive, /event/[slug]…
     api/               route handlers only when the client must fetch
   dictionaries/        fr.json (default), en.json — UI strings
   components/ui/       DOM primitives
@@ -44,13 +44,13 @@ scripts/seed.ts        validates seed with Zod, upserts by slug
 - i18n: FR (default) + EN. No hardcoded UI text: strings go in both dictionaries (`getDictionary(lang)`, server-only); content fields are `{ fr, en }`; links include `/${lang}`.
 - Secrets live in `.env.local` (`MONGODB_URI`); never commit or log them.
 
-## Immersive museum (`/[lang]/lab`)
-- Page → `getMuseumExhibits(lang)` (`src/server/queries/exhibits.ts`) + `getArtifactModels()` → `MuseumLoader` (WebGL check, `next/dynamic` ssr:false) → `Museum` (Canvas + DOM HUD).
-- `src/config/museum.ts`: every tunable number (corridor, camera, lights, effects, guide, memory, quality); `src/config/artifacts.ts`: slug → object kind.
-- `src/lib/corridor.ts`: pure layout (stops, views, ruler, wall opacity, open offset). One stop per event, door at 2026.
-- `src/scenes/Museum/`: `Scene`, `parts/` (corridor, exhibit, light pool, guide orb, effects), `artifacts/`, `store.ts` (index, arrived, open).
-- `src/components/museum/`: HUD, side panel, clock, memory bar, controls; `guide.ts` (speechSynthesis + subtitles + mute), `memory.ts`.
-- UI text in the `museum` dictionary section; colors are `void`/`museum-*`/`era-*` tokens read by `readToken`.
+## Immersive museum (`/[lang]`)
+- Flow: start screen → intro fall to 2046 → corridor walk (2006–2026) → 2026 door (ship, beam, warp) → space path (2027–2046) → portal → ending back in 2026. Phase timeline in `src/scenes/Museum/store.ts`.
+- Controls: click the canvas to lock the mouse (drag if unavailable), WASD/ZQSD/arrows move, E enters, Esc closes/releases, Space skips intro and door; touch screens get on-screen buttons.
+- Config: `src/config/museum.ts` (corridor, lights, effects, guide, memory, quality) and `src/config/space.ts` (walk, door sequence, space, intro, ending, sound); text in `museum.*` of both dictionaries.
+- Layout math: `src/lib/corridor.ts` (stops, collisions, year at position) and `src/lib/space.ts` (space path, portal, bounds).
+- `src/components/museum/`: HUD, side panel, clock, memory bar, start/intro/ending screens; `guide.ts` (voice + subtitles + persisted mute); sound is procedural Web Audio in `scenes/Museum/audio.ts`, silent before "Commencer".
+- The no-WebGL fallback and the ending's archive list show every event.
 
 ## Skills (load the relevant one before working in its area)
 - `humanity-design` — visual identity, tokens, layout, motion, UI review

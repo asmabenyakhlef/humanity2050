@@ -17,7 +17,7 @@ export function MuseumLoader(props: MuseumProps) {
     <main className="fixed inset-0 bg-void">
       <h1 className="sr-only">{props.labels.title}</h1>
       {webgl === false ? (
-        <MuseumFallback lang={props.lang} exhibits={props.exhibits} labels={props.labels} />
+        <MuseumFallback lang={props.lang} exhibits={props.exhibits} intro={props.labels.noWebgl} />
       ) : (
         <>
           <p className="absolute inset-0 flex items-center justify-center font-mono text-label uppercase text-fg-2">

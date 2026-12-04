@@ -1,6 +1,11 @@
 "use client";
 
-import { AdditiveBlending, Color, DoubleSide, type ShaderMaterialParameters } from "three";
+import { AdditiveBlending, Color, DoubleSide, type ShaderMaterial, type ShaderMaterialParameters } from "three";
+
+export function setUniform(material: ShaderMaterial | null, name: string, value: number) {
+  const uniform = material?.uniforms[name];
+  if (uniform) uniform.value = value;
+}
 
 const beamVertex = `
 uniform float uHeight;
@@ -114,6 +119,49 @@ export function haloParameters(color: string, opacity: number): ShaderMaterialPa
     fragmentShader: haloFragment,
     transparent: true,
     depthWrite: false,
+    blending: AdditiveBlending,
+  };
+}
+
+const warpVertex = `
+uniform float uTime;
+uniform float uSpeed;
+uniform float uDepth;
+uniform float uStretch;
+attribute float aEnd;
+attribute float aSeed;
+varying float vAlpha;
+void main() {
+  vec3 p = position;
+  float head = -uDepth + mod(p.z + uTime * uSpeed * (0.6 + aSeed), uDepth);
+  p.z = head - aEnd * uStretch * (0.5 + aSeed);
+  vAlpha = smoothstep(-uDepth, -uDepth * 0.6, head) * (1.0 - aEnd * 0.85);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}`;
+
+const warpFragment = `
+uniform vec3 uColor;
+uniform float uIntensity;
+varying float vAlpha;
+void main() {
+  gl_FragColor = vec4(uColor, vAlpha * uIntensity);
+}`;
+
+export function warpParameters(color: string, glow: number, speed: number, depth: number): ShaderMaterialParameters {
+  return {
+    uniforms: {
+      uTime: { value: 0 },
+      uSpeed: { value: speed },
+      uDepth: { value: depth },
+      uStretch: { value: 0 },
+      uIntensity: { value: 0 },
+      uColor: { value: new Color(color).multiplyScalar(glow) },
+    },
+    vertexShader: warpVertex,
+    fragmentShader: warpFragment,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
     blending: AdditiveBlending,
   };
 }

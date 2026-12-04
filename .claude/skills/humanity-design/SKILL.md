@@ -10,13 +10,13 @@ The interface is a museum visited at night, seen from 2046–2050. It should fee
 ## Identity
 - Mood: near-black void (`void` #07080A), light only where it matters: warm spotlights, luminous lines, large clean type. Premium and restrained, never flashy.
 - Two eras, one system: **past (2006–2026)** = warm amber (`era-history`), solid; **future (2026–2046)** = cyan (`era-future`), dashed/hollow/holographic. The present (2026) is pure white light (`museum-present`). The shift must be visible at a glance.
-- The immersive museum (`/[lang]/lab`, later the home) is the main experience; the DOM pages are the accessible "classic mode". Classic pages still use the navy `bg-*` surfaces until they are restyled.
+- The immersive museum (`/[lang]`) is the main experience; the DOM pages (event, archive, timeline…) are the accessible text pages and still use the navy `bg-*` surfaces.
 - Museum HUD: text directly on the scene, thin rules, mono labels; solid `bg-void` side panel; no cards, no blur.
 - Never: purple-to-blue gradients, glassmorphism in the museum, glowing cards, random glow, emoji icons, stock "AI" hero layouts (centered headline + gradient blob + 3 feature cards), generic rounded-xl card grids.
 
 ## Tokens
 Defined once in `src/app/globals.css` (`@theme static`; Tailwind's default palette and breakpoints are removed). Read that file for values; components use the generated utilities only.
-- Color: `void` and `museum-*` (wall, floor, panel, pedestal, artifact, spot, present) for the museum and its HUD; `bg-0/1/2` navy surfaces (classic pages), `fg-0/1/2` text (`fg-2` is the smallest allowed text color, 6.7:1), `line`/`line-strong` cyan-tinted rules, `accent` electric cyan (links, active, focus, key lines) + `accent-tint`, `violet` sparingly (present marker, selection, exhibition indices), `era-history` (amber) / `era-future` (cyan) + `-tint`, `glass`/`glass-strong`/`glass-border(-hover)`, `grid-cell`/`grid-section` (3D floor).
+- Color: `void` and `museum-*` (wall, floor, panel, pedestal, artifact, spot, present) for the museum and its HUD; `bg-0/1/2` navy surfaces (text pages), `fg-0/1/2` text (`fg-2` is the smallest allowed text color, 6.7:1), `line`/`line-strong` cyan-tinted rules, `accent` electric cyan (links, active, focus, key lines) + `accent-tint`, `violet` sparingly (present marker, selection, exhibition indices), `era-history` (amber) / `era-future` (cyan) + `-tint`, `glass`/`glass-strong`/`glass-border(-hover)`, `grid-cell`/`grid-section` (3D floor).
 - Glass: `glass` utility (or `<GlassPanel>` with `kind` for the era bar, `interactive` for hover) on cards and entries; header uses `bg-glass-strong backdrop-blur-glass`. Never put a background on `body` (it hides the canvas).
 - Type: `font-display` (Sora, light/extralight: headings, big years), `font-body` (Inter Tight), `font-mono` (JetBrains Mono: dates, labels). Sizes `text-display/h1/h2/h3/lede/body/label`, fluid with built-in line-height and tracking.
 - Layout: `shell` (page container + gutters), `max-w-reading` (68ch), `min-h-hero`, `rounded-label` (2px), `rounded-panel` (6px).

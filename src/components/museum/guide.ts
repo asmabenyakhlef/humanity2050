@@ -78,3 +78,7 @@ function subscribe(listener: () => void) {
 export function useGuide(): GuideState {
   return useSyncExternalStore(subscribe, current, () => silent);
 }
+
+export function unlockSpeech() {
+  synth()?.speak(new SpeechSynthesisUtterance(""));
+}

@@ -5,32 +5,12 @@ export const corridor = {
   exhibitOffset: 3,
   startMargin: 10,
   endMargin: 16,
-  wallMinOpacity: 0.12,
   stripHeight: 0.03,
   renderRadius: 5,
   lightNeighbours: 2,
 };
 
-export const camera = {
-  fov: 45,
-  portraitAspect: 1.3,
-  maxFov: 80,
-  near: 0.1,
-  far: 140,
-  eyeHeight: 1.65,
-  targetHeight: 1.7,
-  lateral: -0.7,
-  viewDistance: 4.4,
-  doorDistance: 7.5,
-  doorLookAhead: 8,
-  startDistance: 7,
-  glideSeconds: 1.9,
-  parallaxYaw: 0.07,
-  parallaxPitch: 0.04,
-  parallaxDamping: 3,
-  breatheAmplitude: 0.012,
-  breatheSpeed: 0.7,
-};
+export const camera = { fov: 45, portraitAspect: 1.3, maxFov: 80, near: 0.1, far: 140, eyeHeight: 1.65, startDistance: 6 };
 
 export const exhibit = {
   pedestal: { width: 0.8, height: 1, depth: 0.8 },
@@ -41,12 +21,12 @@ export const exhibit = {
   panel: { width: 1.6, height: 1, y: 2.35, frame: 0.04 },
   spot: { angle: 0.3, penumbra: 0.75, idle: 22, active: 70, distance: 12, decay: 2, damping: 4 },
   beam: { opacity: 0.1, radius: 0.85 },
-  open: { distance: 1.7, shift: 0.35, scale: 1.8, damping: 5 },
+  open: { distance: 1.7, size: 0.8, light: 4, sheet: 1 / 2, panel: { sm: 448, lg: 512 }, breakpoints: { sm: 640, lg: 1024 } },
   drag: { speed: 1.4, polar: 0.6 },
   hologram: { glow: 1.3, fillOpacity: 0.07, wireOpacity: 0.85, flickerSpeed: 11, flickerDepth: 0.3 },
 };
 
-export const door = { width: 2.4, height: 3.4, frame: 0.05, glow: 1.4, light: 5, plateY: 4.1 };
+export const door = { width: 2.4, height: 3.4, depth: 0.3, frame: 0.05, glow: 1.4, light: 5, plateY: 4.1 };
 
 export const dust = { high: 110, low: 36, radius: 0.55, size: 22, rise: 0.05, sway: 0.08, opacity: 0.55 };
 
@@ -82,7 +62,6 @@ export const quality = {
 
 export const effects = {
   bloom: { threshold: 1, intensity: 0.9, radius: 0.7 },
-  ao: { radius: 0.8, intensity: 2.4, falloff: 0.6 },
   dof: { range: 1.2, bokeh: 4, damping: 4 },
   noise: 0.035,
   vignette: { offset: 0.25, darkness: 0.8 },

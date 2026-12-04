@@ -50,20 +50,6 @@
     "submit": "Rechercher"
   },
   "home": {
-    "eyebrow": "Registre d’exposition · vu depuis 2050",
-    "title": "Les années qui nous ont faits, et celles que nous avons imaginées.",
-    "lede": "Un musée vu depuis 2050. Traversez vingt ans d’histoire documentée, puis vingt ans de futurs possibles — toujours signalés comme spéculation.",
-    "timeline": {
-      "eyebrow": "Chronologie",
-      "title": "Quarante ans, une seule ligne.",
-      "intro": "À gauche du présent, des faits sourcés. À droite, des hypothèses construites à partir de tendances réelles.",
-      "present": "Présent",
-      "cta": "Parcourir la chronologie complète"
-    },
-    "discoveries": {
-      "eyebrow": "Découvertes",
-      "title": "Pièces à la une"
-    },
     "exhibitions": {
       "eyebrow": "Expositions",
       "title": "Salles en préparation",
@@ -78,9 +64,7 @@
       "historical": "documentées",
       "speculative": "spéculatives",
       "cta": "Ouvrir les archives"
-    },
-    "nodes": "Repères de la chronologie",
-    "nodesHint": "Survolez un repère ou parcourez-les au clavier (← →)."
+    }
   },
   "archive": {
     "title": "Archives",
@@ -103,10 +87,6 @@
     "project": "Un musée numérique conçu pour la Nuit de l’Info 2026 : l’humanité, vue depuis 2050.",
     "credits": "Crédits : sources citées sur chaque fiche · Typographies Sora, Inter Tight et JetBrains Mono (SIL OFL)",
     "rights": "HUMANITY 2050"
-  },
-  "stage": {
-    "present": "Présent",
-    "open": "Ouvrir la pièce"
   },
   "event": {
     "back": "Retour aux archives",
@@ -163,13 +143,8 @@
   },
   "museum": {
     "title": "Le musée",
-    "labTitle": "Laboratoire du musée",
     "loading": "Ouverture du musée…",
-    "noWebgl": "Votre navigateur ne peut pas afficher le musée en 3D. Toutes les expositions restent accessibles ici et en mode classique.",
-    "classic": "Mode classique",
-    "region": "Musée en trois dimensions",
-    "previous": "Exposition précédente",
-    "next": "Exposition suivante",
+    "noWebgl": "Votre navigateur ne peut pas afficher le musée en 3D. Toutes les expositions restent accessibles ici.",
     "enterKey": "E",
     "enter": "entrer",
     "here": "vous êtes ici",
@@ -180,8 +155,8 @@
     "openRecord": "Voir la fiche complète",
     "sources": "Sources",
     "domainsTitle": "Domaines",
-    "mute": "Couper la voix",
-    "unmute": "Activer la voix",
+    "mute": "Couper le son",
+    "unmute": "Activer le son",
     "subtitles": "Sous-titres du guide",
     "clock": "Heure locale en {year}",
     "memory": "Mémoire",
@@ -190,25 +165,50 @@
     "hideControls": "Masquer les commandes",
     "controlsList": [
       {
-        "keys": "← →",
-        "action": "Se déplacer"
-      },
-      {
-        "keys": "E / Entrée",
-        "action": "Ouvrir l’exposition"
-      },
-      {
-        "keys": "Échap",
-        "action": "Fermer"
-      },
-      {
-        "keys": "Glisser",
-        "action": "Tourner l’objet"
+        "keys": "ZQSD / ↑ ↓ ← →",
+        "action": "Marcher"
       },
       {
         "keys": "Souris",
-        "action": "Regarder autour"
+        "action": "Regarder (cliquer pour capturer)"
+      },
+      {
+        "keys": "E / Entrée",
+        "action": "Entrer dans l’exposition"
+      },
+      {
+        "keys": "Échap",
+        "action": "Fermer · libérer la souris"
+      },
+      {
+        "keys": "Glisser",
+        "action": "Tourner l’objet ouvert"
       }
-    ]
+    ],
+    "touch": {
+      "forward": "Avancer",
+      "back": "Reculer",
+      "turnLeft": "Tourner à gauche",
+      "turnRight": "Tourner à droite",
+      "enter": "Entrer"
+    },
+    "skip": "Espace : passer",
+    "guide": {
+      "door": "Accrochez-vous. Le présent s’arrête ici, la suite reste à imaginer.",
+      "welcome": "Bienvenue en 2046. Vous êtes ici parce que vous vous souvenez encore. Avancez dans le couloir : chaque vitrine garde une année. Approchez-vous et appuyez sur E pour entrer.",
+      "ending": "Nous sommes en 2026. Le futur n’est pas encore écrit. À vous de le construire."
+    },
+    "start": {
+      "begin": "Commencer",
+      "skip": "Passer l’introduction",
+      "hint": "Le guide vous parle : activez le son."
+    },
+    "ending": {
+      "first": "Vous vous souvenez encore.",
+      "second": "À vous de le construire.",
+      "revisit": "Revisiter",
+      "archives": "Explorer les archives",
+      "archivesIntro": "Toutes les archives du musée, de 2006 à 2046."
+    }
   }
 }
