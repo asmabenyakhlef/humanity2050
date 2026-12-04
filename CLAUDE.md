@@ -18,11 +18,10 @@ src/
   app/                 routes; Server Components by default
     globals.css        Tailwind import + @theme tokens (source of truth)
     [lang]/layout.tsx  root layout: <html lang>, fonts
-    [lang]/(immersive)/ the 3D museum at /[lang] (lab/ redirects there); (museum)/ holds /timeline, /archive, /event/[slug]…
+    [lang]/page.tsx    the 3D museum, the only page (old /event, /archive, /timeline… URLs redirect to /[lang])
     api/               route handlers only when the client must fetch
   dictionaries/        fr.json (default), en.json — UI strings
-  components/ui/       DOM primitives
-  components/exhibit/  timeline, event panels, labels
+  components/museum/   DOM over the canvas: HUD, side panel, HoloCard (full record, F), guide voice, fallback
   scenes/              R3F scenes (client-only, see humanity-3d)
   schemas/             Zod schemas + z.infer types (shared client/server)
   server/              `import "server-only"` in every file
@@ -48,7 +47,7 @@ scripts/seed.ts        validates seed with Zod, upserts by slug
 - Flow (a story, not a menu): start screen → lobby → gallery (2006–2026, visitors and public-domain paintings) → EXIT door → street at nightfall → lamps die, a ship descends and its beam lifts the visitor → contact: an AI from the future speaks (its own voice) → swim through space (2027–2046, told as lived records, no "scenario" wording) → portal → ending back in 2026. Phases in `src/scenes/Museum/store.ts`; per-frame door/outside/lamps/alarm values in `stage.ts`.
 - Controls: click the canvas to lock the mouse (drag if unavailable), WASD/ZQSD/arrows move, hold Shift to run, E enters an exhibit or leaves by the exit, Esc closes/releases, Space skips the entrance and each scripted beat; touch screens get on-screen buttons (with a run toggle).
 - Config: `src/config/museum.ts` (corridor, lobby, door, lights, effects, guide, memory, quality) `src/config/space.ts` (walk/run, space, intro, arrival, ending, sound), `src/config/story.ts` (exit, street, abduction, contact) and `src/config/paintings.ts`; text in `museum.*` of both dictionaries (`ai.*` for the AI).
-- Layout math: `src/lib/corridor.ts` (stops, lobby, year at position), `src/lib/rooms.ts` (obstacles, room bounds), `src/lib/street.ts`, `src/lib/crowd.ts` (where people stand/walk) and `src/lib/space.ts` (space path, portal, bounds). `src/lib/story.ts` `asLived` strips the speculative framing for the immersive museum only; text pages keep their labels.
+- Layout math: `src/lib/corridor.ts` (stops, lobby, year at position), `src/lib/rooms.ts` (obstacles, room bounds), `src/lib/street.ts`, `src/lib/crowd.ts` (where people stand/walk) and `src/lib/space.ts` (space path, portal, bounds). `src/lib/story.ts` `asLived` strips the speculative framing for the immersive museum only.
 - `src/components/museum/`: HUD, side panel, clock (2026 in the museum, 2046 in space), memory bar, start/ending screens; `guide.ts` (two voices, guide and AI, + subtitles + persisted mute), `ContactOverlay` (the AI's lines); sound is procedural Web Audio in `scenes/Museum/audio.ts`, silent before the visitor enters.
 - The no-WebGL fallback and the ending's archive list show every event.
 

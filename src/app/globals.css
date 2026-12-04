@@ -5,27 +5,15 @@
 @theme static {
   /* Only project tokens exist: Tailwind's default palette is removed. */
   --color-*: initial;
-  --color-bg-0: #050914; /* deep navy */
-  --color-bg-1: #0a1224;
-  --color-bg-2: #0e1830;
   --color-fg-0: #e9eef7; /* 17.1:1 on bg-0 */
   --color-fg-1: #a7b2c8; /*  9.3:1 */
   --color-fg-2: #8a96b0; /*  6.7:1 — smallest allowed text color */
   --color-line: rgb(125 200 255 / 0.12);
   --color-line-strong: rgb(125 200 255 / 0.3);
   --color-accent: #3ddcff; /* electric cyan: links, active, focus, key lines (12.2:1) */
-  --color-accent-tint: rgb(61 220 255 / 0.1);
-  --color-violet: #a996ff; /* sparingly: the present moment, selection */
   --color-era-history: #e9b46e; /* warm archival amber (10.6:1) */
   --color-era-history-tint: rgb(233 180 110 / 0.1);
   --color-era-future: #5ef0e6; /* spectral cyan (14.3:1) */
-  --color-era-future-tint: rgb(94 240 230 / 0.1);
-  --color-glass: rgb(14 24 48 / 0.55);
-  --color-glass-strong: rgb(14 24 48 / 0.8);
-  --color-glass-border: rgb(61 220 255 / 0.16);
-  --color-glass-border-hover: rgb(61 220 255 / 0.42);
-  --color-grid-cell: #0f2540; /* 3D floor grid (opaque: WebGL can't read alpha CSS colors) */
-  --color-grid-section: #17466a;
   --color-transparent: transparent;
 
   /* Immersive museum (3D + HUD). Opaque values so WebGL can read them. */
@@ -56,9 +44,6 @@
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Type scale (fluid). Display + headings in --font-display (light weight), labels in --font-mono. */
-  --text-display: clamp(2.5rem, 5.6vw + 1rem, 7rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.045em;
   --text-h1: clamp(2.25rem, 3.6vw + 1rem, 4.5rem);
   --text-h1--line-height: 1.06;
   --text-h1--letter-spacing: -0.04em;
@@ -85,21 +70,24 @@
   /* Spacing: 4px base. Layout rhythm uses 4, 6, 8, 12, 16, 20, 28 steps. */
   --spacing: 0.25rem;
   --container-reading: 68ch;
-  --container-page: 90rem;
   --radius-label: 2px;
   --radius-panel: 6px;
-  --blur-glass: 14px;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-expo: cubic-bezier(0.65, 0, 0.35, 1);
+}
 
-  /* CSS entrance: content is visible even if JS is slow or disabled. */
-  --animate-reveal: reveal 0.9s var(--ease-out-expo) both;
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-  }
+@utility hud-safe {
+  padding-block: clamp(1rem, 3vw, 2rem);
+  padding-inline-start: max(env(safe-area-inset-left), clamp(1.5rem, 4vw, 2.5rem));
+  padding-inline-end: max(env(safe-area-inset-right), clamp(1rem, 3vw, 2rem));
+}
+
+@utility holo-card {
+  border: 1px solid currentColor;
+  background-color: rgb(7 8 10 / 0.62);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in oklab, currentColor 7%, transparent) 3px 4px);
+  box-shadow:
+    0 0 24px -8px currentColor,
+    inset 0 0 32px -16px currentColor;
+  backdrop-filter: blur(6px);
 }
 
 /* Museum HUD over the lit galleries: a soft void-colored shadow keeps light text legible on light walls. */
@@ -109,83 +97,10 @@
     0 0 14px rgb(7 8 10 / 0.45);
 }
 
-/* Page container: max width + responsive gutters (16 / 32 / 48px). */
-@utility shell {
-  margin-inline: auto;
-  width: 100%;
-  max-width: var(--container-page);
-  padding-inline: calc(var(--spacing) * 4);
-  @media (width >= 40rem) {
-    padding-inline: calc(var(--spacing) * 8);
-  }
-  @media (width >= 64rem) {
-    padding-inline: calc(var(--spacing) * 12);
-  }
-}
-
-/* Hero fills the viewport below the 4rem header. */
-@utility min-h-hero {
-  min-height: calc(100svh - 4rem);
-}
-
-/* Sticky side panels (top-24): fit the viewport and scroll inside when taller. */
-@utility max-h-sticky {
-  max-height: calc(100svh - var(--spacing) * 28);
-}
-
-/* Cover placeholder: fine holographic grid, same line tone as the page background. */
-@utility cover-grid {
-  background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: calc(var(--spacing) * 8) calc(var(--spacing) * 8);
-  background-position: center;
-}
-
-/* Glass panel: translucent navy, thin cyan-tinted border, soft blur. */
-@utility glass {
-  background-color: var(--color-glass);
-  border: 1px solid var(--color-glass-border);
-  border-radius: var(--radius-panel);
-  backdrop-filter: blur(var(--blur-glass)) saturate(140%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
-}
-
-/* Interactive glass: border brightens on hover / focus-within. */
-@utility glass-interactive {
-  transition: border-color 200ms var(--ease-out-expo), background-color 200ms var(--ease-out-expo);
-  &:hover,
-  &:focus-within {
-    border-color: var(--color-glass-border-hover);
-    background-color: var(--color-glass-strong);
-  }
-}
-
-/* Scroll-driven reveal; no JS. Unsupported browsers and reduced motion simply show the content. */
-@utility reveal-on-scroll {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-
 @layer base {
-  /* Layered depth on the root (never on body: it would cover the 3D stage at -z-10):
-     two faint radial lights over a fine 64px grid on deep navy. */
   html {
     color-scheme: dark;
-    background-color: var(--color-bg-0);
-    background-image:
-      radial-gradient(ellipse 70% 50% at 78% -8%, rgb(61 220 255 / 0.11), transparent 70%),
-      radial-gradient(ellipse 50% 40% at 4% 38%, rgb(169 150 255 / 0.06), transparent 70%),
-      linear-gradient(rgb(125 200 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(125 200 255 / 0.035) 1px, transparent 1px);
-    background-size: auto, auto, 64px 64px, 64px 64px;
-    background-attachment: fixed;
-    scroll-behavior: smooth;
+    background-color: var(--color-void);
   }
 
   body {
@@ -203,14 +118,11 @@
   }
 
   ::selection {
-    background-color: var(--color-violet);
-    color: var(--color-bg-0);
+    background-color: var(--color-accent);
+    color: var(--color-void);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {

@@ -44,8 +44,37 @@ const synth = () => ("speechSynthesis" in window ? window.speechSynthesis : null
 
 type SpeakOptions = { speaker?: Speaker; onEnd?: () => void };
 
+let sequence = 0;
+
 /** Shows the line as a subtitle and says it aloud. Returns false when it will not be heard (muted, no speech). */
-export function speak(text: string, lang: Locale, { speaker = "guide", onEnd }: SpeakOptions = {}): boolean {
+export function speak(text: string, lang: Locale, options: SpeakOptions = {}): boolean {
+  sequence++;
+  return say(text, lang, options);
+}
+
+const reading = (text: string) => Math.min(Math.max(text.length * guide.reading.perChar, guide.reading.min), guide.reading.max) * 1000;
+const sentences = (text: string) => text.match(/[^.!?…]+(?:[.!?…]+["»”’)]*|$)/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
+
+export function speakAll(text: string, lang: Locale, speaker: Speaker = "guide") {
+  const id = ++sequence;
+  const lines = sentences(text);
+  const next = (i: number) => {
+    const line = lines[i];
+    if (id !== sequence || line === undefined) return;
+    let done = false;
+    const advance = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      next(i + 1);
+    };
+    const heard = say(line, lang, { speaker, onEnd: advance });
+    const timer = setTimeout(advance, heard ? reading(line) * 2 : reading(line));
+  };
+  next(0);
+}
+
+function say(text: string, lang: Locale, { speaker = "guide", onEnd }: SpeakOptions): boolean {
   set({ subtitle: text, speaker, speaking: false });
   const speech = synth();
   if (!speech || current().muted) return false;
@@ -67,6 +96,7 @@ export function speak(text: string, lang: Locale, { speaker = "guide", onEnd }: 
 }
 
 export function stopGuide() {
+  sequence++;
   utterance = null;
   synth()?.cancel();
   set({ speaking: false, subtitle: "" });

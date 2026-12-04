@@ -1,21 +1,19 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { hud } from "@/config/museum";
 import type { MuseumExhibit } from "@/lib/corridor";
-import type { Locale } from "@/lib/i18n";
 import type { Domain, EventKind } from "@/schemas/event";
 import type { HudLabels } from "./Hud";
 
 export type PanelLabels = HudLabels & { kind: Record<EventKind, string>; domains: Record<Domain, string> };
 
-type Props = { exhibit: MuseumExhibit; lang: Locale; labels: PanelLabels; onClose: () => void };
+type Props = { exhibit: MuseumExhibit; labels: PanelLabels; onClose: () => void; onRecord: () => void };
 
 const heading = "font-mono text-label uppercase text-fg-2";
 
-export function ExhibitPanel({ exhibit, lang, labels, onClose }: Props) {
+export function ExhibitPanel({ exhibit, labels, onClose, onRecord }: Props) {
   const reduce = useReducedMotion();
   const title = useRef<HTMLHeadingElement>(null);
   const tone = exhibit.kind === "historical" ? "text-era-history border-era-history" : "text-era-future border-era-future border-dashed";
@@ -76,13 +74,14 @@ export function ExhibitPanel({ exhibit, lang, labels, onClose }: Props) {
         ))}
       </ol>
 
-      <Link
-        href={`/${lang}/event/${exhibit.slug}`}
-        className="mt-12 flex min-h-11 items-center justify-between border-t border-line pt-6 font-mono text-label uppercase text-accent hover:text-fg-0"
+      <button
+        type="button"
+        onClick={onRecord}
+        className="mt-12 flex min-h-11 items-center justify-between border-t border-line pt-6 text-left font-mono text-label uppercase text-accent hover:text-fg-0"
       >
         {labels.openRecord}
-        <span aria-hidden>→</span>
-      </Link>
+        <kbd className="rounded-label border border-current px-1.5 font-mono">{labels.recordKey}</kbd>
+      </button>
     </motion.aside>
   );
 }

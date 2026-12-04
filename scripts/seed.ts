@@ -1,13 +1,12 @@
 /**
  * `npm run seed`: validates content/seed with Zod (no database access if invalid),
- * then upserts events and exhibitions into MongoDB by slug. Idempotent: only new or changed
+ * then upserts events into MongoDB by slug. Idempotent: only new or changed
  * records are written. Prints counts only, never the URI.
  */
 import type { mongo } from "mongoose";
 import { z } from "zod";
 import { connectToDatabase } from "../src/server/db.ts";
 import { EventModel } from "../src/server/models/Event.ts";
-import { ExhibitionModel } from "../src/server/models/Exhibition.ts";
 import { getValidatedSeed } from "../src/server/seedData.ts";
 
 const PLACEHOLDER = "YOUR_NEW_URL_ENCODED_PASSWORD";
@@ -49,13 +48,13 @@ async function upsertBySlug<T extends { slug: string }>(label: string, collectio
 }
 
 async function main() {
-  let seed;
+  let events;
   try {
-    seed = getValidatedSeed();
+    events = getValidatedSeed();
   } catch (error) {
     fail(`Seed is invalid; nothing was written.\n${safeReason(error)}`);
   }
-  console.log(`✓ Seed valid: ${seed.events.length} events, ${seed.exhibitions.length} exhibitions.`);
+  console.log(`✓ Seed valid: ${events.length} events.`);
 
   const uri = process.env.MONGODB_URI;
   if (!uri) fail("MONGODB_URI is not set. Create .env.local from .env.example.");
@@ -63,14 +62,10 @@ async function main() {
 
   try {
     const mongoose = await connectToDatabase();
-    await Promise.all([EventModel.init(), ExhibitionModel.init()]); // builds the unique slug indexes
+    await EventModel.init(); // builds the unique slug index
     // Every document also passes the Mongoose model (field rules + its Zod hook) before anything is written.
-    await Promise.all([
-      ...seed.events.map((doc) => new EventModel(doc).validate()),
-      ...seed.exhibitions.map((doc) => new ExhibitionModel(doc).validate()),
-    ]);
-    await upsertBySlug("events", EventModel.collection, seed.events);
-    await upsertBySlug("exhibitions", ExhibitionModel.collection, seed.exhibitions);
+    await Promise.all(events.map((doc) => new EventModel(doc).validate()));
+    await upsertBySlug("events", EventModel.collection, events);
     await mongoose.disconnect();
   } catch (error) {
     fail(`Seeding failed: ${safeReason(error)}`);

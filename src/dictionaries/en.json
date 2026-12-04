@@ -2,25 +2,10 @@
   "meta": {
     "description": "A museum of humanity from 2006 to 2046: documented history, then clearly labeled speculative futures, seen from the year 2050."
   },
-  "a11y": {
-    "skip": "Skip to content",
-    "mainNav": "Main navigation",
-    "menu": "Menu",
-    "close": "Close menu",
-    "language": "Language"
-  },
-  "nav": {
-    "timeline": "Timeline",
-    "discoveries": "Discoveries",
-    "exhibitions": "Exhibitions",
-    "archive": "Archive",
-    "tour": "Guided tour"
-  },
   "kind": {
     "historical": "History",
     "speculative": "Speculative"
   },
-  "draft": "Draft",
   "domains": {
     "science": "Science",
     "climate": "Climate",
@@ -31,115 +16,6 @@
     "economy": "Economy",
     "space": "Space",
     "society": "Society"
-  },
-  "eras": {
-    "historical": {
-      "range": "2006–2026",
-      "label": "History",
-      "note": "Documented and sourced"
-    },
-    "speculative": {
-      "range": "2026–2046",
-      "label": "Speculative",
-      "note": "Imagined, always labeled"
-    }
-  },
-  "search": {
-    "label": "Search the archive",
-    "placeholder": "“black hole”, “2015”…",
-    "submit": "Search"
-  },
-  "home": {
-    "exhibitions": {
-      "eyebrow": "Exhibitions",
-      "title": "Rooms in preparation",
-      "records": "{count} records",
-      "status": "In preparation"
-    },
-    "archive": {
-      "eyebrow": "Archive",
-      "title": "Every record, its sources, its status.",
-      "text": "The archive holds every record in the museum. Facts cite their sources; futures say they are imagined.",
-      "total": "records",
-      "historical": "documented",
-      "speculative": "speculative",
-      "cta": "Open the archive"
-    }
-  },
-  "archive": {
-    "title": "Archive",
-    "intro": "Every record in the museum, from 2006 to 2046.",
-    "count": "{count} records",
-    "results": "{count} result(s) for “{query}”",
-    "empty": "No record matches this search.",
-    "loading": "Loading records…",
-    "sources": "Sources",
-    "trendSources": "Real trends behind this hypothesis",
-    "draftNote": "Draft: sources awaiting verification.",
-    "filters": "Filters",
-    "era": "Era",
-    "all": "All",
-    "category": "Category",
-    "years": "Years",
-    "clear": "Clear filters"
-  },
-  "footer": {
-    "project": "A digital museum made for Nuit de l’Info 2026: humanity, as seen from 2050.",
-    "credits": "Credits: sources cited on each record · Typefaces Sora, Inter Tight and JetBrains Mono (SIL OFL)",
-    "rights": "HUMANITY 2050"
-  },
-  "event": {
-    "back": "Back to the archive",
-    "previous": "Previous record",
-    "next": "Next record",
-    "speculativeNotice": "Speculative record: this scenario is imagined from real trends. It does not describe facts.",
-    "basedOn": "Built on these real events",
-    "inspired": "Futures imagined from this event",
-    "exhibitions": "Shown in",
-    "coverPending": "Image being acquired",
-    "coverSpeculative": "Illustration to come — imagined scenario"
-  },
-  "exhibition": {
-    "permanent": "Permanent collection",
-    "temporary": "Temporary exhibition"
-  },
-  "timeline": {
-    "title": "Timeline",
-    "intro": "Every record in the museum, year by year. The solid line links documented facts; the dashed line, imagined futures.",
-    "present": "Present",
-    "presentNote": "Documented history stops here. Beyond this line, everything is speculation.",
-    "count": "{count} records",
-    "empty": "No record in this category for this period.",
-    "loading": "Loading the timeline…"
-  },
-  "rooms": {
-    "title": "Exhibitions",
-    "intro": "Ten rooms to cross forty years: first the seven rooms of the permanent collection, then the temporary exhibitions.",
-    "permanent": "The permanent collection",
-    "temporary": "Temporary exhibitions",
-    "enter": "Enter the room",
-    "all": "All rooms",
-    "years": "Years",
-    "threshold": "The 2026 threshold runs through this room."
-  },
-  "tour": {
-    "title": "Guided tour",
-    "intro": "Ten stops, from 2006 to 2046, across the museum’s rooms. Follow the traveler, one record at a time.",
-    "provisional": "Provisional narration: the official scenario text will be added. Until then, each stop uses the record’s summary.",
-    "stops": "The ten stops",
-    "start": "Start the guided tour",
-    "step": "Step {current} of {total}",
-    "previous": "Previous",
-    "next": "Next",
-    "finish": "Finish the tour",
-    "exit": "Exit the tour",
-    "keys": "Arrow keys ← → to move, Escape to exit.",
-    "curator": "Curator’s note",
-    "narration": "The traveler’s story",
-    "open": "View the record",
-    "room": "Room",
-    "threshold": "You are crossing 2026: beyond this point, everything is speculation.",
-    "progress": "Tour progress"
   },
   "museum": {
     "title": "The museum",
@@ -178,6 +54,10 @@
       {
         "keys": "E / Enter",
         "action": "Enter the exhibit"
+      },
+      {
+        "keys": "F",
+        "action": "Full record as a hologram"
       },
       {
         "keys": "Esc",
@@ -240,6 +120,8 @@
         "Watch closely, and remember. We are leaving now."
       ],
       "announce": "{year}. {title}."
-    }
+    },
+    "recordKey": "F",
+    "hologram": "Hologram"
   }
 }

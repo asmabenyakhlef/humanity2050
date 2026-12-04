@@ -23,13 +23,14 @@ type Props = {
   models: ArtifactKind[];
   near: string | null;
   opened: string | undefined;
+  paused: boolean;
   palette: MuseumPalette;
   materials: MuseumMaterials;
   reducedMotion: boolean;
   onPortal: () => void;
 };
 
-export function Space({ exhibits, models, near, opened, palette, materials, reducedMotion, onPortal }: Props) {
+export function Space({ exhibits, models, near, opened, paused, palette, materials, reducedMotion, onPortal }: Props) {
   const points = useMemo(() => buildPath(exhibits), [exhibits]);
   const portal = useMemo(() => portalOf(points), [points]);
   const white = reducedMotion ? arrival.white / 2 : arrival.white;
@@ -55,7 +56,7 @@ export function Space({ exhibits, models, near, opened, palette, materials, redu
         ),
       )}
       <Portal at={portal} palette={palette} reducedMotion={reducedMotion} />
-      <Flyer points={points} enabled={!opened} reducedMotion={reducedMotion} onPortal={onPortal} />
+      <Flyer points={points} enabled={!opened && !paused} reducedMotion={reducedMotion} onPortal={onPortal} />
       <ArrivalShip palette={palette} reducedMotion={reducedMotion} />
       {!reducedMotion && <Warp at={(t) => 1 - easeOut(progress(t, 0, arrival.warp))} color={palette.future} />}
       <Fader at={(t) => 1 - progress(t, 0, white)} color={palette.present} />

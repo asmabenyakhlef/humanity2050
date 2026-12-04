@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { hud } from "@/config/museum";
 import type { MuseumExhibit } from "@/lib/corridor";
 import { format, type Locale } from "@/lib/i18n";
-import { LAST_YEAR, PRESENT_YEAR } from "@/lib/timeline";
+import { PRESENT_YEAR } from "@/lib/timeline";
 import type { Phase } from "@/scenes/Museum/store";
 import type { Dictionary } from "@/server/dictionaries";
 import { Clock2046 } from "./Clock2046";
@@ -35,9 +35,9 @@ export function Hud({ lang, labels, phase, year, near, atDoor, open, onEnter, on
   const action = atDoor && !near ? labels.door.open : labels.enter;
 
   return (
-    <div className={`hud-legible pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-8 ${open ? "bottom-1/2 sm:bottom-0 sm:right-(--container-md) lg:right-(--container-lg)" : ""}`}>
-      <header className="flex items-start justify-between gap-6">
-        <div>
+    <div className={`hud-legible pointer-events-none absolute inset-0 hud-safe flex flex-col justify-between ${open ? "bottom-1/2 sm:bottom-0 sm:right-(--container-md) lg:right-(--container-lg)" : ""}`}>
+      <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+        <div className="min-w-0">
           <p className="font-mono text-label uppercase text-fg-0">
             Humanity&nbsp;<span className="text-accent">2050</span>
           </p>
@@ -46,8 +46,8 @@ export function Hud({ lang, labels, phase, year, near, atDoor, open, onEnter, on
             {year > 0 ? year : ""}
           </p>
         </div>
-        <div className="flex flex-col items-end gap-2">
-          <Clock2046 lang={lang} label={labels.clock} year={phase === "space" ? LAST_YEAR : PRESENT_YEAR} />
+        <div className="ml-auto flex flex-col items-end gap-2">
+          <Clock2046 lang={lang} label={labels.clock} />
           <MuteToggle labels={labels} />
         </div>
       </header>

@@ -22,7 +22,7 @@ export function MemoryBar({ label }: { label: string }) {
       aria-valuenow={percent}
       className="flex items-center gap-4 font-mono text-label uppercase text-fg-2"
     >
-      <span>{label}</span>
+      <span className="shrink-0">{label}</span>
       <span className="relative h-px flex-1 bg-line">
         <span
           className="absolute inset-0 origin-left bg-fg-1 transition-transform duration-1000 ease-linear"

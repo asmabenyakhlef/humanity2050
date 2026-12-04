@@ -6,7 +6,8 @@ import { AnimatePresence, useReducedMotion } from "motion/react";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ContactOverlay } from "@/components/museum/ContactOverlay";
 import { ExhibitPanel, type PanelLabels } from "@/components/museum/ExhibitPanel";
-import { speak, stopGuide, unlockSpeech, useGuide } from "@/components/museum/guide";
+import { speak, speakAll, stopGuide, unlockSpeech, useGuide } from "@/components/museum/guide";
+import { HoloCard } from "@/components/museum/HoloCard";
 import { Ending } from "@/components/museum/Ending";
 import { Hud } from "@/components/museum/Hud";
 import { StartScreen } from "@/components/museum/StartScreen";
@@ -18,7 +19,7 @@ import { format, type Locale } from "@/lib/i18n";
 import { click, setAmbience, setAudioMuted, unlockAudio } from "./audio";
 import { detectTier, type Tier } from "./quality";
 import { MuseumScene, type SceneLabels } from "./Scene";
-import { getMuseumState, resetMuseum, setOpen, setPhase, useMuseum } from "./store";
+import { getMuseumState, resetMuseum, setHolo, setOpen, setPhase, useMuseum } from "./store";
 import { useControls } from "./useControls";
 import { usePageVisible } from "./usePageVisible";
 
@@ -34,9 +35,10 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
   const visible = usePageVisible();
   const [tier, setTier] = useState<Tier>(detectTier);
   const stops = useMemo(() => buildStops(exhibits), [exhibits]);
-  const { phase, near, atDoor, year, open } = useMuseum();
+  const { phase, near, atDoor, year, open, holo } = useMuseum();
   const find = (slug: string | null) => exhibits.find((e) => e.slug === slug);
   const opened = find(open);
+  const shown = find(holo);
   const { muted, speaking } = useGuide();
   const announced = useRef(new Set<string>());
 
@@ -82,10 +84,19 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     speak(exhibit.summary, lang, { speaker: getMuseumState().phase === "space" ? "ai" : "guide" });
   };
   const close = () => {
-    if (!getMuseumState().open) return;
+    const state = getMuseumState();
+    if (!state.open && !state.holo) return;
     stopGuide();
-    setOpen(null);
+    if (state.holo) setHolo(null);
+    else setOpen(null);
     click();
+  };
+  const record = () => {
+    const exhibit = find(getMuseumState().open);
+    if (!exhibit) return;
+    setHolo(exhibit.slug);
+    click();
+    speakAll(`${exhibit.title}. ${exhibit.summary} ${exhibit.body}`, lang, getMuseumState().phase === "space" ? "ai" : "guide");
   };
 
   function leave() {
@@ -135,7 +146,7 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     if (current === "intro") land();
   };
 
-  useControls({ onEnter: enter, onClose: close, onSkip: skip });
+  useControls({ onEnter: enter, onClose: close, onSkip: skip, onRecord: record, locked: Boolean(holo) });
 
   return (
     <div className="fixed inset-0 bg-void">
@@ -166,14 +177,14 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
         </Suspense>
       </Canvas>
       {(["corridor", "exit", "street", "abduction", "space"] as const).some((p) => p === phase) && (
-        <Hud lang={lang} labels={labels} phase={phase} year={year} near={find(near)} atDoor={atDoor} open={Boolean(opened)} onEnter={enter} onSkip={skip} />
+        <Hud lang={lang} labels={labels} phase={phase} year={year} near={find(near)} atDoor={atDoor} open={Boolean(opened || shown)} onEnter={enter} onSkip={skip} />
       )}
       {phase === "contact" && <ContactOverlay lang={lang} labels={labels} onDone={contacted} onSkip={contacted} />}
       {phase === "ending" && (
         <Ending
           lang={lang}
           exhibits={exhibits}
-          labels={labels.ending}
+          labels={{ ...labels.ending, sources: labels.sources }}
           clockLabel={labels.clock}
           onRevisit={revisit}
           onSpeak={() => speak(labels.guide.ending, lang)}
@@ -181,8 +192,9 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
       )}
       <AnimatePresence>{phase === "start" && <StartScreen labels={labels.start} onBegin={begin} onSkip={skipIntro} />}</AnimatePresence>
       <AnimatePresence>
-        {opened && <ExhibitPanel key={opened.slug} exhibit={opened} lang={lang} labels={labels} onClose={close} />}
+        {opened && <ExhibitPanel key={opened.slug} exhibit={opened} labels={labels} onClose={close} onRecord={record} />}
       </AnimatePresence>
+      <AnimatePresence>{shown && <HoloCard key={shown.slug} exhibit={shown} labels={labels} onClose={close} />}</AnimatePresence>
     </div>
   );
 }

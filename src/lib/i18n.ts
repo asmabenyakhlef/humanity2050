@@ -3,11 +3,6 @@ export const locales = ["fr", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "fr";
 export const LOCALE_COOKIE = "lang";
-/** Each language named in itself, for the language switcher. */
-export const localeNames: Record<Locale, string> = { fr: "Français", en: "English" };
-
-/** Picks the current locale from a { fr, en } content field. */
-export const localize = (text: Record<Locale, string>, lang: Locale): string => text[lang];
 
 export function isLocale(value: string | undefined): value is Locale {
   return locales.includes(value as Locale);
@@ -34,10 +29,3 @@ export function format(template: string, values: Record<string, string | number>
   return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
 }
 
-/** Replaces (or adds) the locale segment of a pathname: /fr/archive → /en/archive. */
-export function switchLocalePath(pathname: string, target: Locale): string {
-  const segments = pathname.split("/");
-  if (isLocale(segments[1])) segments[1] = target;
-  else segments.splice(1, 0, target);
-  return segments.join("/") || `/${target}`;
-}

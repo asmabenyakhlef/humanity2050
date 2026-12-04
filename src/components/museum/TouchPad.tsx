@@ -7,7 +7,7 @@ type Labels = { forward: string; back: string; turnLeft: string; turnRight: stri
 type Props = { labels: Labels; canEnter: boolean; onEnter: () => void };
 
 const button =
-  "pointer-events-auto flex size-14 touch-none select-none items-center justify-center rounded-full border border-line-strong bg-glass font-mono text-h3 text-fg-0 active:border-fg-1 disabled:opacity-30";
+  "pointer-events-auto flex size-14 touch-none select-none items-center justify-center rounded-full border border-line-strong bg-void/60 font-mono text-h3 text-fg-0 active:border-fg-1 disabled:opacity-30";
 
 function Hold({ control, label, glyph }: { control: TouchControl; label: string; glyph: string }) {
   const press = (event: PointerEvent<HTMLButtonElement>) => {

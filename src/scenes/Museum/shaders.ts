@@ -165,3 +165,64 @@ export function warpParameters(color: string, glow: number, speed: number, depth
     blending: AdditiveBlending,
   };
 }
+
+const hologramVertex = `
+varying vec3 vWorld;
+varying vec3 vNormal;
+varying vec3 vView;
+void main() {
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vWorld = world.xyz;
+  vNormal = normalize(mat3(modelMatrix) * normal);
+  vView = normalize(cameraPosition - world.xyz);
+  gl_Position = projectionMatrix * viewMatrix * world;
+}`;
+
+const hologramFragment = `
+uniform vec3 uColor;
+uniform float uTime;
+uniform float uOpacity;
+uniform float uBase;
+uniform float uRise;
+uniform float uPulse;
+uniform float uScan;
+uniform float uScanSpeed;
+uniform float uFlicker;
+uniform float uFresnel;
+uniform float uGlow;
+varying vec3 vWorld;
+varying vec3 vNormal;
+varying vec3 vView;
+void main() {
+  float height = vWorld.y - uBase;
+  if (height > uRise) discard;
+  float rim = pow(1.0 - abs(dot(normalize(vNormal), vView)), uFresnel);
+  float scan = 0.6 + 0.4 * sin(height * uScan - uTime * uScanSpeed);
+  float flicker = 1.0 - uFlicker * step(0.9, fract(sin(floor(uTime * 20.0) * 12.9898) * 43758.5453));
+  float edge = smoothstep(uRise - 0.06, uRise, height);
+  vec3 color = uColor * uGlow * (0.3 + rim * 1.4 + edge * 2.0) * (1.0 + uPulse);
+  gl_FragColor = vec4(color * scan * flicker, (0.2 + rim * 0.8 + edge) * scan * uOpacity);
+}`;
+
+export function hologramParameters(color: string, options: { scan: number; scanSpeed: number; flicker: number; fresnel: number; glow: number }): ShaderMaterialParameters {
+  return {
+    uniforms: {
+      uColor: { value: new Color(color) },
+      uTime: { value: 0 },
+      uOpacity: { value: 0 },
+      uBase: { value: 0 },
+      uRise: { value: 0 },
+      uPulse: { value: 0 },
+      uScan: { value: options.scan },
+      uScanSpeed: { value: options.scanSpeed },
+      uFlicker: { value: options.flicker },
+      uFresnel: { value: options.fresnel },
+      uGlow: { value: options.glow },
+    },
+    vertexShader: hologramVertex,
+    fragmentShader: hologramFragment,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+  };
+}

@@ -1,6 +1,6 @@
 /**
  * Inside the immersive museum the future is told as lived history, by the AI that comes from it:
- * the "in this scenario" framing of speculative records is taken out there (the text pages keep it).
+ * the "in this scenario" framing of speculative records is taken out (the seed keeps it).
  */
 const prefixes: [RegExp, string][] = [
   [/^In this scenario,\s*/u, ""],

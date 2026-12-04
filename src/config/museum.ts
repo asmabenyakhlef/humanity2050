@@ -58,6 +58,24 @@ export const door = {
   facing: 0.5,
 };
 
+export const hologram = {
+  side: 1.15,
+  toward: 0.35,
+  height: 1.78,
+  fadeIn: 1.4,
+  fadeOut: 0.6,
+  reduced: 0.2,
+  opacity: 0.9,
+  glow: 1.6,
+  fresnel: 2.2,
+  scanlines: 140,
+  scanSpeed: 4,
+  flicker: 0.12,
+  sway: 0.02,
+  pulse: { speed: 6, depth: 0.45 },
+  disc: { radius: 0.5, opacity: 0.8 },
+};
+
 export const dust = { high: 110, low: 36, radius: 0.55, size: 22, rise: 0.05, sway: 0.08, opacity: 0.55 };
 
 export const floor = {
@@ -108,6 +126,7 @@ export const guide = {
   speakers: { guide: { rate: 0.95, pitch: 1 }, ai: { rate: 0.86, pitch: 0.55 } },
   voices: { fr: "fr-FR", en: "en-US" },
   storageKey: "humanity2050.muted",
+  reading: { perChar: 0.065, min: 1.8, max: 12 },
   orb: {
     offset: [0.66, -0.42, -1.8] as const,
     radius: 0.022,

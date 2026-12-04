@@ -28,7 +28,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} data-scroll-behavior="smooth" className={`${sora.variable} ${interTight.variable} ${jetbrains.variable}`}>
+    <html lang={lang} className={`${sora.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body>
         {children}
       </body>

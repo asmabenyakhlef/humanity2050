@@ -11,7 +11,7 @@ import { Clock2046 } from "./Clock2046";
 import { useGuide } from "./guide";
 import { MuseumFallback } from "./MuseumFallback";
 
-type Labels = { first: string; second: string; revisit: string; archives: string; archivesIntro: string };
+type Labels = { first: string; second: string; revisit: string; archives: string; archivesIntro: string; sources: string };
 type Props = {
   lang: Locale;
   exhibits: MuseumExhibit[];
@@ -45,7 +45,7 @@ export function Ending({ lang, exhibits, labels, clockLabel, onRevisit, onSpeak 
       </div>
       {archive ? (
         <div className="min-h-0 flex-1">
-          <MuseumFallback lang={lang} exhibits={exhibits} intro={labels.archivesIntro} />
+          <MuseumFallback exhibits={exhibits} intro={labels.archivesIntro} sources={labels.sources} />
         </div>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center">

@@ -2,25 +2,10 @@
   "meta": {
     "description": "Un musée de l’humanité de 2006 à 2046 : l’histoire documentée, puis des futurs spéculatifs clairement signalés, vus depuis l’année 2050."
   },
-  "a11y": {
-    "skip": "Aller au contenu",
-    "mainNav": "Navigation principale",
-    "menu": "Menu",
-    "close": "Fermer le menu",
-    "language": "Langue"
-  },
-  "nav": {
-    "timeline": "Chronologie",
-    "discoveries": "Découvertes",
-    "exhibitions": "Expositions",
-    "archive": "Archives",
-    "tour": "Visite guidée"
-  },
   "kind": {
     "historical": "Histoire",
     "speculative": "Spéculatif"
   },
-  "draft": "Brouillon",
   "domains": {
     "science": "Science",
     "climate": "Climat",
@@ -31,115 +16,6 @@
     "economy": "Économie",
     "space": "Espace",
     "society": "Société"
-  },
-  "eras": {
-    "historical": {
-      "range": "2006–2026",
-      "label": "Histoire",
-      "note": "Documentée et sourcée"
-    },
-    "speculative": {
-      "range": "2026–2046",
-      "label": "Spéculatif",
-      "note": "Imaginé, toujours signalé"
-    }
-  },
-  "search": {
-    "label": "Rechercher dans les archives",
-    "placeholder": "« trou noir », « 2015 »…",
-    "submit": "Rechercher"
-  },
-  "home": {
-    "exhibitions": {
-      "eyebrow": "Expositions",
-      "title": "Salles en préparation",
-      "records": "{count} pièces",
-      "status": "En préparation"
-    },
-    "archive": {
-      "eyebrow": "Archives",
-      "title": "Chaque pièce, ses sources, son statut.",
-      "text": "Les archives rassemblent toutes les pièces du musée. Les faits citent leurs sources ; les futurs disent qu’ils sont imaginés.",
-      "total": "pièces",
-      "historical": "documentées",
-      "speculative": "spéculatives",
-      "cta": "Ouvrir les archives"
-    }
-  },
-  "archive": {
-    "title": "Archives",
-    "intro": "Toutes les pièces du musée, de 2006 à 2046.",
-    "count": "{count} pièces",
-    "results": "{count} résultat(s) pour « {query} »",
-    "empty": "Aucune pièce ne correspond à cette recherche.",
-    "loading": "Chargement des pièces…",
-    "sources": "Sources",
-    "trendSources": "Tendances réelles à l’origine de cette hypothèse",
-    "draftNote": "Brouillon : sources en cours de vérification.",
-    "filters": "Filtres",
-    "era": "Époque",
-    "all": "Tout",
-    "category": "Catégorie",
-    "years": "Années",
-    "clear": "Effacer les filtres"
-  },
-  "footer": {
-    "project": "Un musée numérique conçu pour la Nuit de l’Info 2026 : l’humanité, vue depuis 2050.",
-    "credits": "Crédits : sources citées sur chaque fiche · Typographies Sora, Inter Tight et JetBrains Mono (SIL OFL)",
-    "rights": "HUMANITY 2050"
-  },
-  "event": {
-    "back": "Retour aux archives",
-    "previous": "Pièce précédente",
-    "next": "Pièce suivante",
-    "speculativeNotice": "Pièce spéculative : ce scénario est imaginé à partir de tendances réelles. Il ne décrit pas des faits.",
-    "basedOn": "Fondé sur ces faits réels",
-    "inspired": "Futurs imaginés à partir de ce fait",
-    "exhibitions": "Présenté dans",
-    "coverPending": "Visuel en cours d’acquisition",
-    "coverSpeculative": "Illustration à venir — scénario imaginé"
-  },
-  "exhibition": {
-    "permanent": "Collection permanente",
-    "temporary": "Exposition temporaire"
-  },
-  "timeline": {
-    "title": "Chronologie",
-    "intro": "Toutes les pièces du musée, année par année. Le trait plein relie les faits documentés ; le pointillé, les futurs imaginés.",
-    "present": "Présent",
-    "presentNote": "Ici s’arrête l’histoire documentée. Au-delà, tout est spéculation.",
-    "count": "{count} pièces",
-    "empty": "Aucune pièce de cette catégorie pour cette période.",
-    "loading": "Chargement de la chronologie…"
-  },
-  "rooms": {
-    "title": "Expositions",
-    "intro": "Dix salles pour traverser quarante ans : d’abord les sept salles de la collection permanente, puis les expositions temporaires.",
-    "permanent": "La collection permanente",
-    "temporary": "Expositions temporaires",
-    "enter": "Entrer dans la salle",
-    "all": "Toutes les salles",
-    "years": "Années",
-    "threshold": "Le seuil de 2026 traverse cette salle."
-  },
-  "tour": {
-    "title": "Visite guidée",
-    "intro": "Dix étapes, de 2006 à 2046, à travers les salles du musée. Suivez le voyageur, une pièce après l’autre.",
-    "provisional": "Récit provisoire : le texte du scénario officiel sera ajouté. En attendant, chaque étape reprend le résumé de la pièce.",
-    "stops": "Les dix étapes",
-    "start": "Commencer la visite guidée",
-    "step": "Étape {current} sur {total}",
-    "previous": "Précédent",
-    "next": "Suivant",
-    "finish": "Terminer la visite",
-    "exit": "Quitter la visite",
-    "keys": "Flèches ← → pour avancer, Échap pour quitter.",
-    "curator": "Note du conservateur",
-    "narration": "Récit du voyageur",
-    "open": "Voir la pièce",
-    "room": "Salle",
-    "threshold": "Vous franchissez 2026 : au-delà, tout est spéculation.",
-    "progress": "Progression de la visite"
   },
   "museum": {
     "title": "Le musée",
@@ -178,6 +54,10 @@
       {
         "keys": "E / Entrée",
         "action": "Entrer dans l’exposition"
+      },
+      {
+        "keys": "F",
+        "action": "Fiche complète en hologramme"
       },
       {
         "keys": "Échap",
@@ -240,6 +120,8 @@
         "Regardez bien, et souvenez-vous. Nous partons."
       ],
       "announce": "{year}. {title}."
-    }
+    },
+    "recordKey": "F",
+    "hologram": "Hologramme"
   }
 }

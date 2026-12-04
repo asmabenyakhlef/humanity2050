@@ -14,9 +14,10 @@ export type MuseumState = {
   atDoor: boolean;
   year: number;
   open: string | null;
+  holo: string | null;
 };
 
-const initial: MuseumState = { phase: "start", startedAt: 0, index: 0, near: null, atDoor: false, year: 0, open: null };
+const initial: MuseumState = { phase: "start", startedAt: 0, index: 0, near: null, atDoor: false, year: 0, open: null, holo: null };
 let state = initial;
 const listeners = new Set<() => void>();
 
@@ -28,7 +29,7 @@ function update(patch: Partial<MuseumState>) {
 }
 
 export function setPhase(phase: Phase) {
-  update({ phase, startedAt: performance.now(), near: null, atDoor: false, open: null });
+  update({ phase, startedAt: performance.now(), near: null, atDoor: false, open: null, holo: null });
 }
 
 export const elapsed = () => (performance.now() - state.startedAt) / 1000;
@@ -37,6 +38,7 @@ export const setNear = (near: string | null) => update({ near });
 export const setAtDoor = (atDoor: boolean) => update({ atDoor });
 export const setYear = (year: number) => update({ year });
 export const setOpen = (open: string | null) => update({ open });
+export const setHolo = (holo: string | null) => update({ holo, open: null });
 export function resetMuseum() {
   resetStage();
   update(initial);

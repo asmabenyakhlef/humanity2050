@@ -2,11 +2,9 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { z } from "zod";
 import { MuseumEvent } from "@/schemas/event";
-import { Exhibition } from "@/schemas/exhibition";
 import { CACHE_TAGS } from "@/server/cacheTags";
 import { connectToDatabase } from "@/server/db";
 import { EventModel } from "@/server/models/Event";
-import { ExhibitionModel } from "@/server/models/Exhibition";
 import { getValidatedSeed } from "@/server/seedData";
 
 /** After a failure, skip the database for a while instead of waiting on a timeout for every query. */
@@ -45,26 +43,10 @@ export async function loadEvents(): Promise<MuseumEvent[]> {
     "events",
     MuseumEvent,
     () => EventModel.find().sort({ date: 1, slug: 1 }).lean(),
-    () => getValidatedSeed().events,
+    getValidatedSeed,
   );
-  // Seeded data changes only through `npm run seed` (which revalidates the tag); a fallback retries soon.
+  // Seeded data changes only through `npm run seed` and a rebuild; a fallback retries soon.
   if (fallback) cacheLife("minutes");
   else cacheLife("days");
   return data;
-}
-
-export async function loadExhibitions(): Promise<Exhibition[]> {
-  "use cache";
-  cacheTag(CACHE_TAGS.exhibitions);
-  const { data, fallback } = await fromDatabase(
-    "exhibitions",
-    Exhibition,
-    () => ExhibitionModel.find().sort({ slug: 1 }).lean(),
-    () => getValidatedSeed().exhibitions,
-  );
-  if (fallback) cacheLife("minutes");
-  else cacheLife("days");
-  // Room order is editorial (content/seed order); rooms not in the seed go last, by slug.
-  const position = new Map(getValidatedSeed().exhibitions.map((x, i) => [x.slug, i]));
-  return data.toSorted((a, b) => (position.get(a.slug) ?? Infinity) - (position.get(b.slug) ?? Infinity));
 }
