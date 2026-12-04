@@ -88,7 +88,8 @@
       "lede": "Vingt ans d’histoire vous attendent dans la galerie, de 2006 à aujourd’hui. Prenez votre temps : le musée ferme ce soir.",
       "begin": "Entrer dans le musée",
       "skip": "Passer l’entrée",
-      "hint": "Le guide vous parle : activez le son."
+      "hint": "Le guide vous parle : activez le son.",
+      "language": "Langue"
     },
     "ending": {
       "first": "Vous voici de retour en 2026.",
@@ -122,6 +123,10 @@
       "announce": "{year}. {title}."
     },
     "recordKey": "F",
-    "hologram": "Hologramme"
+    "hologram": "Hologramme",
+    "languages": {
+      "fr": "Français",
+      "en": "English"
+    }
   }
 }

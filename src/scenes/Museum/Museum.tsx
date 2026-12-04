@@ -190,7 +190,7 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
           onSpeak={() => speak(labels.guide.ending, lang)}
         />
       )}
-      <AnimatePresence>{phase === "start" && <StartScreen labels={labels.start} onBegin={begin} onSkip={skipIntro} />}</AnimatePresence>
+      <AnimatePresence>{phase === "start" && <StartScreen lang={lang} labels={labels.start} languages={labels.languages} onBegin={begin} onSkip={skipIntro} />}</AnimatePresence>
       <AnimatePresence>
         {opened && <ExhibitPanel key={opened.slug} exhibit={opened} labels={labels} onClose={close} onRecord={record} />}
       </AnimatePresence>

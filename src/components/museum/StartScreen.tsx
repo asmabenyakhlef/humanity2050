@@ -1,13 +1,19 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
 import { hud } from "@/config/museum";
+import { LOCALE_COOKIE, locales, type Locale } from "@/lib/i18n";
 
-type Labels = { eyebrow: string; title: string; lede: string; begin: string; skip: string; hint: string };
-type Props = { labels: Labels; onBegin: () => void; onSkip: () => void };
+type Labels = { eyebrow: string; title: string; lede: string; begin: string; skip: string; hint: string; language: string };
+type Props = { lang: Locale; labels: Labels; languages: Record<Locale, string>; onBegin: () => void; onSkip: () => void };
+
+const remember = (lang: Locale) => {
+  document.cookie = `${LOCALE_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
+};
 
 /** The museum's front step: the entrance hall waits, half lit, behind a quiet welcome. */
-export function StartScreen({ labels, onBegin, onSkip }: Props) {
+export function StartScreen({ lang, labels, languages, onBegin, onSkip }: Props) {
   const reduce = useReducedMotion();
   const line = (step: number) => ({
     initial: { opacity: 0, y: reduce ? 0 : hud.shift },
@@ -23,9 +29,26 @@ export function StartScreen({ labels, onBegin, onSkip }: Props) {
       transition={{ duration: reduce ? hud.reducedReveal : hud.reveal * 2, ease: hud.ease }}
       className="hud-legible absolute inset-0 flex flex-col justify-between bg-void/60 p-6 sm:p-12"
     >
-      <p className="font-mono text-label uppercase text-fg-0">
-        Humanity&nbsp;<span className="text-accent">2050</span>
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="font-mono text-label uppercase text-fg-0">
+          Humanity&nbsp;<span className="text-accent">2050</span>
+        </p>
+        <nav aria-label={labels.language} className="flex items-center gap-1 rounded-label border border-line-strong bg-void/60 p-1">
+          {locales.map((locale) => (
+            <Link
+              key={locale}
+              href={`/${locale}`}
+              lang={locale}
+              hrefLang={locale}
+              aria-current={locale === lang ? "true" : undefined}
+              onClick={() => remember(locale)}
+              className={`flex min-h-11 items-center rounded-label px-4 font-mono text-label uppercase transition-colors ${locale === lang ? "bg-fg-0 text-void" : "text-fg-1 hover:text-fg-0"}`}
+            >
+              {languages[locale]}
+            </Link>
+          ))}
+        </nav>
+      </div>
       <div className="flex max-w-reading flex-col items-start gap-6">
         <motion.p {...line(0)} className="font-mono text-label uppercase text-era-history">
           {labels.eyebrow}
