@@ -1,8 +1,3 @@
-/**
- * Seed content. Historical records are `verified` only after the humanity-content checklist
- * (≥ 2 confirmed sources); speculative records stay `draft` and link to history via `basedOn`.
- * Read by src/server/queries (validated with Zod) and later by `npm run seed`.
- */
 import { events2006 } from "./2006";
 import { events2007 } from "./2007";
 import { events2008 } from "./2008";

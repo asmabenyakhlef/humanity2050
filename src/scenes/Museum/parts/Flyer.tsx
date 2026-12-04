@@ -20,10 +20,6 @@ function pull(value: number, min: number, max: number) {
   return 0;
 }
 
-/**
- * Swimming through space: the visitor drifts more than they fly (soft acceleration, long glide),
- * the body sways and rolls gently into turns. Reduced motion keeps the glide without sway or roll.
- */
 export function Flyer({ points, enabled, reducedMotion, onPortal }: Props) {
   const portal = useMemo(() => portalOf(points), [points]);
   const bounds = useMemo(() => boundsOf([...points, portal]), [points, portal]);

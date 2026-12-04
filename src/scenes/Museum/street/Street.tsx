@@ -21,7 +21,6 @@ type Props = {
   reducedMotion: boolean;
 };
 
-/** Outside the exit: the museum's front, the pavement and its passers-by, the road, the city at nightfall. */
 export function Street({ layout, name, palette, materials, surfaces, reducedMotion }: Props) {
   const people = useMemo(() => streetCrowd(layout), [layout]);
   return (

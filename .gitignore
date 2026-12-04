@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,36 +8,48 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# Next.js build output
 /.next/
 /out/
-
-# production
 /build
+next-env.d.ts
+*.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
+# Environment files
+.env*
+!.env.example
 
-# debug
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# vercel
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Vercel
 .vercel
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Testing
+/coverage
 
-# claude code (personal settings)
-.claude/settings.local.json
+# Certificates
+*.pem
+
+# Report and archives
+report/
+*.zip
+
+# AI tooling
+CLAUDE.md
+AGENTS.md
+.claude/

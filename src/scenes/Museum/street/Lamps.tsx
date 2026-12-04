@@ -13,13 +13,8 @@ import { useCanvasTexture } from "../useCanvasTexture";
 
 const { lamps } = street;
 
-/** The two lamps nearest the museum door get real lights; the others glow and pool light on the pavement. */
 export const litLamps = (layout: StreetLayout) => [...layout.lamps].sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, 2);
 
-/**
- * Real lights, kept mounted while the museum is (the scene's light count must not change).
- * Off inside the museum: lights pass through walls, they would light the gallery.
- */
 export function LampLights({ layout, palette }: { layout: StreetLayout; palette: MuseumPalette }) {
   const lights = useRef<(PointLight | null)[]>([]);
   useFrame(() => lights.current.forEach((l) => l && (l.intensity = lamps.intensity * stage.outside * stage.lamps)));
@@ -36,7 +31,6 @@ export function LampLights({ layout, palette }: { layout: StreetLayout; palette:
   ));
 }
 
-/** Posts, lanterns and the warm pools under them. Lanterns and pools follow stage.lamps (they die when the ship comes). */
 export function Lamps({ layout, palette, materials }: { layout: StreetLayout; palette: MuseumPalette; materials: MuseumMaterials }) {
   const head = useRef<MeshBasicMaterial>(null);
   const pool = useRef<MeshBasicMaterial>(null);

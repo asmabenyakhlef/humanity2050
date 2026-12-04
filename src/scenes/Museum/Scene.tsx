@@ -110,7 +110,6 @@ export function MuseumScene({ lang, exhibits, stops, tier, reducedMotion, labels
           <Starfield count={space.stars[tier]} color={palette.text} radius={space.stars.radius} depth={space.stars.depth} />
         </>
       )}
-      {/* Always mounted: its light counts (a change in the number of lights recompiles every shader). */}
       <GuideOrb palette={palette} reducedMotion={reducedMotion} shown={roaming && !holo} />
       <Hologram anchor={holo ? anchors.get(holo) : undefined} history={shown?.kind === "historical"} palette={palette} reducedMotion={reducedMotion} />
       {earth && (

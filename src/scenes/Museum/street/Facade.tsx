@@ -18,7 +18,6 @@ const sign = { width: 7.5, height: 1.1, y: 5.2 };
 
 type Props = { layout: StreetLayout; title: string; subtitle: string; palette: MuseumPalette; materials: MuseumMaterials; surfaces: Surfaces };
 
-/** The museum seen from the street: a stone front with tall lit windows, its name, and a canopy over the exit. */
 export function Facade({ layout, title, subtitle, palette, materials, surfaces }: Props) {
   const { half, face } = layout;
   const z = face - facade.depth / 2;

@@ -64,7 +64,6 @@ export function Space({ exhibits, models, near, opened, paused, palette, materia
   );
 }
 
-/** The ship that waits by the arrival point, drifting slowly: the first sign that this is another time. */
 function ArrivalShip({ palette, reducedMotion }: { palette: MuseumPalette; reducedMotion: boolean }) {
   const ship = useRef<Group>(null);
   useFrame((state) => {

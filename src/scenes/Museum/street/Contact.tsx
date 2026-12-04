@@ -14,10 +14,6 @@ import { Warp } from "../parts/Warp";
 const { orb } = contact;
 const rings = [1.2, 1.75, 2.4];
 
-/**
- * Inside the ship: darkness, a slow drift of light, and the AI, a pulsing core in concentric rings.
- * It glows brighter while it speaks. The words themselves are in the DOM overlay (ContactOverlay).
- */
 export function Contact({ palette, reducedMotion }: { palette: MuseumPalette; reducedMotion: boolean }) {
   const group = useRef<Group>(null);
   const core = useRef<MeshBasicMaterial>(null);

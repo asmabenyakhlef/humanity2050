@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 import { guide } from "@/config/museum";
 import type { Locale } from "@/lib/i18n";
 
-/** Two voices: the museum's guide, and the AI from 2046 (lower, slower). */
 export type Speaker = "guide" | "ai";
 export type GuideState = { speaking: boolean; subtitle: string; speaker: Speaker; muted: boolean };
 
@@ -46,7 +45,6 @@ type SpeakOptions = { speaker?: Speaker; onEnd?: () => void };
 
 let sequence = 0;
 
-/** Shows the line as a subtitle and says it aloud. Returns false when it will not be heard (muted, no speech). */
 export function speak(text: string, lang: Locale, options: SpeakOptions = {}): boolean {
   sequence++;
   return say(text, lang, options);

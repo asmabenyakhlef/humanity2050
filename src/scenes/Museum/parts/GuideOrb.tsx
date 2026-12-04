@@ -11,7 +11,6 @@ import { useMuseum } from "../store";
 
 const { orb } = guide;
 
-/** The guide, a small light floating beside the visitor. Always mounted (its light counts); hidden while a sequence plays. */
 export function GuideOrb({ palette, reducedMotion, shown }: { palette: MuseumPalette; reducedMotion: boolean; shown: boolean }) {
   const group = useRef<Group>(null);
   const halo = useRef<ShaderMaterial>(null);

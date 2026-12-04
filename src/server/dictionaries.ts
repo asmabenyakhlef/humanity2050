@@ -5,7 +5,6 @@ import type enJson from "@/dictionaries/en.json";
 
 export type Dictionary = typeof frJson;
 
-// Compile-time guard: en.json must have exactly the same keys as fr.json (the default locale).
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Assert<T extends true> = T;
 export type EnMatchesFr = Assert<Same<typeof enJson, Dictionary>>;

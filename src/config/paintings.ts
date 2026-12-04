@@ -1,7 +1,3 @@
-/**
- * Public-domain masterpieces hung in the museum (images in /public/art, from Wikimedia Commons, max 1024 px).
- * size: pixel size of the image (gives the canvas proportions). frame: gilt or black.
- */
 export type Painting = {
   slug: string;
   title: { fr: string; en: string };
@@ -32,7 +28,6 @@ export const paintings: Painting[] = [
   { slug: "moulin", title: { fr: "Bal du moulin de la Galette", en: "Dance at Le Moulin de la Galette" }, artist: "Pierre-Auguste Renoir", year: "1876", size: [1024, 763], frame: "gilt" },
 ];
 
-/** The two large canvases of the entrance hall. */
 export const lobbyPaintings: Painting[] = [
   { slug: "night-watch", title: { fr: "La Ronde de nuit", en: "The Night Watch" }, artist: "Rembrandt", year: "1642", size: [1024, 858], frame: "black" },
   { slug: "athens", title: { fr: "L’École d’Athènes", en: "The School of Athens" }, artist: "Raphaël", year: "1509–1511", size: [1024, 794], frame: "black" },

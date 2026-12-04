@@ -15,7 +15,6 @@ import { elapsed, setPhase } from "../store";
 import { Fader } from "../parts/Fader";
 import { Ship } from "../parts/Ship";
 
-/** On the pavement: the doors close behind the visitor, the city carries on… for a few seconds. */
 export function StreetPause() {
   const done = useRef(false);
   useFrame((_, delta) => {
@@ -41,10 +40,6 @@ const beam = { top: ship.beamTop * scale, bottom: a.ahead + 1.6, opacity: 0.55 }
 type Start = { x: number; z: number; yaw: number; pitch: number };
 type Props = { palette: MuseumPalette; reducedMotion: boolean };
 
-/**
- * The street lamps flicker and die, the passers-by stop and look up: a ship comes down out of the clouds,
- * stops above the street, and its beam lifts the visitor into the light.
- */
 export function Abduction({ palette, reducedMotion }: Props) {
   const craft = useRef<Group>(null);
   const column = useRef<Group>(null);

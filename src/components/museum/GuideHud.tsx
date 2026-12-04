@@ -18,7 +18,6 @@ export function MuteToggle({ labels }: { labels: Labels }) {
   );
 }
 
-/** The guide's words, or the AI's (cyan, with its name). */
 export function Subtitles({ labels }: { labels: Labels }) {
   const { subtitle, speaker } = useGuide();
   const ai = speaker === "ai" && subtitle;

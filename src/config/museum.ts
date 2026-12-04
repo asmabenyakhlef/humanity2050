@@ -5,7 +5,6 @@ export const corridor = {
   exhibitOffset: 3,
   startMargin: 7,
   doorGap: 12,
-  endMargin: 16,
   baseboard: 0.12,
   pilaster: { width: 0.5, depth: 0.14 },
   beam: { width: 0.35, depth: 0.22 },
@@ -14,7 +13,6 @@ export const corridor = {
   lightNeighbours: 2,
 };
 
-/** Entrance hall in front of the gallery: the visitor arrives here through glass doors. */
 export const lobby = {
   width: 18,
   depth: 16,
@@ -44,7 +42,6 @@ export const exhibit = {
   hologram: { glow: 1.3, fillOpacity: 0.07, wireOpacity: 0.85, flickerSpeed: 11, flickerDepth: 0.3 },
 };
 
-/** The exit at the end of the gallery: double doors under a lit exit sign. */
 export const door = {
   width: 2.4,
   height: 2.7,
@@ -95,7 +92,7 @@ export const floor = {
   ruler: { tickWidth: 1.2, tickDepth: 0.02, labelOffset: 1.05, labelWidth: 0.8, labelHeight: 0.3, opacity: 0.9 },
 };
 
-export const lighting = { hemisphere: 1.25, ambient: 0.25, environment: 0.55, ceiling: 3.2, fogNear: 34, fogFar: 120, exposure: 1 };
+export const lighting = { hemisphere: 1.25, ambient: 0.25, environment: 0.55, ceiling: 3.2, fogNear: 34, fogFar: 120 };
 
 export const stars = { high: 2500, low: 800, radius: 60, depth: 40, size: 1.6, opacity: 0.85 };
 

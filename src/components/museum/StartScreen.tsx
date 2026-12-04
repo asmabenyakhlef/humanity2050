@@ -12,7 +12,6 @@ const remember = (lang: Locale) => {
   document.cookie = `${LOCALE_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
 };
 
-/** The museum's front step: the entrance hall waits, half lit, behind a quiet welcome. */
 export function StartScreen({ lang, labels, languages, onBegin, onSkip }: Props) {
   const reduce = useReducedMotion();
   const line = (step: number) => ({

@@ -35,7 +35,6 @@ type Props = {
   surfaces: Surfaces;
 };
 
-/** The museum inside: entrance hall, gallery, exhibits, paintings, visitors and the exit door. Only stops near the visitor are drawn. */
 export function Interior({ lang, stops, index, near, opened, tier, reducedMotion, labels, models, palette, materials, surfaces }: Props) {
   const people = useMemo(() => museumCrowd(stops), [stops]);
   return (
@@ -44,7 +43,6 @@ export function Interior({ lang, stops, index, near, opened, tier, reducedMotion
       {index <= corridor.renderRadius && <Lobby stops={stops} signs={labels.lobby} tier={tier} palette={palette} materials={materials} surfaces={surfaces} />}
       <Corridor stops={stops} tier={tier} palette={palette} materials={materials} surfaces={surfaces} />
       <Ruler stops={stops} index={index} palette={palette} />
-      {/* Always mounted: its light must not change the scene's light count (that recompiles every shader). */}
       <Door z={doorZ(stops)} name={labels.door.name} palette={palette} materials={materials} />
       <Paintings stops={stops} index={index} lang={lang} palette={palette} materials={materials} />
       <People people={people} group="museum" reducedMotion={reducedMotion} />

@@ -6,7 +6,6 @@ import { domains, MuseumEvent } from "@/schemas/event";
 type Source = MuseumEvent["sources"][number];
 type Media = NonNullable<MuseumEvent["media"]>[number];
 
-/** Mirrors src/schemas/event.ts. Field constraints are repeated for the database; Zod stays the source of truth (see the validate hook). */
 const localized = new Schema<LocalizedText>(
   { fr: { type: String, required: true }, en: { type: String, required: true } },
   { _id: false },
@@ -33,7 +32,6 @@ const media = new Schema<Media>(
   { _id: false },
 );
 
-// Typed with the Zod type: the compiler checks that this model mirrors src/schemas/event.ts.
 const eventSchema = new Schema<MuseumEvent>(
   {
     slug: { type: String, required: true, unique: true, match: /^[a-z0-9]+(-[a-z0-9]+)*$/ },
@@ -47,7 +45,6 @@ const eventSchema = new Schema<MuseumEvent>(
     regions: { type: [String], required: true },
     sources: { type: [source], required: true },
     confidence: { type: String, enum: ["established", "disputed"] },
-    // Optional arrays stay absent (not []) so the Zod era rules keep their meaning.
     basedOn: { type: [String], default: undefined },
     media: { type: [media], default: undefined },
   },
@@ -56,7 +53,6 @@ const eventSchema = new Schema<MuseumEvent>(
 
 eventSchema.index({ date: 1 });
 
-// Word limits and era rules (superRefine) live in Zod only: run the full schema before any document write.
 eventSchema.pre("validate", function () {
   const result = MuseumEvent.safeParse(this.toObject());
   if (!result.success) throw new Error(`Invalid event "${this.get("slug")}": ${result.error.issues[0]?.message}`);

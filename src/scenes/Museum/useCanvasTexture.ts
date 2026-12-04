@@ -12,7 +12,6 @@ export function loadFonts(fonts: string[]): Promise<unknown> {
   return fontsReady;
 }
 
-/** A texture drawn once on a canvas; `repeat` tiles it (for textures whose UVs go past 1). */
 export function useCanvasTexture(width: number, height: number, draw: Draw, repeat = false): CanvasTexture {
   const texture = useMemo(() => {
     const canvas = document.createElement("canvas");

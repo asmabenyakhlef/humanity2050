@@ -3,10 +3,6 @@ import { street } from "@/config/story";
 import { lobbyBack, wallStart, type Stop } from "./corridor";
 import type { StreetLayout } from "./street";
 
-/**
- * Where the visitors stand and walk. A figure faces +z at yaw 0; yaw π/2 faces +x.
- * Walkers go back and forth between a and b. Deterministic: the same museum every visit.
- */
 export type Path = { ax: number; az: number; bx: number; bz: number; speed: number };
 export type Person = { variant: number; scale: number; seed: number; x: number; z: number; yaw: number; path?: Path };
 

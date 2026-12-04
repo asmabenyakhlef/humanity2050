@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 import { resetStage } from "./stage";
 
-/** The visit, in order: welcome → walk in → museum → exit → street → taken by the ship → the AI speaks → space → back to 2026. */
 export type Phase = "start" | "intro" | "corridor" | "exit" | "street" | "abduction" | "contact" | "space" | "ending";
 
 export type MuseumState = {

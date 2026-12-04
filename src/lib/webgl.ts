@@ -1,4 +1,3 @@
-/** True when the browser can create a WebGL context. Browser-only; returns false on the server. */
 export function detectWebGL(): boolean {
   if (typeof document === "undefined") return false;
   try {

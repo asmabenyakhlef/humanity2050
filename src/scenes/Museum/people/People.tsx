@@ -7,7 +7,6 @@ import type { Person } from "@/lib/crowd";
 import { stage } from "../stage";
 import { body, createFigures, type FigureGeometry } from "./figure";
 
-/** Live positions of every figure, read by the walker so the visitor can't walk through people. */
 export const crowdPositions: { museum: { x: number; z: number }[]; street: { x: number; z: number }[] } = { museum: [], street: [] };
 
 const VISIBLE = 48;

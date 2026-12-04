@@ -4,10 +4,6 @@ import { MuseumEvent } from "@/schemas/event";
 
 let memo: MuseumEvent[] | undefined;
 
-/**
- * content/seed validated with Zod, plus cross-reference checks (basedOn).
- * Used by `npm run seed` before writing, and by the queries as the offline fallback. Throws on invalid content.
- */
 export function getValidatedSeed(): MuseumEvent[] {
   if (memo) return memo;
   const events = MuseumEvent.array()

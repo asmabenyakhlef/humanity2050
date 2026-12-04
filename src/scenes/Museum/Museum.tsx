@@ -49,12 +49,10 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     setAmbience(phase in ambience ? ambience[phase as keyof typeof ambience] : "none");
   }, [phase]);
 
-  // The guide's goodbye fades once the ship arrives.
   useEffect(() => {
     if (phase === "abduction") stopGuide();
   }, [phase]);
 
-  // In space the AI names each record the first time the visitor swims up to it (unless someone is already speaking).
   useEffect(() => {
     if (phase !== "space" || !near || open || speaking || announced.current.has(near)) return;
     const exhibit = exhibits.find((e) => e.slug === near);

@@ -6,7 +6,6 @@ import type { Locale } from "@/lib/i18n";
 import { asLived } from "@/lib/story";
 import { loadEvents } from "./source";
 
-/** Exhibits for the immersive museum, where future records are told as lived (see asLived). */
 export async function getMuseumExhibits(lang: Locale): Promise<MuseumExhibit[]> {
   return (await loadEvents()).map((e) => {
     const told = e.kind === "speculative" ? asLived : (text: string) => text;

@@ -7,13 +7,8 @@ declare global {
   var mongooseCache: MongooseCache | undefined;
 }
 
-// Survives hot reloads in dev and is reused across requests in the same server instance.
 const cache: MongooseCache = (globalThis.mongooseCache ??= { conn: null, promise: null });
 
-/**
- * Returns a shared Mongoose connection, connecting on first use.
- * Errors never include the connection string.
- */
 export async function connectToDatabase(): Promise<typeof mongoose> {
   if (cache.conn) return cache.conn;
 
@@ -23,14 +18,14 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   }
 
   cache.promise ??= mongoose.connect(uri, {
-    bufferCommands: false, // fail fast instead of queueing queries while disconnected
+    bufferCommands: false,
     serverSelectionTimeoutMS: 10_000,
   });
 
   try {
     cache.conn = await cache.promise;
   } catch (error) {
-    cache.promise = null; // allow a retry on the next call
+    cache.promise = null;
     const reason = error instanceof Error ? error.name : "UnknownError";
     throw new Error(`MongoDB connection failed (${reason}).`, { cause: error });
   }

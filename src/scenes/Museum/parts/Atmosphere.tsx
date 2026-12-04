@@ -14,11 +14,6 @@ import { useMuseum } from "../store";
 import type { MuseumPalette } from "../palette";
 import type { Tier } from "../quality";
 
-/**
- * On Earth: warm gallery air (background and haze), sky light from the ceiling, a soft fill and reflections
- * from the ceiling's light strips, all following stage.dim; out on the street (stage.outside) the same lights
- * turn into night: blue sky light, asphalt bounce, city haze. In space and inside the ship: the void, no haze.
- */
 const mix = new Color();
 
 export function Lighting({ palette, inside }: { palette: MuseumPalette; inside: boolean }) {

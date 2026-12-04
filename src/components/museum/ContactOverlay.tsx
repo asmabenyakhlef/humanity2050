@@ -14,10 +14,6 @@ type Props = { lang: Locale; labels: Labels; onDone: () => void; onSkip: () => v
 const first = 1.4;
 const seconds = (text: string) => Math.min(Math.max(text.length * contact.perChar, contact.minLine), contact.maxLine);
 
-/**
- * The AI speaks, one line at a time. Each line waits for its voice to finish (or, silent, for a reading time),
- * then a short pause; after the last line the journey to the future begins.
- */
 export function ContactOverlay({ lang, labels, onDone, onSkip }: Props) {
   const reduce = useReducedMotion();
   const [line, setLine] = useState(-1);
@@ -43,7 +39,6 @@ export function ContactOverlay({ lang, labels, onDone, onSkip }: Props) {
       pause = setTimeout(() => setLine((l) => l + 1), contact.pause * 1000);
     };
     const heard = speak(current, lang, { speaker: "ai", onEnd: advance });
-    // If the voice never reports its end (some browsers), move on after a generous reading time anyway.
     const fallback = setTimeout(advance, (heard ? Math.min(seconds(current) * 2 + 1, contact.maxLine) : seconds(current)) * 1000);
     return () => {
       clearTimeout(fallback);

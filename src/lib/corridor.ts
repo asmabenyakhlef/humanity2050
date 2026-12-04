@@ -44,11 +44,8 @@ export function buildStops(exhibits: MuseumExhibit[]): Stop[] {
 }
 
 export const doorZ = (stops: Stop[]) => stops.at(-1)?.z ?? 0;
-/** Front wall of the lobby, where the gallery begins. */
 export const wallStart = (stops: Stop[]) => (stops[0]?.z ?? 0) + corridor.startMargin;
-/** Back wall of the lobby, with the glass entrance doors. */
 export const lobbyBack = (stops: Stop[]) => wallStart(stops) + lobby.depth;
-/** Where the entrance walk begins (just inside the glass doors) and where the visitor takes control. */
 export const entranceZ = (stops: Stop[]) => lobbyBack(stops) - lobby.arrive;
 export const startZ = (stops: Stop[]) => entranceZ(stops) - lobby.entry;
 export const nearestStop = (stops: Stop[], z: number) => clamp(Math.round(-z / corridor.spacing), 0, Math.max(stops.length - 1, 0));

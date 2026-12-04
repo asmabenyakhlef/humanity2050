@@ -17,11 +17,9 @@ const random = (seed: number) => {
 };
 
 const { buildings, windows } = street;
-/** One repeat of the window texture covers this many meters. */
 const tile = { width: windows.columns * windows.cell.width, height: windows.rows * windows.cell.height };
 const sky = 180;
 
-/** Windows of the buildings across the street: color (glass and wall) or light only (lit panes, shopfronts). */
 function windowDraw(palette: MuseumPalette, lightOnly: boolean) {
   return (ctx: CanvasRenderingContext2D, w: number, h: number) => {
     ctx.fillStyle = lightOnly ? "#000" : palette.haze;
@@ -48,7 +46,6 @@ function windowDraw(palette: MuseumPalette, lightOnly: boolean) {
   };
 }
 
-/** The buildings across the street, merged into one mesh; their UVs are in meters so windows keep their size. */
 function useBlocks(l: StreetLayout) {
   const geometry = useMemo(() => {
     const parts: BufferGeometry[] = [];
@@ -121,7 +118,6 @@ function Sky({ layout, palette }: { layout: StreetLayout; palette: MuseumPalette
   );
 }
 
-/** Ground, buildings and sky: the city outside the museum at nightfall. */
 export function City({ layout, palette, surfaces }: { layout: StreetLayout; palette: MuseumPalette; surfaces: Surfaces }) {
   const { face, curb, farCurb, front, half } = layout;
   const pavement = useTiled(surfaces.stone, street.length / 3, street.pavement / 3);

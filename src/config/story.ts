@@ -1,9 +1,5 @@
-/** The second act: out of the museum, onto the street, taken by the ship, told the future. Seconds and meters. */
-
-/** Leaving through the exit door: align with it → the doors swing open → walk out onto the pavement. */
 export const exit = { align: 1.4, open: 1.6, out: 2.8, reduced: 0.8, trigger: 1.1, standOff: 3, outside: 3.6, close: 1.8, look: { yaw: 0.55, pitch: 0.14 } };
 
-/** The street behind the museum, measured from the exit door (z grows toward the museum). */
 export const street = {
   calm: 5.5,
   pavement: 5,
@@ -30,7 +26,6 @@ export const street = {
   fogFar: 110,
 };
 
-/** The ship comes down over the street, its beam takes the visitor up. */
 export const abduction = {
   flicker: 1.6,
   descend: 3.2,
@@ -45,5 +40,4 @@ export const abduction = {
   flickerRate: 12,
 };
 
-/** Inside the ship: the AI speaks, line by line, before the jump to the future. */
 export const contact = { pause: 0.7, perChar: 0.06, minLine: 2.6, maxLine: 14, orb: { distance: 3.2, radius: 0.32, glow: 3.5 } };

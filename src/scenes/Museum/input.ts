@@ -34,9 +34,7 @@ export function clearInput() {
 export const forwardAxis = () => Number(held(codes.forward) || touch.forward) - Number(held(codes.back) || touch.back);
 export const strafeAxis = () => Number(held(codes.right)) - Number(held(codes.left));
 export const turnAxis = () => Number(touch.right) - Number(touch.left);
-/** Shift held, or the run toggle on touch screens. */
 export const running = () => held(codes.run) || touch.run;
-export const isRunToggled = () => touch.run;
 
 export function addLook(dx: number, dy: number, sensitivity: number) {
   look.yaw -= dx * sensitivity;

@@ -17,7 +17,6 @@ type Props = { stops: Stop[]; tier: Tier; palette: MuseumPalette; materials: Mus
 const half = corridor.width / 2;
 const { height, pilaster, beam, lightStrip, baseboard, spacing } = corridor;
 
-/** A copy of a repeating texture with its own tiling (the image is shared). */
 export function useTiled(texture: Texture, x: number, y: number) {
   const tiled = useMemo(() => {
     const copy = texture.clone();
@@ -29,7 +28,6 @@ export function useTiled(texture: Texture, x: number, y: number) {
   return tiled;
 }
 
-/** Ceiling light material that follows the museum light level (stage.dim). */
 export function useCeilingLight(palette: MuseumPalette) {
   const material = useRef<MeshBasicMaterial>(null);
   const base = useMemo(() => new Color(palette.present), [palette.present]);
@@ -39,7 +37,6 @@ export function useCeilingLight(palette: MuseumPalette) {
 
 type FloorProps = { width: number; length: number; reflect?: boolean } & Pick<Props, "tier" | "palette" | "surfaces">;
 
-/** Polished stone; only one floor reflects (the gallery), since each reflector renders the scene again. */
 export function StoneFloor({ width, length, reflect = false, tier, palette, surfaces }: FloorProps) {
   const map = useTiled(surfaces.stone, width / floor.tile / 2, length / floor.tile / 2);
   const { reflector } = floor;
@@ -63,7 +60,6 @@ export function StoneFloor({ width, length, reflect = false, tier, palette, surf
   );
 }
 
-/** The gallery: one long room from the lobby to the exit, divided into bays by pilasters and ceiling beams. */
 export function Corridor({ stops, tier, palette, materials, surfaces }: Props) {
   const start = wallStart(stops);
   const door = doorZ(stops);

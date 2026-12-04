@@ -15,14 +15,9 @@ import { forwardAxis, getPitch, getYaw, running, setLook, strafeAxis, turn, turn
 import { stage } from "../stage";
 import { setAtDoor, setIndex, setNear, setYear } from "../store";
 
-/** In the museum (exhibits, the exit door) or out on the street (free walk on the pavement and the road). */
 type Area = { kind: "museum"; onDoor: () => void } | { kind: "street"; layout: StreetLayout };
 type Props = { stops: Stop[]; area: Area; enabled: boolean; reducedMotion: boolean };
 
-/**
- * First-person walk: velocity eases toward the input (walk, or run while Shift is held) so starts and stops
- * are smooth; a light head bob follows the stride; the lens widens a little at a run.
- */
 export function Walker({ stops, area, enabled, reducedMotion }: Props) {
   const street = area.kind === "street" ? area.layout : null;
   const boxes = useMemo(() => (street ? streetObstacles(street) : obstacles(stops)), [stops, street]);
@@ -34,7 +29,6 @@ export function Walker({ stops, area, enabled, reducedMotion }: Props) {
   useEffect(() => {
     if (area.kind === "street") setLook(exit.look.yaw, exit.look.pitch);
     else setLook(0, 0);
-    // The museum is fully lit once the visitor walks (the entrance may have been skipped while the hall was half lit).
     if (area.kind === "museum") stage.dim = 1;
   }, [area.kind]);
 
@@ -61,7 +55,6 @@ export function Walker({ stops, area, enabled, reducedMotion }: Props) {
       confine(p, walk.radius, bounds, boxes);
     }
     avoid(p, walk.radius, crowdPositions[street ? "street" : "museum"], PERSON_RADIUS);
-    // Keep the velocity honest after a collision so the visitor doesn't "push" into walls.
     if (dt > 0) {
       m.vx = (p.x - before.x) / dt;
       m.vz = (p.z - before.z) / dt;

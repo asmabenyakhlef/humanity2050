@@ -18,13 +18,6 @@ const at = { open: exit.align, out: exit.align + exit.open * 0.7, end: exit.alig
 type Start = { x: number; y: number; z: number; yaw: number; pitch: number };
 type Props = { doorZ: number; palette: MuseumPalette; reducedMotion: boolean };
 
-/**
- * Leaving the museum:
- * 1. align: the camera eases from where the visitor stood to the door's axis (shortest turn, no cut)
- * 2. open: both leaves swing out onto the street; the evening air comes in
- * 3. out: the visitor walks through, the light changes from gallery to street, and they stop on the pavement
- * Reduced motion: a short fade through black, straight onto the pavement.
- */
 export function ExitSequence({ doorZ, palette, reducedMotion }: Props) {
   const start = useRef<Start | null>(null);
   const done = useRef(false);

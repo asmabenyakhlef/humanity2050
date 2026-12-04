@@ -1,8 +1,3 @@
-/**
- * `npm run seed`: validates content/seed with Zod (no database access if invalid),
- * then upserts events into MongoDB by slug. Idempotent: only new or changed
- * records are written. Prints counts only, never the URI.
- */
 import type { mongo } from "mongoose";
 import { z } from "zod";
 import { connectToDatabase } from "../src/server/db.ts";
@@ -16,7 +11,6 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-/** Only messages we produce (or error names) are printed: driver errors can embed connection details. */
 const safeReason = (error: unknown) =>
   error instanceof z.ZodError
     ? error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`).join("\n")
@@ -24,10 +18,6 @@ const safeReason = (error: unknown) =>
       ? error.name === "Error" ? error.message : error.name
       : "unknown error";
 
-/**
- * Replaces each new or changed document by slug (the driver keeps the existing _id).
- * MongoDB reports identical replacements as modified, so unchanged records are detected here and skipped.
- */
 async function upsertBySlug<T extends { slug: string }>(label: string, collection: mongo.Collection<mongo.Document>, docs: T[]) {
   const stored = new Map(
     (await collection.find({}, { projection: { _id: 0 } }).toArray()).map((doc) => [String(doc.slug), JSON.stringify(doc)]),
@@ -62,8 +52,7 @@ async function main() {
 
   try {
     const mongoose = await connectToDatabase();
-    await EventModel.init(); // builds the unique slug index
-    // Every document also passes the Mongoose model (field rules + its Zod hook) before anything is written.
+    await EventModel.init();
     await Promise.all(events.map((doc) => new EventModel(doc).validate()));
     await upsertBySlug("events", EventModel.collection, events);
     await mongoose.disconnect();

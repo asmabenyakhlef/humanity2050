@@ -13,10 +13,6 @@ import { Fader } from "./Fader";
 
 type Props = { from: number; to: number; playing: boolean; palette: MuseumPalette; reducedMotion: boolean; onLanded: () => void };
 
-/**
- * The visitor's arrival: behind the start screen the camera waits just inside the glass doors, the hall half lit.
- * On "enter", the lights come up and the visitor walks into the lobby, then takes control where the walk ends.
- */
 export function IntroSequence({ from, to, playing, palette, reducedMotion, onLanded }: Props) {
   const done = useRef(false);
   const total = reducedMotion ? intro.reduced : intro.walk;

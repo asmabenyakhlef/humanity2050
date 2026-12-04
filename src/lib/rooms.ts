@@ -4,7 +4,6 @@ import { doorZ, lobbyBack, pushOut, wallStart, type Box, type Stop } from "./cor
 const half = corridor.width / 2;
 const lobbyHalf = lobby.width / 2;
 
-/** Everything the visitor can bump into: pedestals, the door wall, the lobby's furniture and wall returns. */
 export function obstacles(stops: Stop[]): Box[] {
   const front = wallStart(stops);
   const back = lobbyBack(stops);
@@ -33,7 +32,6 @@ export const boundsOf = (stops: Stop[], radius: number, trigger: number): Bounds
   split: wallStart(stops),
 });
 
-/** Keeps a point inside the lobby or the gallery, whichever it is in, and out of every obstacle. */
 export function confine(p: { x: number; z: number }, radius: number, bounds: Bounds, boxes: Box[]) {
   p.z = Math.min(Math.max(p.z, bounds.front), bounds.back);
   for (const box of boxes) pushOut(p, radius, box);
@@ -41,7 +39,6 @@ export function confine(p: { x: number; z: number }, radius: number, bounds: Bou
   p.x = Math.min(Math.max(p.x, -limit), limit);
 }
 
-/** Steps a point around people (circles), so the visitor brushes past them instead of walking through. */
 export function avoid(p: { x: number; z: number }, radius: number, people: { x: number; z: number }[], personRadius: number) {
   const min = radius + personRadius;
   for (const c of people) {

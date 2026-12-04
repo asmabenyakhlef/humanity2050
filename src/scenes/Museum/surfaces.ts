@@ -4,12 +4,6 @@ import { useEffect, useMemo } from "react";
 import { CanvasTexture, Color, RepeatWrapping, SRGBColorSpace, type Texture } from "three";
 import type { MuseumPalette } from "./palette";
 
-/**
- * Procedural surface maps for the museum interior, drawn once on canvases (no downloads).
- * - plaster: walls, with a soft darkening near the floor and the ceiling (cheap ambient occlusion)
- * - stone: large polished floor slabs with thin joints and subtle mottling (repeats)
- * - edges: darkening along the floor's long edges, used as an aoMap (no repeat)
- */
 
 const random = (seed: number) => {
   const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;

@@ -16,7 +16,7 @@ export const walk = {
   fovDamping: 4,
 };
 
-export const ship = { radius: 3.2, thickness: 0.8, ring: 3.35, ringTube: 0.06, lights: 12, glow: 3, spin: 0.15, beamTop: 1.1, beamBottom: 2.4, beamOpacity: 0.35 };
+export const ship = { radius: 3.2, thickness: 0.8, ring: 3.35, ringTube: 0.06, lights: 12, glow: 3, spin: 0.15, beamTop: 1.1 };
 
 export const warp = { count: 420, inner: 0.8, radius: 7, depth: 90, length: 14, speed: 70, glow: 2.5 };
 export const space = {
@@ -42,10 +42,8 @@ export const space = {
   ring: { inner: 1.45, outer: 2.35, tilt: 0.45, opacity: 0.6 },
 };
 
-/** Arrival through the lobby's glass doors. Seconds. */
 export const intro = { walk: 4.6, fade: 1.8, pitch: 0.24, reduced: 0.6 };
 
-/** Arrival in space after the contact: white light thins into the warp, then the ship waits nearby. */
 export const arrival = { white: 1.4, warp: 2.2, ship: { x: -10, y: 3.5, z: -34, drift: 0.35 } };
 
 export const ending = { flash: 1.4, silence: 1.6, line: 1.8, reveal: 1.2, reducedReveal: 0.2 };

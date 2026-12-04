@@ -8,7 +8,6 @@ import type { MuseumPalette } from "../palette";
 const { car } = street;
 const wheels = [-1, 1].flatMap((sx) => [-1, 1].map((sz) => [sx * (car.length / 2 - 0.75), car.wheel - 0.12, sz * (car.width / 2 - 0.05)] as const));
 
-/** Parked cars along the near curb: simple, quiet shapes (body, cabin, wheels, tail lights). */
 export function Cars({ layout, palette }: { layout: StreetLayout; palette: MuseumPalette }) {
   const base = car.wheel * 0.6 - 0.12;
   return (

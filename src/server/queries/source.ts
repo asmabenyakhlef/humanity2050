@@ -7,13 +7,11 @@ import { connectToDatabase } from "@/server/db";
 import { EventModel } from "@/server/models/Event";
 import { getValidatedSeed } from "@/server/seedData";
 
-/** After a failure, skip the database for a while instead of waiting on a timeout for every query. */
 const RETRY_AFTER_MS = 30_000;
 let retryAt = 0;
 
 type Loaded<T> = { data: T[]; fallback: boolean };
 
-/** Reads a collection and validates it with Zod; on any failure (or an empty collection) serves the validated seed. */
 async function fromDatabase<S extends z.ZodType>(
   label: string,
   schema: S,
@@ -28,7 +26,6 @@ async function fromDatabase<S extends z.ZodType>(
       return { data: schema.array().parse(docs), fallback: false };
     } catch (error) {
       retryAt = Date.now() + RETRY_AFTER_MS;
-      // Messages from db.ts and our own errors are safe; anything else is reduced to its name (never a URI).
       const reason = error instanceof Error ? (error.name === "Error" ? error.message : error.name) : "unknown error";
       console.warn(`[humanity2050] ${label}: database unavailable (${reason}); serving validated seed.`);
     }
@@ -45,7 +42,6 @@ export async function loadEvents(): Promise<MuseumEvent[]> {
     () => EventModel.find().sort({ date: 1, slug: 1 }).lean(),
     getValidatedSeed,
   );
-  // Seeded data changes only through `npm run seed` and a rebuild; a fallback retries soon.
   if (fallback) cacheLife("minutes");
   else cacheLife("days");
   return data;

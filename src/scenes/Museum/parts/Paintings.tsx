@@ -49,7 +49,6 @@ function Caption({ painting, lang, palette }: { painting: Painting; lang: Locale
   );
 }
 
-/** A framed canvas, its picture light and its caption, hung with its center at the origin, facing +z. */
 function Framed({ painting, height, lang, palette, frames, lamp }: { painting: Painting; height: number } & Common) {
   const [pw, ph] = painting.size;
   const width = Math.min((height * pw) / ph, hanging.maxWidth * (height / hanging.height));
@@ -81,7 +80,6 @@ export function useFrames(palette: MuseumPalette, materials: MuseumMaterials): F
 
 type Props = { stops: Stop[]; index: number; materials: MuseumMaterials } & Omit<Common, "frames" | "lamp">;
 
-/** One painting on the wall facing each exhibit, and two large canvases in the entrance hall. */
 export function Paintings({ stops, index, lang, palette, materials }: Props) {
   const frames = useFrames(palette, materials);
   const half = corridor.width / 2;

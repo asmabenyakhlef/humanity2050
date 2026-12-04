@@ -3,11 +3,6 @@
 import { BoxGeometry, BufferAttribute, CapsuleGeometry, Color, CylinderGeometry, LatheGeometry, SphereGeometry, Vector2, type BufferGeometry } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-/**
- * Stylized visitors, in the spirit of architectural scale figures: real proportions, clothing colors, no faces.
- * Each variant is three merged, vertex-colored geometries (body, leg, arm) shared by every figure wearing it.
- */
-
 export const body = { hip: 0.88, shoulder: 1.4, shoulderX: 0.215, hipX: 0.09, leg: 0.86, arm: 0.62 };
 
 type Outfit = { coat: string; trousers: string; skin: string; hair: string; shoes: string };
@@ -53,14 +48,12 @@ function bodyGeometry(o: Outfit) {
   return mergeGeometries([paint(coat, o.coat), paint(neck, o.skin), paint(head, o.skin), paint(hair, o.hair)]);
 }
 
-/** A leg hangs from its hip pivot (top at y = 0). */
 function legGeometry(o: Outfit) {
   const leg = new CapsuleGeometry(0.068, body.leg - 0.14, 4, 10).translate(0, -body.leg / 2 + 0.02, 0);
   const shoe = new BoxGeometry(0.1, 0.07, 0.24).translate(0, -body.leg + 0.035, 0.05);
   return mergeGeometries([paint(leg.toNonIndexed(), o.trousers), paint(shoe.toNonIndexed(), o.shoes)]);
 }
 
-/** An arm hangs from its shoulder pivot (top at y = 0). */
 function armGeometry(o: Outfit) {
   const sleeve = new CapsuleGeometry(0.05, body.arm - 0.12, 4, 10).translate(0, -body.arm / 2 + 0.02, 0);
   const hand = new SphereGeometry(0.045, 10, 8).translate(0, -body.arm + 0.02, 0);

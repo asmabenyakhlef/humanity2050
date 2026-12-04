@@ -76,7 +76,6 @@ function spaceBed(ctx: AudioContext, master: GainNode, noise: AudioBuffer) {
   return bed;
 }
 
-/** Evening traffic heard from the pavement: low filtered noise that swells and recedes. */
 function streetBed(ctx: AudioContext, master: GainNode, noise: AudioBuffer) {
   const { street } = sound;
   const bed = ctx.createGain();
@@ -144,7 +143,6 @@ export function whoosh(duration: number) {
   source.stop(now + duration);
 }
 
-/** A deep electric drone; the ship's is longer and lower. */
 export function hum(duration: number = sound.hum.duration, frequency: number = sound.hum.frequency) {
   if (!engine) return;
   const { ctx, master } = engine;

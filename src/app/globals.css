@@ -1,49 +1,42 @@
 @import "tailwindcss";
 
-/* Design tokens — the single source of truth (see the humanity-design skill).
-   `static` keeps every token emitted as a CSS variable so the 3D layer can read them. */
 @theme static {
-  /* Only project tokens exist: Tailwind's default palette is removed. */
   --color-*: initial;
-  --color-fg-0: #e9eef7; /* 17.1:1 on bg-0 */
-  --color-fg-1: #a7b2c8; /*  9.3:1 */
-  --color-fg-2: #8a96b0; /*  6.7:1 — smallest allowed text color */
+  --color-fg-0: #e9eef7;
+  --color-fg-1: #a7b2c8;
+  --color-fg-2: #8a96b0;
   --color-line: rgb(125 200 255 / 0.12);
   --color-line-strong: rgb(125 200 255 / 0.3);
-  --color-accent: #3ddcff; /* electric cyan: links, active, focus, key lines (12.2:1) */
-  --color-era-history: #e9b46e; /* warm archival amber (10.6:1) */
+  --color-accent: #3ddcff;
+  --color-era-history: #e9b46e;
   --color-era-history-tint: rgb(233 180 110 / 0.1);
-  --color-era-future: #5ef0e6; /* spectral cyan (14.3:1) */
+  --color-era-future: #5ef0e6;
   --color-transparent: transparent;
 
-  /* Immersive museum (3D + HUD). Opaque values so WebGL can read them. */
   --color-void: #07080a;
-  --color-museum-wall: #d8d2c7; /* warm plaster */
-  --color-museum-floor: #6f6a63; /* polished stone */
+  --color-museum-wall: #d8d2c7;
+  --color-museum-floor: #6f6a63;
   --color-museum-ceiling: #c9c4bb;
-  --color-museum-trim: #2b2724; /* bronze-black: baseboards, frames, door surround */
-  --color-museum-air: #a8a197; /* distance haze inside the galleries */
+  --color-museum-trim: #2b2724;
+  --color-museum-air: #a8a197;
   --color-museum-panel: #0d0e11;
 
-  /* The street outside the museum, at dusk (3D only). */
   --color-city-sky: #1b2536;
   --color-city-haze: #3b4256;
   --color-city-asphalt: #26272b;
   --color-city-stone: #8c857a;
   --color-city-lamp: #ffc27a;
   --color-city-window: #ffd9a0;
-  --color-exit: #19a35a; /* safety green of exit signs */
+  --color-exit: #19a35a;
   --color-museum-pedestal: #e6e3dc;
   --color-museum-artifact: #b8925a;
   --color-museum-spot: #ffd8a8;
   --color-museum-present: #f4f1ea;
 
-  /* Font variables are set on <html> by next/font in [lang]/layout.tsx. */
   --font-display: var(--font-sora), system-ui, sans-serif;
   --font-body: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Type scale (fluid). Display + headings in --font-display (light weight), labels in --font-mono. */
   --text-h1: clamp(2.25rem, 3.6vw + 1rem, 4.5rem);
   --text-h1--line-height: 1.06;
   --text-h1--letter-spacing: -0.04em;
@@ -61,13 +54,11 @@
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.12em;
 
-  /* Breakpoints: 640 / 1024 / 1440 only */
   --breakpoint-*: initial;
   --breakpoint-sm: 40rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 90rem;
 
-  /* Spacing: 4px base. Layout rhythm uses 4, 6, 8, 12, 16, 20, 28 steps. */
   --spacing: 0.25rem;
   --container-reading: 68ch;
   --radius-label: 2px;
@@ -90,7 +81,6 @@
   backdrop-filter: blur(6px);
 }
 
-/* Museum HUD over the lit galleries: a soft void-colored shadow keeps light text legible on light walls. */
 @utility hud-legible {
   text-shadow:
     0 1px 2px rgb(7 8 10 / 0.6),

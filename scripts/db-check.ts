@@ -1,7 +1,3 @@
-/**
- * Safe Atlas connection test: `npm run db:check`.
- * Prints no connection string or password; creates no collections or data.
- */
 import { connectToDatabase } from "../src/server/db.ts";
 
 const PLACEHOLDER = "YOUR_NEW_URL_ENCODED_PASSWORD";

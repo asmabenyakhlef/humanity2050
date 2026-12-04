@@ -17,7 +17,6 @@ const lintel = corridor.height - door.height - door.surround;
 const { surround, depth, sign, glass } = door;
 const leaf = { width: door.width / 2, thickness: 0.06 };
 
-/** A green exit sign: running figure, arrow, then the word. */
 function drawExit(ctx: CanvasRenderingContext2D, w: number, h: number, name: string, palette: MuseumPalette) {
   ctx.fillStyle = palette.exit;
   ctx.fillRect(0, 0, w, h);
@@ -56,7 +55,6 @@ function drawExit(ctx: CanvasRenderingContext2D, w: number, h: number, name: str
   ctx.fillText(name.toUpperCase(), (h * 1.6 + w) / 2, y + h * 0.03, w - h * 1.8);
 }
 
-/** The museum's exit: a double door with frosted windows and push bars under a lit exit sign. It opens outwards, onto the street. */
 export function Door({ z, name, palette, materials }: Props) {
   const leaves = useRef<(Group | null)[]>([]);
   const draw = useCallback((ctx: CanvasRenderingContext2D, w: number, h: number) => drawExit(ctx, w, h, name, palette), [name, palette]);
