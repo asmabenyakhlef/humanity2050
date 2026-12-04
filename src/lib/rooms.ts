@@ -40,3 +40,16 @@ export function confine(p: { x: number; z: number }, radius: number, bounds: Bou
   const limit = (p.z > bounds.split ? lobbyHalf : half) - radius;
   p.x = Math.min(Math.max(p.x, -limit), limit);
 }
+
+/** Steps a point around people (circles), so the visitor brushes past them instead of walking through. */
+export function avoid(p: { x: number; z: number }, radius: number, people: { x: number; z: number }[], personRadius: number) {
+  const min = radius + personRadius;
+  for (const c of people) {
+    const dx = p.x - c.x;
+    const dz = p.z - c.z;
+    const d = Math.hypot(dx, dz);
+    if (d >= min || d < 1e-6) continue;
+    p.x = c.x + (dx / d) * min;
+    p.z = c.z + (dz / d) * min;
+  }
+}

@@ -9,7 +9,7 @@ import { boundsOf, portalOf, type PathPoint, type Point } from "@/lib/space";
 import { forwardAxis, getPitch, getYaw, running, setLook, strafeAxis, turn, turnAxis } from "../input";
 import { setNear, setYear } from "../store";
 
-type Props = { points: PathPoint[]; enabled: boolean; onPortal: () => void };
+type Props = { points: PathPoint[]; enabled: boolean; reducedMotion: boolean; onPortal: () => void };
 
 const { fly } = space;
 const axes = ["x", "y", "z"] as const;
@@ -20,15 +20,20 @@ function pull(value: number, min: number, max: number) {
   return 0;
 }
 
-export function Flyer({ points, enabled, onPortal }: Props) {
+/**
+ * Swimming through space: the visitor drifts more than they fly (soft acceleration, long glide),
+ * the body sways and rolls gently into turns. Reduced motion keeps the glide without sway or roll.
+ */
+export function Flyer({ points, enabled, reducedMotion, onPortal }: Props) {
   const portal = useMemo(() => portalOf(points), [points]);
   const bounds = useMemo(() => boundsOf([...points, portal]), [points, portal]);
-  const motion = useRef({ position: { x: 0, y: space.start.y, z: space.start.z }, velocity: { x: 0, y: 0, z: 0 } });
+  const motion = useRef({ position: { x: 0, y: space.start.y, z: space.start.z }, velocity: { x: 0, y: 0, z: 0 }, roll: 0 });
 
   useEffect(() => setLook(0, 0), []);
 
   useFrame((state, delta) => {
-    const { position: p, velocity: v } = motion.current;
+    const m = motion.current;
+    const { position: p, velocity: v } = m;
     const dt = Math.min(delta, walk.maxDelta);
     if (enabled) {
       turn(turnAxis() * walk.touchTurn * dt);
@@ -69,8 +74,13 @@ export function Flyer({ points, enabled, onPortal }: Props) {
     } else {
       v.x = v.y = v.z = 0;
     }
-    state.camera.position.set(p.x, p.y, p.z);
-    state.camera.rotation.set(getPitch(), getYaw(), 0, "YXZ");
+    const yaw = getYaw();
+    const side = v.x * Math.cos(yaw) - v.z * Math.sin(yaw);
+    const t = state.clock.elapsedTime;
+    const sway = reducedMotion ? 0 : Math.sin(t * fly.swim.sway) * fly.swim.bob;
+    m.roll = MathUtils.damp(m.roll, reducedMotion ? 0 : -side * fly.swim.roll + Math.sin(t * fly.swim.sway * 0.6) * 0.015, 2, dt);
+    state.camera.position.set(p.x, p.y + sway, p.z);
+    state.camera.rotation.set(getPitch(), yaw, m.roll, "YXZ");
   });
 
   return null;

@@ -63,13 +63,13 @@ export function StoneFloor({ width, length, reflect = false, tier, palette, surf
   );
 }
 
-/** The gallery: one long room from the lobby to the FUTURE door, divided into bays by pilasters and ceiling beams. */
+/** The gallery: one long room from the lobby to the exit, divided into bays by pilasters and ceiling beams. */
 export function Corridor({ stops, tier, palette, materials, surfaces }: Props) {
   const start = wallStart(stops);
   const door = doorZ(stops);
   const length = start - door;
   const mid = (start + door) / 2;
-  const lastBay = (stops.at(-2)?.z ?? start) - spacing / 2;
+  const lastBay = door + 1;
   const bays = useMemo(() => {
     const lines: number[] = [];
     for (let z = start - spacing; z > door + spacing / 2; z -= spacing) lines.push(z);
@@ -118,9 +118,6 @@ export function Corridor({ stops, tier, palette, materials, surfaces }: Props) {
       </Instances>
       <mesh position={[0, 0.003, (start + lastBay) / 2]} rotation={[-Math.PI / 2, 0, 0]} material={materials.inlayPast}>
         <planeGeometry args={[0.05, start - lastBay]} />
-      </mesh>
-      <mesh position={[0, 0.004, (lastBay + door) / 2]} rotation={[-Math.PI / 2, 0, 0]} material={materials.inlayFuture}>
-        <planeGeometry args={[0.05, lastBay - door]} />
       </mesh>
     </group>
   );

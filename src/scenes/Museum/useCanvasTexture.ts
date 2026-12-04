@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { CanvasTexture, SRGBColorSpace } from "three";
+import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
 
 export type Draw = (ctx: CanvasRenderingContext2D, width: number, height: number) => void;
 
@@ -12,7 +12,8 @@ export function loadFonts(fonts: string[]): Promise<unknown> {
   return fontsReady;
 }
 
-export function useCanvasTexture(width: number, height: number, draw: Draw): CanvasTexture {
+/** A texture drawn once on a canvas; `repeat` tiles it (for textures whose UVs go past 1). */
+export function useCanvasTexture(width: number, height: number, draw: Draw, repeat = false): CanvasTexture {
   const texture = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = width;
@@ -22,8 +23,9 @@ export function useCanvasTexture(width: number, height: number, draw: Draw): Can
     const created = new CanvasTexture(canvas);
     created.colorSpace = SRGBColorSpace;
     created.anisotropy = 8;
+    if (repeat) created.wrapS = created.wrapT = RepeatWrapping;
     return created;
-  }, [width, height, draw]);
+  }, [width, height, draw, repeat]);
 
   useEffect(() => () => texture.dispose(), [texture]);
   return texture;

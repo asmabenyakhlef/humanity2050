@@ -18,12 +18,13 @@ export default async function MuseumPage({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const [dict, exhibits, models] = await Promise.all([getDictionary(lang), getMuseumExhibits(lang), getArtifactModels()]);
 
+  // In the museum the future records are told by the AI that comes from that future: no "speculative" tag there.
   return (
     <MuseumLoader
       lang={lang}
       exhibits={exhibits}
       models={models}
-      labels={{ ...dict.museum, kind: dict.kind, domains: dict.domains }}
+      labels={{ ...dict.museum, kind: { ...dict.kind, speculative: dict.museum.futureKind }, domains: dict.domains }}
     />
   );
 }

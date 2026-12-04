@@ -55,7 +55,7 @@ export function Space({ exhibits, models, near, opened, palette, materials, redu
         ),
       )}
       <Portal at={portal} palette={palette} reducedMotion={reducedMotion} />
-      <Flyer points={points} enabled={!opened} onPortal={onPortal} />
+      <Flyer points={points} enabled={!opened} reducedMotion={reducedMotion} onPortal={onPortal} />
       <ArrivalShip palette={palette} reducedMotion={reducedMotion} />
       {!reducedMotion && <Warp at={(t) => 1 - easeOut(progress(t, 0, arrival.warp))} color={palette.future} />}
       <Fader at={(t) => 1 - progress(t, 0, white)} color={palette.present} />

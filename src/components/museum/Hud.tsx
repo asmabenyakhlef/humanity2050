@@ -30,7 +30,8 @@ type Props = {
 export function Hud({ lang, labels, phase, year, near, atDoor, open, onEnter, onSkip }: Props) {
   const reduce = useReducedMotion();
   const tone = year > PRESENT_YEAR ? "text-era-future" : "text-era-history";
-  const canEnter = (Boolean(near) || atDoor) && !open && phase !== "door";
+  const scripted = phase === "exit" || phase === "abduction";
+  const canEnter = (Boolean(near) || atDoor) && !open && !scripted;
   const action = atDoor && !near ? labels.door.open : labels.enter;
 
   return (
@@ -65,7 +66,7 @@ export function Hud({ lang, labels, phase, year, near, atDoor, open, onEnter, on
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduce ? hud.reducedReveal : hud.reveal, ease: hud.ease }}
-              className={`pointer-events-auto flex min-h-11 items-center gap-3 rounded-label bg-void/70 px-4 font-mono text-label uppercase ${atDoor && !near ? "text-era-future" : "text-fg-0"}`}
+              className="pointer-events-auto flex min-h-11 items-center gap-3 rounded-label bg-void/70 px-4 font-mono text-label uppercase text-fg-0"
             >
               <kbd className="flex size-8 items-center justify-center rounded-label border border-current font-mono">{labels.enterKey}</kbd>
               <span aria-hidden>—</span>
@@ -73,12 +74,12 @@ export function Hud({ lang, labels, phase, year, near, atDoor, open, onEnter, on
             </motion.button>
           )}
         </AnimatePresence>
-        {phase === "door" && (
+        {(scripted || phase === "street") && (
           <button type="button" onClick={onSkip} className="pointer-events-auto flex min-h-11 items-center font-mono text-label uppercase text-fg-1 hover:text-fg-0">
             {labels.skip}
           </button>
         )}
-        {!open && phase !== "door" && (
+        {!open && !scripted && (
           <div className="flex w-full items-end justify-between gap-4">
             <div className="hidden pointer-fine:block">
               <ControlsPanel labels={labels} />

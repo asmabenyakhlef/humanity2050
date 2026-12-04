@@ -11,7 +11,8 @@ import { useMuseum } from "../store";
 
 const { orb } = guide;
 
-export function GuideOrb({ palette, reducedMotion }: { palette: MuseumPalette; reducedMotion: boolean }) {
+/** The guide, a small light floating beside the visitor. Always mounted (its light counts); hidden while a sequence plays. */
+export function GuideOrb({ palette, reducedMotion, shown }: { palette: MuseumPalette; reducedMotion: boolean; shown: boolean }) {
   const group = useRef<Group>(null);
   const halo = useRef<ShaderMaterial>(null);
   const light = useRef<PointLight>(null);
@@ -24,6 +25,7 @@ export function GuideOrb({ palette, reducedMotion }: { palette: MuseumPalette; r
   useFrame((state, delta) => {
     const g = group.current;
     if (!g) return;
+    g.visible = shown;
     const t = state.clock.elapsedTime;
     g.position.copy(offset).applyQuaternion(state.camera.quaternion).add(state.camera.position);
     g.quaternion.copy(state.camera.quaternion);
@@ -33,7 +35,8 @@ export function GuideOrb({ palette, reducedMotion }: { palette: MuseumPalette; r
     const opacity = halo.current?.uniforms.uOpacity;
     if (opacity) opacity.value = orb.haloOpacity * pulse;
     if (light.current) {
-      light.current.intensity = MathUtils.damp(light.current.intensity, open ? orb.light.open : orb.light.idle, orb.light.damping, delta);
+      const goal = shown ? (open ? orb.light.open : orb.light.idle) : 0;
+      light.current.intensity = MathUtils.damp(light.current.intensity, goal, orb.light.damping, delta);
     }
   });
 

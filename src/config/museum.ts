@@ -44,17 +44,17 @@ export const exhibit = {
   hologram: { glow: 1.3, fillOpacity: 0.07, wireOpacity: 0.85, flickerSpeed: 11, flickerDepth: 0.3 },
 };
 
+/** The exit at the end of the gallery: double doors under a lit exit sign. */
 export const door = {
-  width: 3.2,
-  height: 4.4,
+  width: 2.4,
+  height: 2.7,
   depth: 0.5,
-  surround: 0.24,
-  seam: 0.018,
-  glow: 1.4,
-  light: { idle: 3, near: 14, open: 60, distance: 16 },
-  sign: { y: 5.08, width: 3.4, height: 0.8 },
-  approach: 18,
-  promptDistance: 5.5,
+  surround: 0.12,
+  glass: { width: 0.7, height: 1.1, y: 1.65 },
+  sign: { y: 3.05, width: 0.95, height: 0.34 },
+  light: 1.6,
+  swing: 1.45,
+  promptDistance: 4.5,
   facing: 0.5,
 };
 
@@ -105,8 +105,7 @@ export const hud = { ease: [0.16, 1, 0.3, 1] as const, reveal: 0.4, panel: 0.6, 
 export const memory = { initial: 1, min: 0, drainPerSecond: 0.0015, refill: 0.06 };
 
 export const guide = {
-  rate: 0.95,
-  pitch: 1,
+  speakers: { guide: { rate: 0.95, pitch: 1 }, ai: { rate: 0.86, pitch: 0.55 } },
   voices: { fr: "fr-FR", en: "en-US" },
   storageKey: "humanity2050.muted",
   orb: {

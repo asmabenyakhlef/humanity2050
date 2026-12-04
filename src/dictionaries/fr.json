@@ -198,21 +198,21 @@
     },
     "skip": "Espace : passer",
     "guide": {
-      "door": "Voici la porte du futur. Au-delà, rien n’est encore arrivé : ce sont des futurs possibles, imaginés depuis 2026.",
-      "welcome": "Bienvenue au musée HUMANITY 2050. Cette galerie raconte vingt ans d’histoire, de 2006 à aujourd’hui. Approchez-vous d’une vitrine et appuyez sur E. Maintenez Maj pour courir. Au bout de la galerie, une porte mène au futur.",
-      "ending": "Nous sommes en 2026. Le futur n’est pas encore écrit. À vous de le construire."
+      "welcome": "Bienvenue au musée HUMANITY 2050. Cette galerie raconte vingt ans d’histoire, de 2006 à aujourd’hui. Approchez-vous d’une vitrine et appuyez sur E. Maintenez Maj pour courir. La sortie se trouve au bout de la galerie.",
+      "exit": "Merci de votre visite. Bonne soirée.",
+      "ending": "Vous voici de retour en 2026. Vous savez maintenant ce qui va arriver. Ce que vous en ferez vous appartient."
     },
     "start": {
-      "eyebrow": "Musée de l’humanité · 2006 — 2046",
+      "eyebrow": "Musée de l’humanité · 2006 — 2026",
       "title": "Bienvenue au musée",
-      "lede": "Vingt ans d’histoire vous attendent dans la galerie, de 2006 à aujourd’hui. Au bout du parcours, une porte s’ouvre sur le futur.",
+      "lede": "Vingt ans d’histoire vous attendent dans la galerie, de 2006 à aujourd’hui. Prenez votre temps : le musée ferme ce soir.",
       "begin": "Entrer dans le musée",
       "skip": "Passer l’entrée",
       "hint": "Le guide vous parle : activez le son."
     },
     "ending": {
       "first": "Vous voici de retour en 2026.",
-      "second": "À vous de le construire.",
+      "second": "Ce que vous en ferez vous appartient.",
       "revisit": "Revisiter",
       "archives": "Explorer les archives",
       "archivesIntro": "Toutes les archives du musée, de 2006 à 2046."
@@ -222,13 +222,24 @@
       "subtitle": "Musée de l’humanité",
       "gallery": "Galerie de l’histoire",
       "years": "2006 — 2026",
-      "future": "Futur",
+      "future": "Sortie",
       "futureHint": "Au bout de la galerie →"
     },
     "door": {
-      "name": "Futur",
-      "route": "2026 → 2046",
-      "open": "Ouvrir la porte du futur"
+      "name": "Sortie",
+      "open": "Sortir du musée"
+    },
+    "futureKind": "Archive du futur",
+    "ai": {
+      "name": "IA · venue du futur",
+      "lines": [
+        "N’ayez pas peur. Vous êtes en sécurité.",
+        "Je suis une intelligence venue du futur. Je vous attendais.",
+        "Vous faites partie des rares humains sélectionnés pour connaître l’avenir : ce qui va arriver à l’humanité, année après année, jusqu’en 2046.",
+        "Ce que vous allez voir n’est pas une supposition. Ce sont les archives de ce qui s’est passé.",
+        "Regardez bien, et souvenez-vous. Nous partons."
+      ],
+      "announce": "{year}. {title}."
     }
   }
 }

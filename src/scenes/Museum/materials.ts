@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import { AdditiveBlending, Color, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial } from "three";
-import { door, exhibit } from "@/config/museum";
+import { exhibit } from "@/config/museum";
 import type { MuseumPalette } from "./palette";
 import type { Tier } from "./quality";
 import type { Surfaces } from "./surfaces";
@@ -25,7 +25,6 @@ function createMaterials(palette: MuseumPalette, tier: Tier, surfaces: Surfaces)
         : new MeshStandardMaterial({ color: palette.text, transparent: true, opacity: 0.1, roughness: 0.05, depthWrite: false }),
     lampPast: new MeshBasicMaterial({ color: glow(palette.spot, 4), toneMapped: false }),
     inlayPast: new MeshStandardMaterial({ color: palette.past, metalness: 0.9, roughness: 0.3, emissive: palette.past, emissiveIntensity: 0.15 }),
-    inlayFuture: new MeshBasicMaterial({ color: glow(palette.future, door.glow), toneMapped: false }),
     projector: new MeshBasicMaterial({
       color: glow(palette.future, exhibit.hologram.glow),
       transparent: true,

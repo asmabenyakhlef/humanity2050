@@ -2,9 +2,9 @@
 
 import { sound } from "@/config/space";
 
-export type Ambience = "none" | "corridor" | "space";
+export type Ambience = "none" | "corridor" | "street" | "space";
 
-type Engine = { ctx: AudioContext; master: GainNode; noise: AudioBuffer; beds: Record<"corridor" | "space", GainNode> };
+type Engine = { ctx: AudioContext; master: GainNode; noise: AudioBuffer; beds: Record<Exclude<Ambience, "none">, GainNode> };
 
 let engine: Engine | null = null;
 
@@ -76,6 +76,23 @@ function spaceBed(ctx: AudioContext, master: GainNode, noise: AudioBuffer) {
   return bed;
 }
 
+/** Evening traffic heard from the pavement: low filtered noise that swells and recedes. */
+function streetBed(ctx: AudioContext, master: GainNode, noise: AudioBuffer) {
+  const { street } = sound;
+  const bed = ctx.createGain();
+  bed.gain.value = 0;
+  const source = ctx.createBufferSource();
+  source.buffer = noise;
+  source.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = street.filter;
+  lfo(ctx, filter.frequency, street.lfo, street.lfoDepth);
+  source.connect(filter).connect(bed).connect(master);
+  source.start();
+  return bed;
+}
+
 export function unlockAudio(muted: boolean) {
   if (!engine) {
     const ctx = new AudioContext();
@@ -83,7 +100,7 @@ export function unlockAudio(muted: boolean) {
     master.gain.value = muted ? 0 : sound.master;
     master.connect(ctx.destination);
     const noise = createNoise(ctx);
-    engine = { ctx, master, noise, beds: { corridor: corridorBed(ctx, master), space: spaceBed(ctx, master, noise) } };
+    engine = { ctx, master, noise, beds: { corridor: corridorBed(ctx, master), street: streetBed(ctx, master, noise), space: spaceBed(ctx, master, noise) } };
   }
   void engine.ctx.resume();
 }
@@ -96,8 +113,9 @@ export function setAudioMuted(muted: boolean) {
 export function setAmbience(kind: Ambience) {
   if (!engine) return;
   const { ctx, beds } = engine;
-  beds.corridor.gain.setTargetAtTime(kind === "corridor" ? sound.corridor.volume : 0, ctx.currentTime, sound.fade / 3);
-  beds.space.gain.setTargetAtTime(kind === "space" ? sound.space.volume : 0, ctx.currentTime, sound.fade / 3);
+  (Object.keys(beds) as (keyof typeof beds)[]).forEach((bed) =>
+    beds[bed].gain.setTargetAtTime(kind === bed ? sound[bed].volume : 0, ctx.currentTime, sound.fade / 3),
+  );
 }
 
 function envelope(ctx: AudioContext, peak: number, attack: number, duration: number) {
@@ -126,10 +144,11 @@ export function whoosh(duration: number) {
   source.stop(now + duration);
 }
 
-export function hum() {
+/** A deep electric drone; the ship's is longer and lower. */
+export function hum(duration: number = sound.hum.duration, frequency: number = sound.hum.frequency) {
   if (!engine) return;
   const { ctx, master } = engine;
-  const { frequency, filter, volume, duration } = sound.hum;
+  const { filter, volume } = sound.hum;
   const now = ctx.currentTime;
   const low = ctx.createBiquadFilter();
   low.type = "lowpass";

@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { resetStage } from "./stage";
 
-export type Phase = "start" | "intro" | "corridor" | "door" | "space" | "ending";
+/** The visit, in order: welcome → walk in → museum → exit → street → taken by the ship → the AI speaks → space → back to 2026. */
+export type Phase = "start" | "intro" | "corridor" | "exit" | "street" | "abduction" | "contact" | "space" | "ending";
 
 export type MuseumState = {
   phase: Phase;
@@ -27,7 +28,6 @@ function update(patch: Partial<MuseumState>) {
 }
 
 export function setPhase(phase: Phase) {
-  resetStage();
   update({ phase, startedAt: performance.now(), near: null, atDoor: false, open: null });
 }
 

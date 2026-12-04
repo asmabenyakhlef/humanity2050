@@ -16,21 +16,6 @@ export const walk = {
   fovDamping: 4,
 };
 
-/** The FUTURE door: align → dim and open → walk through the light → white-out. Seconds. */
-export const doorSequence = {
-  align: 1.6,
-  open: 2.4,
-  through: 2.2,
-  white: 0.9,
-  reduced: 0.8,
-  trigger: 1.1,
-  standOff: 3.4,
-  pastDoor: 3,
-  lookUp: 0.06,
-  dim: 0.22,
-  fov: 10,
-};
-
 export const ship = { radius: 3.2, thickness: 0.8, ring: 3.35, ringTube: 0.06, lights: 12, glow: 3, spin: 0.15, beamTop: 1.1, beamBottom: 2.4, beamOpacity: 0.35 };
 
 export const warp = { count: 420, inner: 0.8, radius: 7, depth: 90, length: 14, speed: 70, glow: 2.5 };
@@ -39,7 +24,7 @@ export const space = {
   ambient: 0.22,
   stars: { high: 4200, low: 1600, radius: 800, depth: 300 },
   start: { y: 0, z: 12 },
-  fly: { speed: 7, damping: 2.5, bounds: 24, pull: 1.6, nearDistance: 4.5, facing: 0.6 },
+  fly: { speed: 6, damping: 1.1, bounds: 24, pull: 1.6, nearDistance: 4.5, facing: 0.6, swim: { bob: 0.14, sway: 0.7, roll: 0.012 } },
   path: { spacing: 11, sway: 5, rise: 2.2, frequency: 0.5 },
   platform: { radius: 0.9, height: 0.12, drop: 1.1, ring: 0.95, bob: 0.12, bobSpeed: 0.7 },
   label: { y: 1.5, width: 1.4, height: 0.45 },
@@ -60,7 +45,7 @@ export const space = {
 /** Arrival through the lobby's glass doors. Seconds. */
 export const intro = { walk: 4.6, fade: 1.8, pitch: 0.24, reduced: 0.6 };
 
-/** Arrival on the other side of the FUTURE door: white light thins into the warp, then space. */
+/** Arrival in space after the contact: white light thins into the warp, then the ship waits nearby. */
 export const arrival = { white: 1.4, warp: 2.2, ship: { x: -10, y: 3.5, z: -34, drift: 0.35 } };
 
 export const ending = { flash: 1.4, silence: 1.6, line: 1.8, reveal: 1.2, reducedReveal: 0.2 };
@@ -69,6 +54,7 @@ export const sound = {
   master: 0.8,
   fade: 1.2,
   corridor: { volume: 0.12, notes: [55, 82.5, 110.4], filter: 520, lfo: 0.07, lfoDepth: 160 },
+  street: { volume: 0.09, filter: 380, lfo: 0.11, lfoDepth: 160 },
   space: { volume: 0.14, notes: [41.2, 61.7, 82.6], filter: 320, air: 0.06, airFrequency: 900, lfo: 0.05, lfoDepth: 0.3 },
   whoosh: { volume: 0.35, low: 180, high: 2200 },
   hum: { volume: 0.18, frequency: 55, filter: 420, duration: 2.4 },

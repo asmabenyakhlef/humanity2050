@@ -5,32 +5,57 @@ import { useFrame } from "@react-three/fiber";
 import { Bloom, DepthOfField, EffectComposer, Noise, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode, type DepthOfFieldEffect } from "postprocessing";
 import { useMemo, useRef } from "react";
-import { Color, MathUtils, type AmbientLight, type HemisphereLight } from "three";
+import { Color, Fog, MathUtils, type AmbientLight, type HemisphereLight } from "three";
 import { corridor, effects, exhibit, lighting } from "@/config/museum";
+import { street } from "@/config/story";
+import { lerp } from "@/lib/ease";
 import { stage } from "../stage";
 import { useMuseum } from "../store";
 import type { MuseumPalette } from "../palette";
 import type { Tier } from "../quality";
 
 /**
- * Inside the museum: warm gallery air (background and distance haze), sky light from the ceiling,
- * a soft fill, and reflections from the ceiling's light strips. Everything follows stage.dim.
- * In space: the void, no haze.
+ * On Earth: warm gallery air (background and haze), sky light from the ceiling, a soft fill and reflections
+ * from the ceiling's light strips, all following stage.dim; out on the street (stage.outside) the same lights
+ * turn into night: blue sky light, asphalt bounce, city haze. In space and inside the ship: the void, no haze.
  */
+const mix = new Color();
+
 export function Lighting({ palette, inside }: { palette: MuseumPalette; inside: boolean }) {
   const hemisphere = useRef<HemisphereLight>(null);
   const ambient = useRef<AmbientLight>(null);
-  const air = useMemo(() => new Color(palette.air), [palette.air]);
+  const colors = useMemo(
+    () => ({
+      air: new Color(palette.air),
+      haze: new Color(palette.haze),
+      skyIn: new Color(palette.present),
+      skyOut: new Color(palette.muted),
+      groundIn: new Color(palette.floor),
+      groundOut: new Color(palette.asphalt),
+    }),
+    [palette],
+  );
 
   useFrame(({ scene }) => {
+    const out = inside ? stage.outside : 0;
     const dim = inside ? stage.dim : 0.2;
-    if (hemisphere.current) hemisphere.current.intensity = lighting.hemisphere * dim;
-    if (ambient.current) ambient.current.intensity = lighting.ambient * dim;
-    scene.environmentIntensity = lighting.environment * dim;
+    const h = hemisphere.current;
+    if (h) {
+      h.intensity = lerp(lighting.hemisphere * dim, street.hemisphere, out);
+      h.color.lerpColors(colors.skyIn, colors.skyOut, out);
+      h.groundColor.lerpColors(colors.groundIn, colors.groundOut, out);
+    }
+    if (ambient.current) ambient.current.intensity = lerp(lighting.ambient * dim, street.ambient, out);
+    scene.environmentIntensity = lerp(lighting.environment * dim, street.environment, out);
     if (!inside) return;
     const level = Math.max(stage.dim, 0.08);
-    if (scene.background instanceof Color) scene.background.copy(air).multiplyScalar(level);
-    scene.fog?.color.copy(air).multiplyScalar(level);
+    mix.copy(colors.air).multiplyScalar(level).lerp(colors.haze, out);
+    if (scene.background instanceof Color) scene.background.copy(mix);
+    if (scene.fog instanceof Fog) {
+      scene.fog.color.copy(mix);
+      scene.fog.near = lerp(lighting.fogNear, street.fogNear, out);
+      scene.fog.far = lerp(lighting.fogFar, street.fogFar, out);
+    }
   });
 
   return (

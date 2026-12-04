@@ -4,9 +4,11 @@ import { useSyncExternalStore } from "react";
 import { guide } from "@/config/museum";
 import type { Locale } from "@/lib/i18n";
 
-export type GuideState = { speaking: boolean; subtitle: string; muted: boolean };
+/** Two voices: the museum's guide, and the AI from 2046 (lower, slower). */
+export type Speaker = "guide" | "ai";
+export type GuideState = { speaking: boolean; subtitle: string; speaker: Speaker; muted: boolean };
 
-const silent: GuideState = { speaking: false, subtitle: "", muted: false };
+const silent: GuideState = { speaking: false, subtitle: "", speaker: "guide", muted: false };
 let state: GuideState | undefined;
 let utterance: SpeechSynthesisUtterance | null = null;
 const listeners = new Set<() => void>();
@@ -40,19 +42,28 @@ function set(patch: Partial<GuideState>) {
 
 const synth = () => ("speechSynthesis" in window ? window.speechSynthesis : null);
 
-export function speak(text: string, lang: Locale) {
-  set({ subtitle: text, speaking: false });
+type SpeakOptions = { speaker?: Speaker; onEnd?: () => void };
+
+/** Shows the line as a subtitle and says it aloud. Returns false when it will not be heard (muted, no speech). */
+export function speak(text: string, lang: Locale, { speaker = "guide", onEnd }: SpeakOptions = {}): boolean {
+  set({ subtitle: text, speaker, speaking: false });
   const speech = synth();
-  if (!speech || current().muted) return;
+  if (!speech || current().muted) return false;
   speech.cancel();
   const next = new SpeechSynthesisUtterance(text);
+  const voice = guide.speakers[speaker];
   next.lang = guide.voices[lang];
-  next.rate = guide.rate;
-  next.pitch = guide.pitch;
+  next.rate = voice.rate;
+  next.pitch = voice.pitch;
   next.onstart = () => utterance === next && set({ speaking: true });
-  next.onend = next.onerror = () => utterance === next && set({ speaking: false });
+  next.onend = next.onerror = () => {
+    if (utterance !== next) return;
+    set({ speaking: false });
+    onEnd?.();
+  };
   utterance = next;
   speech.speak(next);
+  return true;
 }
 
 export function stopGuide() {

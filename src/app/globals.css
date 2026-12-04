@@ -36,6 +36,15 @@
   --color-museum-trim: #2b2724; /* bronze-black: baseboards, frames, door surround */
   --color-museum-air: #a8a197; /* distance haze inside the galleries */
   --color-museum-panel: #0d0e11;
+
+  /* The street outside the museum, at dusk (3D only). */
+  --color-city-sky: #1b2536;
+  --color-city-haze: #3b4256;
+  --color-city-asphalt: #26272b;
+  --color-city-stone: #8c857a;
+  --color-city-lamp: #ffc27a;
+  --color-city-window: #ffd9a0;
+  --color-exit: #19a35a; /* safety green of exit signs */
   --color-museum-pedestal: #e6e3dc;
   --color-museum-artifact: #b8925a;
   --color-museum-spot: #ffd8a8;

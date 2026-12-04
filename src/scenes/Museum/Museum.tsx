@@ -3,7 +3,8 @@
 import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { AnimatePresence, useReducedMotion } from "motion/react";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { ContactOverlay } from "@/components/museum/ContactOverlay";
 import { ExhibitPanel, type PanelLabels } from "@/components/museum/ExhibitPanel";
 import { speak, stopGuide, unlockSpeech, useGuide } from "@/components/museum/guide";
 import { Ending } from "@/components/museum/Ending";
@@ -13,7 +14,7 @@ import { rememberExhibit, resetMemory } from "@/components/museum/memory";
 import type { ArtifactKind } from "@/config/artifacts";
 import { camera, quality } from "@/config/museum";
 import { buildStops, type MuseumExhibit } from "@/lib/corridor";
-import type { Locale } from "@/lib/i18n";
+import { format, type Locale } from "@/lib/i18n";
 import { click, setAmbience, setAudioMuted, unlockAudio } from "./audio";
 import { detectTier, type Tier } from "./quality";
 import { MuseumScene, type SceneLabels } from "./Scene";
@@ -36,13 +37,29 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
   const { phase, near, atDoor, year, open } = useMuseum();
   const find = (slug: string | null) => exhibits.find((e) => e.slug === slug);
   const opened = find(open);
-  const { muted } = useGuide();
+  const { muted, speaking } = useGuide();
+  const announced = useRef(new Set<string>());
 
   useEffect(() => setAudioMuted(muted), [muted]);
 
   useEffect(() => {
-    setAmbience(phase === "corridor" || phase === "space" ? phase : "none");
+    const ambience = { corridor: "corridor", exit: "street", street: "street", abduction: "street", space: "space" } as const;
+    setAmbience(phase in ambience ? ambience[phase as keyof typeof ambience] : "none");
   }, [phase]);
+
+  // The guide's goodbye fades once the ship arrives.
+  useEffect(() => {
+    if (phase === "abduction") stopGuide();
+  }, [phase]);
+
+  // In space the AI names each record the first time the visitor swims up to it (unless someone is already speaking).
+  useEffect(() => {
+    if (phase !== "space" || !near || open || speaking || announced.current.has(near)) return;
+    const exhibit = exhibits.find((e) => e.slug === near);
+    if (!exhibit) return;
+    announced.current.add(near);
+    speak(format(labels.ai.announce, { year: exhibit.label, title: exhibit.title }), lang, { speaker: "ai" });
+  }, [phase, near, open, speaking, exhibits, labels.ai.announce, lang]);
 
   useEffect(
     () => () => {
@@ -56,13 +73,13 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
 
   const enter = () => {
     const state = getMuseumState();
-    if (state.atDoor && !state.open) return startDoor();
+    if (state.atDoor && !state.open) return leave();
     const exhibit = find(state.near);
     if (!exhibit || state.open) return;
     setOpen(exhibit.slug);
     click();
     rememberExhibit(exhibit.slug);
-    speak(exhibit.summary, lang);
+    speak(exhibit.summary, lang, { speaker: getMuseumState().phase === "space" ? "ai" : "guide" });
   };
   const close = () => {
     if (!getMuseumState().open) return;
@@ -71,12 +88,17 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     click();
   };
 
-  function startDoor() {
+  function leave() {
     if (getMuseumState().phase !== "corridor") return;
     click();
-    setPhase("door");
-    speak(labels.guide.door, lang);
+    setPhase("exit");
+    speak(labels.guide.exit, lang);
   }
+  const contacted = () => {
+    if (getMuseumState().phase !== "contact") return;
+    stopGuide();
+    setPhase("space");
+  };
   const begin = () => {
     unlockAudio(muted);
     unlockSpeech();
@@ -100,13 +122,16 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
   };
   const revisit = () => {
     stopGuide();
+    announced.current.clear();
     resetMuseum();
     resetMemory();
     setPhase("intro");
   };
   const skip = () => {
+    const next = { exit: "street", street: "abduction", abduction: "contact" } as const;
     const current = getMuseumState().phase;
-    if (current === "door") setPhase("space");
+    if (current in next) setPhase(next[current as keyof typeof next]);
+    if (current === "contact") contacted();
     if (current === "intro") land();
   };
 
@@ -126,6 +151,7 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
         <AdaptiveDpr pixelated />
         <Suspense fallback={null}>
           <MuseumScene
+            lang={lang}
             exhibits={exhibits}
             stops={stops}
             tier={tier}
@@ -133,15 +159,16 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
             labels={labels}
             models={models}
             opened={opened}
-            onDoor={startDoor}
+            onDoor={leave}
             onPortal={finish}
             onLanded={land}
           />
         </Suspense>
       </Canvas>
-      {(phase === "corridor" || phase === "door" || phase === "space") && (
+      {(["corridor", "exit", "street", "abduction", "space"] as const).some((p) => p === phase) && (
         <Hud lang={lang} labels={labels} phase={phase} year={year} near={find(near)} atDoor={atDoor} open={Boolean(opened)} onEnter={enter} onSkip={skip} />
       )}
+      {phase === "contact" && <ContactOverlay lang={lang} labels={labels} onDone={contacted} onSkip={contacted} />}
       {phase === "ending" && (
         <Ending
           lang={lang}
