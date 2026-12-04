@@ -157,12 +157,3 @@ The project deploys on [Vercel](https://vercel.com) with no extra configuration:
 2. Under **Settings > Environment Variables**, add `MONGODB_URI`.
 3. In Atlas **Network Access**, allow `0.0.0.0/0`, because Vercel functions do not have fixed IP addresses.
 4. Deploy. After running `npm run seed` against the production database, redeploy so the cached pages pick up the new data.
-
-## Team
-
-| Name | Role |
-| --- | --- |
-| TODO: member name | TODO: role |
-| TODO: member name | TODO: role |
-| TODO: member name | TODO: role |
-| TODO: member name | TODO: role |
