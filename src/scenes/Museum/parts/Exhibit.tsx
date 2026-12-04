@@ -37,7 +37,7 @@ export function Exhibit({ data, side, z, active, opened, kindLabel, hasModel, ti
         </group>
       )}
       <Beam
-        color={palette.past}
+        color={palette.spot}
         active={active}
         dustCount={dust[tier]}
         reducedMotion={reducedMotion}

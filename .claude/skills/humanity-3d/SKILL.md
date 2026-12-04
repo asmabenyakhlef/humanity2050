@@ -27,14 +27,16 @@ Visual direction (colors, era moods) comes from the `humanity-design` skill; thi
 - Wrap scenes in `<Suspense>` with a lightweight DOM fallback; use Drei `<AdaptiveDpr pixelated />` and `<PerformanceMonitor>` to step quality down.
 
 ## Lighting & materials
-- No downloaded HDRs: `<Environment>` built from `<Lightformer>`s. No shadow maps and no AO pass (N8AO was dropped).
-- Real lights are a fixed pool (`LightPool`: current stop ± `lightNeighbours`), so the light count never changes (no shader recompiles). Other exhibits keep beam, lamp and dust only.
+- No downloaded HDRs: `<Environment>` built from `<Lightformer>`s. No shadow maps and no AO pass (N8AO was dropped); contact darkening is baked into the procedural surface maps (`surfaces.ts`: plaster, stone, floor-edge aoMap).
+- Museum lighting follows `stage.dim` (hemisphere, ambient, environment, ceiling strips, spot pool, background/fog). Sequences write `stage` (dim, door, flood, fov); parts read it in `useFrame`.
+- Only the gallery floor uses `MeshReflectorMaterial` (each reflector renders the scene again). The starfield exists only in space.
+- Real lights are a fixed pool (`LightPool`: current stop ± `lightNeighbours`) plus the always-mounted FUTURE door light, so the light count never changes (no shader recompiles). Never mount or unmount a light mid-walk. Other exhibits keep beam, lamp and dust only.
 - Render only stops within `renderRadius` of the current one (exhibits, wall segments, ruler).
 - `MeshStandardMaterial` by default; `MeshPhysicalMaterial` (transmission, clearcoat) only for hero objects.
 - Reuse geometries and materials; define them once outside components or with `useMemo`.
 
 ## Camera & interaction
-- Museum camera: first-person walk in the corridor (`Walker`, simple box/circle collisions), damped flight in space (`Flyer`, soft bounds), scripted camera during the door and intro sequences. Pointer lock with drag fallback (`PointerLook`).
+- Museum camera: first-person walk in the lobby and gallery (`Walker`: damped velocity, Shift run, head bob and run FOV off under reduced motion, `lib/rooms.ts` collisions), damped flight in space (`Flyer`, soft bounds), scripted camera during the door and intro sequences. Pointer lock with drag fallback (`PointerLook`).
 - Keyboard and touch equivalents for every 3D interaction (WASD/arrows, E, Esc, Space; on-screen buttons on touch screens).
 - Pointer events via R3F `onClick/onPointerOver`; set cursor; keep raycast targets simple (invisible low-poly hit meshes).
 

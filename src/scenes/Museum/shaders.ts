@@ -165,3 +165,25 @@ export function warpParameters(color: string, glow: number, speed: number, depth
     blending: AdditiveBlending,
   };
 }
+
+const floodFragment = `
+uniform vec3 uColor;
+uniform vec3 uCore;
+uniform float uIntensity;
+varying vec2 vUv;
+void main() {
+  vec2 p = (vUv - 0.5) * vec2(1.6, 1.0);
+  float d = length(p) * 2.0;
+  vec3 color = mix(uCore, uColor, smoothstep(0.0, 0.9, d));
+  float glow = mix(1.0, 0.35, smoothstep(0.2, 1.2, d));
+  gl_FragColor = vec4(color * glow * uIntensity, 1.0);
+}`;
+
+/** The light behind the FUTURE door: a white core thinning to cyan. uIntensity > 1 feeds the bloom. */
+export function floodParameters(color: string, core: string): ShaderMaterialParameters {
+  return {
+    uniforms: { uColor: { value: new Color(color) }, uCore: { value: new Color(core) }, uIntensity: { value: 0 } },
+    vertexShader: haloVertex,
+    fragmentShader: floodFragment,
+  };
+}

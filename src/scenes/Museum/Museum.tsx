@@ -8,15 +8,13 @@ import { ExhibitPanel, type PanelLabels } from "@/components/museum/ExhibitPanel
 import { speak, stopGuide, unlockSpeech, useGuide } from "@/components/museum/guide";
 import { Ending } from "@/components/museum/Ending";
 import { Hud } from "@/components/museum/Hud";
-import { IntroOverlay } from "@/components/museum/IntroOverlay";
 import { StartScreen } from "@/components/museum/StartScreen";
 import { rememberExhibit, resetMemory } from "@/components/museum/memory";
 import type { ArtifactKind } from "@/config/artifacts";
 import { camera, quality } from "@/config/museum";
-import { intro } from "@/config/space";
 import { buildStops, type MuseumExhibit } from "@/lib/corridor";
 import type { Locale } from "@/lib/i18n";
-import { click, setAmbience, setAudioMuted, unlockAudio, whoosh } from "./audio";
+import { click, setAmbience, setAudioMuted, unlockAudio } from "./audio";
 import { detectTier, type Tier } from "./quality";
 import { MuseumScene, type SceneLabels } from "./Scene";
 import { getMuseumState, resetMuseum, setOpen, setPhase, useMuseum } from "./store";
@@ -35,11 +33,10 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
   const visible = usePageVisible();
   const [tier, setTier] = useState<Tier>(detectTier);
   const stops = useMemo(() => buildStops(exhibits), [exhibits]);
-  const { phase, near, year, open } = useMuseum();
+  const { phase, near, atDoor, year, open } = useMuseum();
   const find = (slug: string | null) => exhibits.find((e) => e.slug === slug);
   const opened = find(open);
   const { muted } = useGuide();
-  const fall = reducedMotion ? intro.reduced : intro.fall + intro.land;
 
   useEffect(() => setAudioMuted(muted), [muted]);
 
@@ -59,6 +56,7 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
 
   const enter = () => {
     const state = getMuseumState();
+    if (state.atDoor && !state.open) return startDoor();
     const exhibit = find(state.near);
     if (!exhibit || state.open) return;
     setOpen(exhibit.slug);
@@ -73,15 +71,15 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     click();
   };
 
-  const startDoor = () => {
+  function startDoor() {
     if (getMuseumState().phase !== "corridor") return;
+    click();
     setPhase("door");
     speak(labels.guide.door, lang);
-  };
+  }
   const begin = () => {
     unlockAudio(muted);
     unlockSpeech();
-    whoosh(fall);
     setPhase("intro");
   };
   const land = () => {
@@ -104,7 +102,6 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
     stopGuide();
     resetMuseum();
     resetMemory();
-    whoosh(fall);
     setPhase("intro");
   };
   const skip = () => {
@@ -143,9 +140,8 @@ export function Museum({ lang, exhibits, models, labels }: MuseumProps) {
         </Suspense>
       </Canvas>
       {(phase === "corridor" || phase === "door" || phase === "space") && (
-        <Hud lang={lang} labels={labels} phase={phase} year={year} near={find(near)} open={Boolean(opened)} onEnter={enter} onSkip={skip} />
+        <Hud lang={lang} labels={labels} phase={phase} year={year} near={find(near)} atDoor={atDoor} open={Boolean(opened)} onEnter={enter} onSkip={skip} />
       )}
-      {phase === "intro" && <IntroOverlay />}
       {phase === "ending" && (
         <Ending
           lang={lang}

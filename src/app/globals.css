@@ -30,8 +30,11 @@
 
   /* Immersive museum (3D + HUD). Opaque values so WebGL can read them. */
   --color-void: #07080a;
-  --color-museum-wall: #1b1c21;
-  --color-museum-floor: #0a0b0d;
+  --color-museum-wall: #d8d2c7; /* warm plaster */
+  --color-museum-floor: #6f6a63; /* polished stone */
+  --color-museum-ceiling: #c9c4bb;
+  --color-museum-trim: #2b2724; /* bronze-black: baseboards, frames, door surround */
+  --color-museum-air: #a8a197; /* distance haze inside the galleries */
   --color-museum-panel: #0d0e11;
   --color-museum-pedestal: #e6e3dc;
   --color-museum-artifact: #b8925a;
@@ -88,6 +91,13 @@
       transform: translateY(1.5rem);
     }
   }
+}
+
+/* Museum HUD over the lit galleries: a soft void-colored shadow keeps light text legible on light walls. */
+@utility hud-legible {
+  text-shadow:
+    0 1px 2px rgb(7 8 10 / 0.6),
+    0 0 14px rgb(7 8 10 / 0.45);
 }
 
 /* Page container: max width + responsive gutters (16 / 32 / 48px). */

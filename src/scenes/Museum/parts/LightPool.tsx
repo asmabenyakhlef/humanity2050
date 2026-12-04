@@ -6,6 +6,7 @@ import { MathUtils, Object3D, type SpotLight } from "three";
 import { corridor, exhibit } from "@/config/museum";
 import type { Stop } from "@/lib/corridor";
 import type { MuseumPalette } from "../palette";
+import { stage } from "../stage";
 import { useMuseum } from "../store";
 
 const { spot } = exhibit;
@@ -33,7 +34,7 @@ function PoolLight({ stop, stopIndex, active, palette }: LightProps) {
       assigned.current = stopIndex;
       light.current.intensity = 0;
     }
-    const goal = !lit ? 0 : active ? spot.active : spot.idle;
+    const goal = (!lit ? 0 : active ? spot.active : spot.idle) * stage.dim;
     light.current.intensity = MathUtils.damp(light.current.intensity, goal, spot.damping, delta);
   });
 
@@ -44,7 +45,7 @@ function PoolLight({ stop, stopIndex, active, palette }: LightProps) {
         ref={light}
         position={[x, top, z]}
         target={target}
-        color={palette.past}
+        color={palette.spot}
         angle={spot.angle}
         penumbra={spot.penumbra}
         distance={spot.distance}

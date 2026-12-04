@@ -1,5 +1,5 @@
 import type { ArtifactKind } from "@/config/artifacts";
-import { camera, corridor, door, exhibit } from "@/config/museum";
+import { corridor, lobby } from "@/config/museum";
 import type { Domain, EventKind } from "@/schemas/event";
 import { PRESENT_YEAR } from "./timeline";
 
@@ -39,12 +39,18 @@ export function buildStops(exhibits: MuseumExhibit[]): Stop[] {
     z: -index * corridor.spacing,
     year: item.year,
   }));
-  return [...stops, { type: "door", z: -past.length * corridor.spacing, year: PRESENT_YEAR }];
+  const last = stops.at(-1)?.z ?? corridor.spacing;
+  return [...stops, { type: "door", z: last - corridor.doorGap, year: PRESENT_YEAR }];
 }
 
 export const doorZ = (stops: Stop[]) => stops.at(-1)?.z ?? 0;
-export const startZ = (stops: Stop[]) => (stops[0]?.z ?? 0) + camera.startDistance;
+/** Front wall of the lobby, where the gallery begins. */
 export const wallStart = (stops: Stop[]) => (stops[0]?.z ?? 0) + corridor.startMargin;
+/** Back wall of the lobby, with the glass entrance doors. */
+export const lobbyBack = (stops: Stop[]) => wallStart(stops) + lobby.depth;
+/** Where the entrance walk begins (just inside the glass doors) and where the visitor takes control. */
+export const entranceZ = (stops: Stop[]) => lobbyBack(stops) - lobby.arrive;
+export const startZ = (stops: Stop[]) => entranceZ(stops) - lobby.entry;
 export const nearestStop = (stops: Stop[], z: number) => clamp(Math.round(-z / corridor.spacing), 0, Math.max(stops.length - 1, 0));
 export const withinRadius = (i: number, index: number, radius: number) => Math.abs(i - index) <= radius;
 
@@ -72,16 +78,6 @@ export function rulerMarks(stops: Stop[]): { year: number; z: number }[] {
     marks.push({ year, z: before.z + (after.z - before.z) * t });
   }
   return marks;
-}
-
-export function obstacles(stops: Stop[]): Box[] {
-  const half = corridor.width / 2;
-  const side = (half - door.width / 2) / 2;
-  const z = doorZ(stops);
-  const pedestals = stops.flatMap((s): Box[] =>
-    s.type === "exhibit" ? [{ x: s.side * corridor.exhibitOffset, z: s.z, hx: exhibit.pedestal.width / 2, hz: exhibit.pedestal.depth / 2 }] : [],
-  );
-  return [...pedestals, ...[-1, 1].map((s) => ({ x: s * (half - side), z, hx: side, hz: door.depth / 2 }))];
 }
 
 export function pushOut(p: { x: number; z: number }, radius: number, box: Box) {

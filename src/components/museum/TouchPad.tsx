@@ -1,9 +1,9 @@
 "use client";
 
-import type { PointerEvent } from "react";
+import { useState, type PointerEvent } from "react";
 import { setTouch, type TouchControl } from "@/scenes/Museum/input";
 
-type Labels = { forward: string; back: string; turnLeft: string; turnRight: string; enter: string };
+type Labels = { forward: string; back: string; turnLeft: string; turnRight: string; run: string; enter: string };
 type Props = { labels: Labels; canEnter: boolean; onEnter: () => void };
 
 const button =
@@ -31,6 +31,19 @@ function Hold({ control, label, glyph }: { control: TouchControl; label: string;
   );
 }
 
+function RunToggle({ label }: { label: string }) {
+  const [on, setOn] = useState(false);
+  const toggle = () => {
+    setOn(!on);
+    setTouch("run", !on);
+  };
+  return (
+    <button type="button" aria-pressed={on} aria-label={label} className={`${button} ${on ? "border-era-history text-era-history" : ""}`} onClick={toggle}>
+      <span aria-hidden className="font-mono text-label">»</span>
+    </button>
+  );
+}
+
 export function TouchPad({ labels, canEnter, onEnter }: Props) {
   return (
     <div className="hidden w-full items-end justify-between pointer-coarse:flex">
@@ -42,9 +55,12 @@ export function TouchPad({ labels, canEnter, onEnter }: Props) {
         <Hold control="back" label={labels.back} glyph="↓" />
         <Hold control="right" label={labels.turnRight} glyph="↻" />
       </div>
-      <button type="button" className={button} disabled={!canEnter} onClick={onEnter} aria-label={labels.enter}>
-        <span aria-hidden className="font-mono text-label">E</span>
-      </button>
+      <div className="flex gap-2">
+        <RunToggle label={labels.run} />
+        <button type="button" className={button} disabled={!canEnter} onClick={onEnter} aria-label={labels.enter}>
+          <span aria-hidden className="font-mono text-label">E</span>
+        </button>
+      </div>
     </div>
   );
 }

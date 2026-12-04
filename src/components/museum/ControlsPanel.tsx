@@ -23,17 +23,17 @@ export function ControlsPanel({ labels }: { labels: Labels }) {
   }
 
   return (
-    <section aria-label={labels.controlsTitle} className="pointer-events-auto border-l border-line pl-4">
-      <div className="flex items-center justify-between gap-6">
+    <section aria-label={labels.controlsTitle} className="pointer-events-auto rounded-label bg-void/70 px-4 py-2">
+      <div className="flex items-center gap-6">
         <h2 className="font-mono text-label uppercase text-fg-0">{labels.controlsTitle}</h2>
         <button type="button" className={toggle} onClick={() => setOpen(false)} aria-expanded>
           {labels.hideControls}
         </button>
       </div>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-1 font-mono text-label text-fg-2">
+      <dl className="flex flex-col gap-1 font-mono text-label text-fg-1">
         {labels.controlsList.map(({ keys, action }) => (
-          <div key={keys} className="contents">
-            <dt className="text-fg-1">{keys}</dt>
+          <div key={keys} className="flex gap-6">
+            <dt className="w-40 shrink-0 text-fg-0">{keys}</dt>
             <dd>{action}</dd>
           </div>
         ))}

@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { hud } from "@/config/museum";
 import type { MuseumExhibit } from "@/lib/corridor";
 import { format, type Locale } from "@/lib/i18n";
-import { PRESENT_YEAR } from "@/lib/timeline";
+import { LAST_YEAR, PRESENT_YEAR } from "@/lib/timeline";
 import type { Phase } from "@/scenes/Museum/store";
 import type { Dictionary } from "@/server/dictionaries";
 import { Clock2046 } from "./Clock2046";
@@ -21,18 +21,20 @@ type Props = {
   phase: Phase;
   year: number;
   near: MuseumExhibit | undefined;
+  atDoor: boolean;
   open: boolean;
   onEnter: () => void;
   onSkip: () => void;
 };
 
-export function Hud({ lang, labels, phase, year, near, open, onEnter, onSkip }: Props) {
+export function Hud({ lang, labels, phase, year, near, atDoor, open, onEnter, onSkip }: Props) {
   const reduce = useReducedMotion();
   const tone = year > PRESENT_YEAR ? "text-era-future" : "text-era-history";
-  const canEnter = Boolean(near) && !open;
+  const canEnter = (Boolean(near) || atDoor) && !open && phase !== "door";
+  const action = atDoor && !near ? labels.door.open : labels.enter;
 
   return (
-    <div className={`pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-8 ${open ? "bottom-1/2 sm:bottom-0 sm:right-(--container-md) lg:right-(--container-lg)" : ""}`}>
+    <div className={`hud-legible pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-8 ${open ? "bottom-1/2 sm:bottom-0 sm:right-(--container-md) lg:right-(--container-lg)" : ""}`}>
       <header className="flex items-start justify-between gap-6">
         <div>
           <p className="font-mono text-label uppercase text-fg-0">
@@ -44,13 +46,13 @@ export function Hud({ lang, labels, phase, year, near, open, onEnter, onSkip }: 
           </p>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <Clock2046 lang={lang} label={labels.clock} />
+          <Clock2046 lang={lang} label={labels.clock} year={phase === "space" ? LAST_YEAR : PRESENT_YEAR} />
           <MuteToggle labels={labels} />
         </div>
       </header>
 
       <p className="sr-only" aria-live="polite">
-        {near ? format(labels.stop, { year: near.label, title: near.title }) : ""}
+        {near ? format(labels.stop, { year: near.label, title: near.title }) : atDoor ? labels.door.open : ""}
       </p>
 
       <footer className="flex flex-col items-center gap-4">
@@ -63,11 +65,11 @@ export function Hud({ lang, labels, phase, year, near, open, onEnter, onSkip }: 
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduce ? hud.reducedReveal : hud.reveal, ease: hud.ease }}
-              className="pointer-events-auto flex min-h-11 items-center gap-3 font-mono text-label uppercase text-fg-0"
+              className={`pointer-events-auto flex min-h-11 items-center gap-3 rounded-label bg-void/70 px-4 font-mono text-label uppercase ${atDoor && !near ? "text-era-future" : "text-fg-0"}`}
             >
-              <kbd className="flex size-8 items-center justify-center rounded-label border border-fg-1 font-mono">{labels.enterKey}</kbd>
+              <kbd className="flex size-8 items-center justify-center rounded-label border border-current font-mono">{labels.enterKey}</kbd>
               <span aria-hidden>—</span>
-              {labels.enter}
+              {action}
             </motion.button>
           )}
         </AnimatePresence>

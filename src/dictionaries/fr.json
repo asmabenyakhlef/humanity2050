@@ -147,7 +147,6 @@
     "noWebgl": "Votre navigateur ne peut pas afficher le musée en 3D. Toutes les expositions restent accessibles ici.",
     "enterKey": "E",
     "enter": "entrer",
-    "here": "vous êtes ici",
     "stop": "{year} — {title}",
     "year": "Année",
     "close": "Fermer",
@@ -167,6 +166,10 @@
       {
         "keys": "ZQSD / ↑ ↓ ← →",
         "action": "Marcher"
+      },
+      {
+        "keys": "Maj (maintenir)",
+        "action": "Courir"
       },
       {
         "keys": "Souris",
@@ -190,25 +193,42 @@
       "back": "Reculer",
       "turnLeft": "Tourner à gauche",
       "turnRight": "Tourner à droite",
-      "enter": "Entrer"
+      "enter": "Entrer",
+      "run": "Courir"
     },
     "skip": "Espace : passer",
     "guide": {
-      "door": "Accrochez-vous. Le présent s’arrête ici, la suite reste à imaginer.",
-      "welcome": "Bienvenue en 2046. Vous êtes ici parce que vous vous souvenez encore. Avancez dans le couloir : chaque vitrine garde une année. Approchez-vous et appuyez sur E pour entrer.",
+      "door": "Voici la porte du futur. Au-delà, rien n’est encore arrivé : ce sont des futurs possibles, imaginés depuis 2026.",
+      "welcome": "Bienvenue au musée HUMANITY 2050. Cette galerie raconte vingt ans d’histoire, de 2006 à aujourd’hui. Approchez-vous d’une vitrine et appuyez sur E. Maintenez Maj pour courir. Au bout de la galerie, une porte mène au futur.",
       "ending": "Nous sommes en 2026. Le futur n’est pas encore écrit. À vous de le construire."
     },
     "start": {
-      "begin": "Commencer",
-      "skip": "Passer l’introduction",
+      "eyebrow": "Musée de l’humanité · 2006 — 2046",
+      "title": "Bienvenue au musée",
+      "lede": "Vingt ans d’histoire vous attendent dans la galerie, de 2006 à aujourd’hui. Au bout du parcours, une porte s’ouvre sur le futur.",
+      "begin": "Entrer dans le musée",
+      "skip": "Passer l’entrée",
       "hint": "Le guide vous parle : activez le son."
     },
     "ending": {
-      "first": "Vous vous souvenez encore.",
+      "first": "Vous voici de retour en 2026.",
       "second": "À vous de le construire.",
       "revisit": "Revisiter",
       "archives": "Explorer les archives",
       "archivesIntro": "Toutes les archives du musée, de 2006 à 2046."
+    },
+    "lobby": {
+      "title": "HUMANITY 2050",
+      "subtitle": "Musée de l’humanité",
+      "gallery": "Galerie de l’histoire",
+      "years": "2006 — 2026",
+      "future": "Futur",
+      "futureHint": "Au bout de la galerie →"
+    },
+    "door": {
+      "name": "Futur",
+      "route": "2026 → 2046",
+      "open": "Ouvrir la porte du futur"
     }
   }
 }

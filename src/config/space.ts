@@ -1,19 +1,34 @@
-export const walk = { speed: 3, sensitivity: 0.0022, dragSensitivity: 0.005, touchTurn: 1.6, pitchLimit: 1.2, radius: 0.35, nearDistance: 3.4, facing: 0.55, maxDelta: 0.1 };
+export const walk = {
+  speed: 2.6,
+  run: 6.8,
+  accelerate: 7,
+  decelerate: 9,
+  sensitivity: 0.0022,
+  dragSensitivity: 0.005,
+  touchTurn: 1.6,
+  pitchLimit: 1.2,
+  radius: 0.35,
+  nearDistance: 3.4,
+  facing: 0.55,
+  maxDelta: 0.1,
+  bob: { height: 0.028, sway: 0.012, stride: 1.9 },
+  runFov: 6,
+  fovDamping: 4,
+};
 
+/** The FUTURE door: align → dim and open → walk through the light → white-out. Seconds. */
 export const doorSequence = {
-  flicker: 1.4,
-  descend: 2,
-  beam: 2.2,
-  warp: 1.8,
-  fade: 0.6,
+  align: 1.6,
+  open: 2.4,
+  through: 2.2,
+  white: 0.9,
   reduced: 0.8,
-  trigger: 1.2,
-  flickerRate: 14,
-  shipStart: 40,
-  shipAhead: 2.5,
-  lift: 7,
-  lookUp: 1.05,
-  lookInto: 1.45,
+  trigger: 1.1,
+  standOff: 3.4,
+  pastDoor: 3,
+  lookUp: 0.06,
+  dim: 0.22,
+  fov: 10,
 };
 
 export const ship = { radius: 3.2, thickness: 0.8, ring: 3.35, ringTube: 0.06, lights: 12, glow: 3, spin: 0.15, beamTop: 1.1, beamBottom: 2.4, beamOpacity: 0.35 };
@@ -42,7 +57,11 @@ export const space = {
   ring: { inner: 1.45, outer: 2.35, tilt: 0.45, opacity: 0.6 },
 };
 
-export const intro = { fall: 3.4, land: 1.6, height: 6, pitch: -0.75, reduced: 0.6, counterFade: 0.4 };
+/** Arrival through the lobby's glass doors. Seconds. */
+export const intro = { walk: 4.6, fade: 1.8, pitch: 0.24, reduced: 0.6 };
+
+/** Arrival on the other side of the FUTURE door: white light thins into the warp, then space. */
+export const arrival = { white: 1.4, warp: 2.2, ship: { x: -10, y: 3.5, z: -34, drift: 0.35 } };
 
 export const ending = { flash: 1.4, silence: 1.6, line: 1.8, reveal: 1.2, reducedReveal: 0.2 };
 

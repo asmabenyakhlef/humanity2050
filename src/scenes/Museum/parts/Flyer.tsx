@@ -6,7 +6,7 @@ import { MathUtils } from "three";
 import { space, walk } from "@/config/space";
 import { yearAt } from "@/lib/corridor";
 import { boundsOf, portalOf, type PathPoint, type Point } from "@/lib/space";
-import { forwardAxis, getPitch, getYaw, setLook, strafeAxis, turn, turnAxis } from "../input";
+import { forwardAxis, getPitch, getYaw, running, setLook, strafeAxis, turn, turnAxis } from "../input";
 import { setNear, setYear } from "../store";
 
 type Props = { points: PathPoint[]; enabled: boolean; onPortal: () => void };
@@ -36,7 +36,8 @@ export function Flyer({ points, enabled, onPortal }: Props) {
       const pitch = getPitch();
       const f = forwardAxis();
       const s = strafeAxis();
-      const speed = fly.speed / (Math.hypot(f, s) || 1);
+      const boost = running() ? walk.run / walk.speed : 1;
+      const speed = (fly.speed * boost) / (Math.hypot(f, s) || 1);
       const goal: Point = {
         x: (-Math.sin(yaw) * Math.cos(pitch) * f + Math.cos(yaw) * s) * speed,
         y: Math.sin(pitch) * f * speed,

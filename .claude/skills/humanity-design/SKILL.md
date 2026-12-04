@@ -5,13 +5,13 @@ description: HUMANITY 2050 visual identity and UI/UX rules — design tokens (co
 
 # HUMANITY 2050 — Design
 
-The interface is a museum visited at night, seen from 2046–2050. It should feel **cinematic, calm and precise**, not sci-fi neon. Think a real gallery after hours + a quiet instrument.
+The interface is a real museum you walk into today, whose last door opens onto 2026–2046. It should feel **cinematic, calm and precise**, not sci-fi neon. Think a modern gallery in warm evening light + a quiet instrument; the future (cyan, dark, holographic) begins only past the FUTURE door.
 
 ## Identity
-- Mood: near-black void (`void` #07080A), light only where it matters: warm spotlights, luminous lines, large clean type. Premium and restrained, never flashy.
+- Mood: the immersive museum is a real, physical modern museum: warm plaster walls (`museum-wall`), polished stone floor, light ceiling with linear light strips, bronze-black trim (`museum-trim`), warm gallery air (`museum-air`) instead of a black void. Only the space beyond the FUTURE door is dark. The text pages keep the near-black/navy surfaces. Premium and restrained, never flashy.
 - Two eras, one system: **past (2006–2026)** = warm amber (`era-history`), solid; **future (2026–2046)** = cyan (`era-future`), dashed/hollow/holographic. The present (2026) is pure white light (`museum-present`). The shift must be visible at a glance.
 - The immersive museum (`/[lang]`) is the main experience; the DOM pages (event, archive, timeline…) are the accessible text pages and still use the navy `bg-*` surfaces.
-- Museum HUD: text directly on the scene, thin rules, mono labels; solid `bg-void` side panel; no cards, no blur.
+- Museum HUD: text directly on the scene with `hud-legible` (void-colored text shadow, needed over the light walls), thin rules, mono labels; prompts, subtitles and the controls list sit on a flat `bg-void/70` band; solid `bg-void` side panel; no blur.
 - Never: purple-to-blue gradients, glassmorphism in the museum, glowing cards, random glow, emoji icons, stock "AI" hero layouts (centered headline + gradient blob + 3 feature cards), generic rounded-xl card grids.
 
 ## Tokens

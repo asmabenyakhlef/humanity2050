@@ -45,11 +45,11 @@ scripts/seed.ts        validates seed with Zod, upserts by slug
 - Secrets live in `.env.local` (`MONGODB_URI`); never commit or log them.
 
 ## Immersive museum (`/[lang]`)
-- Flow: start screen → intro fall to 2046 → corridor walk (2006–2026) → 2026 door (ship, beam, warp) → space path (2027–2046) → portal → ending back in 2026. Phase timeline in `src/scenes/Museum/store.ts`.
-- Controls: click the canvas to lock the mouse (drag if unavailable), WASD/ZQSD/arrows move, E enters, Esc closes/releases, Space skips intro and door; touch screens get on-screen buttons.
-- Config: `src/config/museum.ts` (corridor, lights, effects, guide, memory, quality) and `src/config/space.ts` (walk, door sequence, space, intro, ending, sound); text in `museum.*` of both dictionaries.
-- Layout math: `src/lib/corridor.ts` (stops, collisions, year at position) and `src/lib/space.ts` (space path, portal, bounds).
-- `src/components/museum/`: HUD, side panel, clock, memory bar, start/intro/ending screens; `guide.ts` (voice + subtitles + persisted mute); sound is procedural Web Audio in `scenes/Museum/audio.ts`, silent before "Commencer".
+- Flow: start screen → walk in through the lobby's glass doors → gallery (2006–2026, a real lit museum) → FUTURE door (align, lights dim, panels open, walk into the light, white-out) → space path (2027–2046, warp + ship on arrival) → portal → ending back in 2026. Phase timeline in `src/scenes/Museum/store.ts`; per-frame light/door/lens values in `stage.ts`.
+- Controls: click the canvas to lock the mouse (drag if unavailable), WASD/ZQSD/arrows move, hold Shift to run, E enters an exhibit or opens the door, Esc closes/releases, Space skips the entrance and the door; touch screens get on-screen buttons (with a run toggle).
+- Config: `src/config/museum.ts` (corridor, lobby, door, lights, effects, guide, memory, quality) and `src/config/space.ts` (walk/run, door sequence, space, intro, arrival, ending, sound); text in `museum.*` of both dictionaries.
+- Layout math: `src/lib/corridor.ts` (stops, lobby, year at position), `src/lib/rooms.ts` (obstacles, room bounds) and `src/lib/space.ts` (space path, portal, bounds).
+- `src/components/museum/`: HUD, side panel, clock (2026 in the museum, 2046 in space), memory bar, start/ending screens; `guide.ts` (voice + subtitles + persisted mute); sound is procedural Web Audio in `scenes/Museum/audio.ts`, silent before the visitor enters.
 - The no-WebGL fallback and the ending's archive list show every event.
 
 ## Skills (load the relevant one before working in its area)

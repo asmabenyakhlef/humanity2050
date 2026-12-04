@@ -1,14 +1,22 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { resetStage } from "./stage";
 
 export type Phase = "start" | "intro" | "corridor" | "door" | "space" | "ending";
 
-export type MuseumState = { phase: Phase; startedAt: number; index: number; near: string | null; year: number; open: string | null };
+export type MuseumState = {
+  phase: Phase;
+  startedAt: number;
+  index: number;
+  near: string | null;
+  atDoor: boolean;
+  year: number;
+  open: string | null;
+};
 
-const initial: MuseumState = { phase: "start", startedAt: 0, index: 0, near: null, year: 0, open: null };
+const initial: MuseumState = { phase: "start", startedAt: 0, index: 0, near: null, atDoor: false, year: 0, open: null };
 let state = initial;
-let lit = true;
 const listeners = new Set<() => void>();
 
 function update(patch: Partial<MuseumState>) {
@@ -19,20 +27,20 @@ function update(patch: Partial<MuseumState>) {
 }
 
 export function setPhase(phase: Phase) {
-  lit = true;
-  update({ phase, startedAt: performance.now(), near: null, open: null });
+  resetStage();
+  update({ phase, startedAt: performance.now(), near: null, atDoor: false, open: null });
 }
 
 export const elapsed = () => (performance.now() - state.startedAt) / 1000;
-export const isLit = () => lit;
-export const setLit = (value: boolean) => {
-  lit = value;
-};
 export const setIndex = (index: number) => update({ index });
 export const setNear = (near: string | null) => update({ near });
+export const setAtDoor = (atDoor: boolean) => update({ atDoor });
 export const setYear = (year: number) => update({ year });
 export const setOpen = (open: string | null) => update({ open });
-export const resetMuseum = () => update(initial);
+export function resetMuseum() {
+  resetStage();
+  update(initial);
+}
 export const getMuseumState = () => state;
 
 function subscribe(listener: () => void) {

@@ -24,7 +24,7 @@ export function Subtitles({ labels }: { labels: Labels }) {
     <p
       aria-live="polite"
       aria-label={labels.subtitles}
-      className="max-w-reading text-center text-body text-fg-0 text-balance"
+      className={`max-w-reading rounded-label px-4 py-2 text-center text-body text-fg-0 text-balance ${subtitle ? "bg-void/70" : ""}`}
     >
       {subtitle}
     </p>

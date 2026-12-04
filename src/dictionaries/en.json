@@ -147,7 +147,6 @@
     "noWebgl": "Your browser cannot display the 3D museum. Every exhibit is still available here.",
     "enterKey": "E",
     "enter": "enter",
-    "here": "you are here",
     "stop": "{year} — {title}",
     "year": "Year",
     "close": "Close",
@@ -167,6 +166,10 @@
       {
         "keys": "WASD / ↑ ↓ ← →",
         "action": "Walk"
+      },
+      {
+        "keys": "Shift (hold)",
+        "action": "Run"
       },
       {
         "keys": "Mouse",
@@ -190,25 +193,42 @@
       "back": "Move back",
       "turnLeft": "Turn left",
       "turnRight": "Turn right",
-      "enter": "Enter"
+      "enter": "Enter",
+      "run": "Run"
     },
     "skip": "Space: skip",
     "guide": {
-      "door": "Hold on. The present ends here; what comes next is still to be imagined.",
-      "welcome": "Welcome to 2046. You are here because you still remember. Walk down the corridor: each case holds a year. Step closer and press E to enter.",
+      "door": "This is the door to the future. Beyond it, nothing has happened yet: these are possible futures, imagined from 2026.",
+      "welcome": "Welcome to the HUMANITY 2050 museum. This gallery tells twenty years of history, from 2006 to today. Step up to a case and press E. Hold Shift to run. At the end of the gallery, a door leads to the future.",
       "ending": "It is 2026. The future is not written yet. It is yours to build."
     },
     "start": {
-      "begin": "Begin",
-      "skip": "Skip the introduction",
+      "eyebrow": "Museum of humanity · 2006 — 2046",
+      "title": "Welcome to the museum",
+      "lede": "Twenty years of history wait in the gallery, from 2006 to today. At the end of the walk, a door opens onto the future.",
+      "begin": "Enter the museum",
+      "skip": "Skip the entrance",
       "hint": "The guide speaks to you: turn your sound on."
     },
     "ending": {
-      "first": "You still remember.",
+      "first": "You are back in 2026.",
       "second": "It is yours to build.",
       "revisit": "Revisit",
       "archives": "Explore the archives",
       "archivesIntro": "Every record in the museum, from 2006 to 2046."
+    },
+    "lobby": {
+      "title": "HUMANITY 2050",
+      "subtitle": "Museum of humanity",
+      "gallery": "Gallery of history",
+      "years": "2006 — 2026",
+      "future": "Future",
+      "futureHint": "At the end of the gallery →"
+    },
+    "door": {
+      "name": "Future",
+      "route": "2026 → 2046",
+      "open": "Open the door to the future"
     }
   }
 }

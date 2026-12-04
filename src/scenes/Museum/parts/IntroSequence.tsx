@@ -3,37 +3,38 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { camera as view } from "@/config/museum";
-import { intro } from "@/config/space";
-import { easeOut, lerp, progress } from "@/lib/ease";
+import { intro, walk } from "@/config/space";
+import { easeInOut, lerp, progress } from "@/lib/ease";
 import { setLook } from "../input";
 import type { MuseumPalette } from "../palette";
+import { stage } from "../stage";
 import { elapsed } from "../store";
 import { Fader } from "./Fader";
-import { Warp } from "./Warp";
 
-type Props = { z: number; palette: MuseumPalette; reducedMotion: boolean; onLanded: () => void };
+type Props = { from: number; to: number; playing: boolean; palette: MuseumPalette; reducedMotion: boolean; onLanded: () => void };
 
-export function IntroSequence({ z, palette, reducedMotion, onLanded }: Props) {
+/**
+ * The visitor's arrival: behind the start screen the camera waits just inside the glass doors, the hall half lit.
+ * On "enter", the lights come up and the visitor walks into the lobby, then takes control where the walk ends.
+ */
+export function IntroSequence({ from, to, playing, palette, reducedMotion, onLanded }: Props) {
   const done = useRef(false);
-  const total = reducedMotion ? intro.reduced : intro.fall + intro.land;
+  const total = reducedMotion ? intro.reduced : intro.walk;
 
   useFrame((state) => {
-    const t = elapsed();
-    const land = reducedMotion ? 1 : easeOut(progress(t, intro.fall, intro.land));
-    state.camera.position.set(0, view.eyeHeight + intro.height * (1 - land), z);
-    state.camera.rotation.set(lerp(intro.pitch, 0, land), 0, 0, "YXZ");
-    if (t >= total && !done.current) {
+    const t = playing ? elapsed() : 0;
+    const walked = reducedMotion ? (playing ? 1 : 0) : easeInOut(progress(t, 0, intro.walk));
+    const step = Math.abs(Math.sin(walked * intro.walk * walk.bob.stride * 1.2 * Math.PI));
+    const bob = reducedMotion ? 0 : step * walk.bob.height * Math.sin(walked * Math.PI);
+    stage.dim = lerp(0.45, 1, playing ? easeInOut(progress(t, 0, intro.fade)) : 0);
+    state.camera.position.set(0, view.eyeHeight + bob, lerp(from, to, walked));
+    state.camera.rotation.set(lerp(intro.pitch, 0, walked), 0, 0, "YXZ");
+    if (playing && t >= total && !done.current) {
       done.current = true;
       setLook(0, 0);
       onLanded();
     }
   });
 
-  const fade = reducedMotion ? (t: number) => 1 - progress(t, 0, intro.reduced) : (t: number) => 1 - progress(t, intro.fall, intro.land);
-  return (
-    <>
-      {!reducedMotion && <Warp at={(t) => 1 - progress(t, intro.fall - 0.4, 0.8)} color={palette.past} layer={1100} />}
-      <Fader at={fade} color={palette.void} />
-    </>
-  );
+  return <Fader at={(t) => (playing ? 1 - progress(t, 0, reducedMotion ? intro.reduced : intro.fade) : 0)} color={palette.void} />;
 }
